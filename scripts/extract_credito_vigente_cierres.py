@@ -33,9 +33,51 @@ FUNCTION_LINE = re.compile(
     r"^\s+(\d{3})\s+(.+?)\s+(-?[\d.]+,\d{2})\s+(-?[\d.]+,\d{2})\s+(-?[\d.]+,\d{2})(?:\s|$)"
 )
 JURISDICTION_LINE = re.compile(r"Jurisdicción:\s*(\d{10})\s*-\s*(.*?)\s*$")
+PROGRAM_LINE = re.compile(r"Apertura Programática:\s*(\d{2}\.\d{2}\.\d{2})\s*-\s*(.*?)\s*$")
 TOTAL_LINE = re.compile(
     r"^\s*Total\s+(.+?)\s+(-?[\d.]+,\d{2})\s+(-?[\d.]+,\d{2})\s+(-?[\d.]+,\d{2})(?:\s|$)"
 )
+
+
+def extract_debt_interest_program(year: int, path: Path, pages: list[str]) -> dict:
+    """Extract only program 01 (interest), excluding program 92 (debt cancellation)."""
+    in_debt_jurisdiction = False
+    in_interest_program = False
+    for page_number, page in enumerate(pages, 1):
+        for line in page.splitlines():
+            jurisdiction_match = JURISDICTION_LINE.search(line)
+            if jurisdiction_match:
+                code, name = jurisdiction_match.groups()
+                in_debt_jurisdiction = code == "1110151000" and "RECONDUCIDO" not in name.upper()
+                in_interest_program = False
+                continue
+            program_match = PROGRAM_LINE.search(line)
+            if program_match:
+                code, name = program_match.groups()
+                in_interest_program = in_debt_jurisdiction and code == "01.00.00" and "Pago de Intereses" in name
+                continue
+            if not in_interest_program or "Total Pago de Intereses" not in line:
+                continue
+            values = AMOUNT.findall(line)
+            if len(values) < 3:
+                raise ValueError(f"{year}: expected three amounts in Total Pago de Intereses")
+            approved_text, modifications_text, current_text = values[:3]
+            approved, modifications, current = map(cents, (approved_text, modifications_text, current_text))
+            if approved + modifications != current:
+                raise ValueError(f"{year}: debt interest approved plus modifications does not reconcile")
+            return {
+                "anio": year,
+                "jurisdiccion_codigo": "1110151000",
+                "jurisdiccion_nombre": "Servicios de la Deuda",
+                "programa_codigo": "01.00.00",
+                "programa_nombre": "Pago de Intereses",
+                "credito_aprobado_documento_centavos": approved,
+                "modificaciones_netas_centavos": modifications,
+                "credito_vigente_centavos": current,
+                "fuente": path.name,
+                "pagina_pdf": page_number,
+            }
+    raise ValueError(f"{year}: Pago de Intereses program not found")
 
 
 def cents(value: str) -> int:
@@ -172,7 +214,7 @@ def extract_jurisdictions(year: int, path: Path, pages: list[str], expected_tota
     return rows
 
 
-def extract_pdf(year: int, path: Path) -> tuple[dict, list[dict], list[dict]]:
+def extract_pdf(year: int, path: Path) -> tuple[dict, list[dict], list[dict], dict]:
     with tempfile.TemporaryDirectory() as directory:
         text_path = Path(directory) / "cuenta.txt"
         subprocess.run(["pdftotext", "-layout", str(path), str(text_path)], check=True)
@@ -202,7 +244,12 @@ def extract_pdf(year: int, path: Path) -> tuple[dict, list[dict], list[dict]]:
             "fuente": path.name,
             "pagina_pdf": page_number,
         }
-        return closing, extract_functions(year, path, pages, current), extract_jurisdictions(year, path, pages, current)
+        return (
+            closing,
+            extract_functions(year, path, pages, current),
+            extract_jurisdictions(year, path, pages, current),
+            extract_debt_interest_program(year, path, pages),
+        )
     raise ValueError(f"{year}: consolidated resource-execution total not found")
 
 
@@ -249,18 +296,20 @@ def main() -> None:
         raise ValueError(f"Expected PDF years {sorted(expected)}, received {sorted(pdfs)}")
 
     extracted = [extract_pdf(year, pdfs[year]) for year in sorted(pdfs)]
-    records = [closing for closing, _, _ in extracted]
-    functions = [row for _, rows, _ in extracted for row in rows]
-    jurisdictions = [row for _, _, rows in extracted for row in rows]
+    records = [closing for closing, _, _, _ in extracted]
+    functions = [row for _, rows, _, _ in extracted for row in rows]
+    jurisdictions = [row for _, _, rows, _ in extracted for row in rows]
+    debt_interest = [row for _, _, _, row in extracted]
     records.append(extract_monthly_2026(args.monthly_2026))
     output = {
         "meta": {
             "descripcion": "Crédito vigente total, por finalidad/función y por jurisdicción al cierre anual 2020–2025, más el último corte mensual total de 2026",
-            "criterio": "El cierre anual surge del total general de recursos y de los cuadros de gastos por finalidad/función y categoría programática de cada Cuenta de Inversión. El dato 2026 es provisorio y corresponde al último informe mensual disponible.",
+            "criterio": "El cierre anual surge del total general de recursos y de los cuadros de gastos por finalidad/función y categoría programática de cada Cuenta de Inversión. Para comparar la función 510 se conserva por separado el programa Pago de Intereses, sin cancelación de capital. El dato 2026 es provisorio y corresponde al último informe mensual disponible.",
         },
         "cierres": records,
         "finalidad_funcion": functions,
         "jurisdicciones": jurisdictions,
+        "intereses_deuda": debt_interest,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

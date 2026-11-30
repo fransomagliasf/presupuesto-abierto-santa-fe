@@ -144,6 +144,11 @@ presupuestaria extraído del cuadro por categoría programática. También se
 valida que la suma de todas las jurisdicciones coincida con el total anual. La
 interfaz completa 2026 con el corte mensual de octubre y 2027 con el proyecto.
 
+`intereses_deuda` conserva únicamente el programa `01.00.00 - Pago de
+Intereses` de la jurisdicción Servicios de la Deuda. La comparación de la
+función 510 usa esta serie para no sumar el programa `92.00.00 - Cancelación de
+Deuda` a las barras de intereses.
+
 Para 2026 no existe todavía una Cuenta de Inversión anual: el registro se toma
 del informe mensual de gastos al 31/10/2026 y queda identificado como corte
 mensual. El script reproducible es `extract_credito_vigente_cierres.py`.

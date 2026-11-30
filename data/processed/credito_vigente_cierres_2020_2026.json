@@ -1,7 +1,7 @@
 {
   "meta": {
     "descripcion": "Crédito vigente total, por finalidad/función y por jurisdicción al cierre anual 2020–2025, más el último corte mensual total de 2026",
-    "criterio": "El cierre anual surge del total general de recursos y de los cuadros de gastos por finalidad/función y categoría programática de cada Cuenta de Inversión. El dato 2026 es provisorio y corresponde al último informe mensual disponible."
+    "criterio": "El cierre anual surge del total general de recursos y de los cuadros de gastos por finalidad/función y categoría programática de cada Cuenta de Inversión. Para comparar la función 510 se conserva por separado el programa Pago de Intereses, sin cancelación de capital. El dato 2026 es provisorio y corresponde al último informe mensual disponible."
   },
   "cierres": [
     {
@@ -14,7 +14,7 @@
       "modificaciones_netas_centavos": -833173727276,
       "credito_vigente_texto": "11.087.057.779,24",
       "credito_vigente_centavos": 1108705777924,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 13
     },
     {
@@ -27,7 +27,7 @@
       "modificaciones_netas_centavos": 438272231237,
       "credito_vigente_texto": "17.869.070.102,37",
       "credito_vigente_centavos": 1786907010237,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 13
     },
     {
@@ -40,7 +40,7 @@
       "modificaciones_netas_centavos": 1044801326908,
       "credito_vigente_texto": "33.457.575.923,08",
       "credito_vigente_centavos": 3345757592308,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 14
     },
     {
@@ -53,7 +53,7 @@
       "modificaciones_netas_centavos": 2599306558540,
       "credito_vigente_texto": "71.338.945.284,40",
       "credito_vigente_centavos": 7133894528440,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 13
     },
     {
@@ -66,7 +66,7 @@
       "modificaciones_netas_centavos": 6342238333089,
       "credito_vigente_texto": "171.487.127.867,89",
       "credito_vigente_centavos": 17148712786789,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 13
     },
     {
@@ -79,7 +79,7 @@
       "modificaciones_netas_centavos": 4651231076060,
       "credito_vigente_texto": "271.608.349.559,60",
       "credito_vigente_centavos": 27160834955960,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 13
     },
     {
@@ -106,7 +106,7 @@
       "credito_aprobado_documento_centavos": 324941957600,
       "modificaciones_netas_centavos": -162750657953,
       "credito_vigente_centavos": 162191299647,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -118,7 +118,7 @@
       "credito_aprobado_documento_centavos": 20735945200,
       "modificaciones_netas_centavos": -4038663173,
       "credito_vigente_centavos": 16697282027,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -130,7 +130,7 @@
       "credito_aprobado_documento_centavos": 4757995100,
       "modificaciones_netas_centavos": -2705710326,
       "credito_vigente_centavos": 2052284774,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -142,7 +142,7 @@
       "credito_aprobado_documento_centavos": 9103602700,
       "modificaciones_netas_centavos": -3586298147,
       "credito_vigente_centavos": 5517304553,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -154,7 +154,7 @@
       "credito_aprobado_documento_centavos": 84378349200,
       "modificaciones_netas_centavos": -19317698801,
       "credito_vigente_centavos": 65060650399,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -166,7 +166,7 @@
       "credito_aprobado_documento_centavos": 5499361000,
       "modificaciones_netas_centavos": -1327947824,
       "credito_vigente_centavos": 4171413176,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -178,7 +178,7 @@
       "credito_aprobado_documento_centavos": 126060650435,
       "modificaciones_netas_centavos": -38467910774,
       "credito_vigente_centavos": 87592739661,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -190,7 +190,7 @@
       "credito_aprobado_documento_centavos": 77222695100,
       "modificaciones_netas_centavos": -77222695100,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -202,7 +202,7 @@
       "credito_aprobado_documento_centavos": 49994885700,
       "modificaciones_netas_centavos": -3969546793,
       "credito_vigente_centavos": 46025338907,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -214,7 +214,7 @@
       "credito_aprobado_documento_centavos": 21956642300,
       "modificaciones_netas_centavos": -5319301478,
       "credito_vigente_centavos": 16637340822,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -226,7 +226,7 @@
       "credito_aprobado_documento_centavos": 9144359600,
       "modificaciones_netas_centavos": -3510262726,
       "credito_vigente_centavos": 5634096874,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -238,7 +238,7 @@
       "credito_aprobado_documento_centavos": 7297460800,
       "modificaciones_netas_centavos": -3018793160,
       "credito_vigente_centavos": 4278667640,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -250,7 +250,7 @@
       "credito_aprobado_documento_centavos": 15103359400,
       "modificaciones_netas_centavos": -9998616651,
       "credito_vigente_centavos": 5104742749,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -262,7 +262,7 @@
       "credito_aprobado_documento_centavos": 58199786165,
       "modificaciones_netas_centavos": 17714446101,
       "credito_vigente_centavos": 75914232266,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -274,7 +274,7 @@
       "credito_aprobado_documento_centavos": 107662198400,
       "modificaciones_netas_centavos": -25966488309,
       "credito_vigente_centavos": 81695710091,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -286,7 +286,7 @@
       "credito_aprobado_documento_centavos": 22049000000,
       "modificaciones_netas_centavos": 9108643285,
       "credito_vigente_centavos": 31157643285,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -298,7 +298,7 @@
       "credito_aprobado_documento_centavos": 116797688400,
       "modificaciones_netas_centavos": 70122375195,
       "credito_vigente_centavos": 186920063595,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -310,7 +310,7 @@
       "credito_aprobado_documento_centavos": 9103682300,
       "modificaciones_netas_centavos": -1159010508,
       "credito_vigente_centavos": 7944671792,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 192
     },
     {
@@ -322,7 +322,7 @@
       "credito_aprobado_documento_centavos": 294072112800,
       "modificaciones_netas_centavos": -193300198538,
       "credito_vigente_centavos": 100771914262,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -334,7 +334,7 @@
       "credito_aprobado_documento_centavos": 4918260700,
       "modificaciones_netas_centavos": -716014033,
       "credito_vigente_centavos": 4202246667,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -346,7 +346,7 @@
       "credito_aprobado_documento_centavos": 1418188000,
       "modificaciones_netas_centavos": -805335058,
       "credito_vigente_centavos": 612852942,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -358,7 +358,7 @@
       "credito_aprobado_documento_centavos": 134854178300,
       "modificaciones_netas_centavos": -134235903726,
       "credito_vigente_centavos": 618274574,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -370,7 +370,7 @@
       "credito_aprobado_documento_centavos": 38513997700,
       "modificaciones_netas_centavos": -29669827241,
       "credito_vigente_centavos": 8844170459,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -382,7 +382,7 @@
       "credito_aprobado_documento_centavos": 16831643100,
       "modificaciones_netas_centavos": -6222184327,
       "credito_vigente_centavos": 10609458773,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -394,7 +394,7 @@
       "credito_aprobado_documento_centavos": 381261505200,
       "modificaciones_netas_centavos": -202810127211,
       "credito_vigente_centavos": 178451377989,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 193
     },
     {
@@ -406,7 +406,7 @@
       "credito_aprobado_documento_centavos": 178146990600,
       "modificaciones_netas_centavos": 9893329014,
       "credito_vigente_centavos": 188040319614,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -418,7 +418,7 @@
       "credito_aprobado_documento_centavos": 26588829200,
       "modificaciones_netas_centavos": 4757046315,
       "credito_vigente_centavos": 31345875515,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -430,7 +430,7 @@
       "credito_aprobado_documento_centavos": 2649664400,
       "modificaciones_netas_centavos": 371308357,
       "credito_vigente_centavos": 3020972757,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -442,7 +442,7 @@
       "credito_aprobado_documento_centavos": 9919782200,
       "modificaciones_netas_centavos": 1577898470,
       "credito_vigente_centavos": 11497680670,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -454,7 +454,7 @@
       "credito_aprobado_documento_centavos": 107624549000,
       "modificaciones_netas_centavos": 23891016153,
       "credito_vigente_centavos": 131515565153,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -466,7 +466,7 @@
       "credito_aprobado_documento_centavos": 9536392300,
       "modificaciones_netas_centavos": 3730568908,
       "credito_vigente_centavos": 13266961208,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -478,7 +478,7 @@
       "credito_aprobado_documento_centavos": 82457496200,
       "modificaciones_netas_centavos": 15767449835,
       "credito_vigente_centavos": 98224946035,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -490,7 +490,7 @@
       "credito_aprobado_documento_centavos": 65770463200,
       "modificaciones_netas_centavos": 23796384114,
       "credito_vigente_centavos": 89566847314,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -502,7 +502,7 @@
       "credito_aprobado_documento_centavos": 25769033700,
       "modificaciones_netas_centavos": 8380640155,
       "credito_vigente_centavos": 34149673855,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -514,7 +514,7 @@
       "credito_aprobado_documento_centavos": 11841425100,
       "modificaciones_netas_centavos": 3706166032,
       "credito_vigente_centavos": 15547591132,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -526,7 +526,7 @@
       "credito_aprobado_documento_centavos": 5766775000,
       "modificaciones_netas_centavos": 2104467452,
       "credito_vigente_centavos": 7871242452,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -538,7 +538,7 @@
       "credito_aprobado_documento_centavos": 15100750000,
       "modificaciones_netas_centavos": 337089170,
       "credito_vigente_centavos": 15437839170,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -550,7 +550,7 @@
       "credito_aprobado_documento_centavos": 75965645700,
       "modificaciones_netas_centavos": 28760954603,
       "credito_vigente_centavos": 104726600303,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -562,7 +562,7 @@
       "credito_aprobado_documento_centavos": 130689833600,
       "modificaciones_netas_centavos": 64434500578,
       "credito_vigente_centavos": 195124334178,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -574,7 +574,7 @@
       "credito_aprobado_documento_centavos": 41154341900,
       "modificaciones_netas_centavos": 24129902020,
       "credito_vigente_centavos": 65284243920,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -586,7 +586,7 @@
       "credito_aprobado_documento_centavos": 181559492400,
       "modificaciones_netas_centavos": 98655833408,
       "credito_vigente_centavos": 280215325808,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -598,7 +598,7 @@
       "credito_aprobado_documento_centavos": 10584305300,
       "modificaciones_netas_centavos": 387288290,
       "credito_vigente_centavos": 10971593590,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -610,7 +610,7 @@
       "credito_aprobado_documento_centavos": 144814596200,
       "modificaciones_netas_centavos": 50539794925,
       "credito_vigente_centavos": 195354391125,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -622,7 +622,7 @@
       "credito_aprobado_documento_centavos": 7937341500,
       "modificaciones_netas_centavos": 4795587416,
       "credito_vigente_centavos": 12732928916,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -634,7 +634,7 @@
       "credito_aprobado_documento_centavos": 716846300,
       "modificaciones_netas_centavos": 301869981,
       "credito_vigente_centavos": 1018716281,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -646,7 +646,7 @@
       "credito_aprobado_documento_centavos": 6193567100,
       "modificaciones_netas_centavos": 2220013516,
       "credito_vigente_centavos": 8413580616,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -658,7 +658,7 @@
       "credito_aprobado_documento_centavos": 13696611400,
       "modificaciones_netas_centavos": 2039773676,
       "credito_vigente_centavos": 15736385076,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -670,7 +670,7 @@
       "credito_aprobado_documento_centavos": 117032530800,
       "modificaciones_netas_centavos": 39483064224,
       "credito_vigente_centavos": 156515595024,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -682,7 +682,7 @@
       "credito_aprobado_documento_centavos": 77117515900,
       "modificaciones_netas_centavos": 24210284625,
       "credito_vigente_centavos": 101327800525,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -694,7 +694,7 @@
       "credito_aprobado_documento_centavos": 261914698900,
       "modificaciones_netas_centavos": 69458774823,
       "credito_vigente_centavos": 331373473723,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -706,7 +706,7 @@
       "credito_aprobado_documento_centavos": 43105688000,
       "modificaciones_netas_centavos": 6038943371,
       "credito_vigente_centavos": 49144631371,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -718,7 +718,7 @@
       "credito_aprobado_documento_centavos": 4322020400,
       "modificaciones_netas_centavos": 324054650,
       "credito_vigente_centavos": 4646075050,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -730,7 +730,7 @@
       "credito_aprobado_documento_centavos": 14512731400,
       "modificaciones_netas_centavos": 5048182139,
       "credito_vigente_centavos": 19560913539,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -742,7 +742,7 @@
       "credito_aprobado_documento_centavos": 176978846100,
       "modificaciones_netas_centavos": 54740279098,
       "credito_vigente_centavos": 231719125198,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -754,7 +754,7 @@
       "credito_aprobado_documento_centavos": 13590257900,
       "modificaciones_netas_centavos": 2904702010,
       "credito_vigente_centavos": 16494959910,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -766,7 +766,7 @@
       "credito_aprobado_documento_centavos": 134986181500,
       "modificaciones_netas_centavos": 36949770781,
       "credito_vigente_centavos": 171935952281,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -778,7 +778,7 @@
       "credito_aprobado_documento_centavos": 104326593000,
       "modificaciones_netas_centavos": 51804010323,
       "credito_vigente_centavos": 156130603323,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -790,7 +790,7 @@
       "credito_aprobado_documento_centavos": 42964995800,
       "modificaciones_netas_centavos": 22731992301,
       "credito_vigente_centavos": 65696988101,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -802,7 +802,7 @@
       "credito_aprobado_documento_centavos": 18325559700,
       "modificaciones_netas_centavos": 2767369575,
       "credito_vigente_centavos": 21092929275,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -814,7 +814,7 @@
       "credito_aprobado_documento_centavos": 10323739900,
       "modificaciones_netas_centavos": 1246552588,
       "credito_vigente_centavos": 11570292488,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -826,7 +826,7 @@
       "credito_aprobado_documento_centavos": 2800000000,
       "modificaciones_netas_centavos": 44820508827,
       "credito_vigente_centavos": 47620508827,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -838,7 +838,7 @@
       "credito_aprobado_documento_centavos": 158106540200,
       "modificaciones_netas_centavos": 164346902094,
       "credito_vigente_centavos": 322453442294,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -850,7 +850,7 @@
       "credito_aprobado_documento_centavos": 19804185100,
       "modificaciones_netas_centavos": 429168351,
       "credito_vigente_centavos": 20233353451,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -862,7 +862,7 @@
       "credito_aprobado_documento_centavos": 207966590700,
       "modificaciones_netas_centavos": 121995488603,
       "credito_vigente_centavos": 329962079303,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -874,7 +874,7 @@
       "credito_aprobado_documento_centavos": 346441152100,
       "modificaciones_netas_centavos": 63294611077,
       "credito_vigente_centavos": 409735763177,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -886,7 +886,7 @@
       "credito_aprobado_documento_centavos": 154338056900,
       "modificaciones_netas_centavos": 90027201662,
       "credito_vigente_centavos": 244365258562,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -898,7 +898,7 @@
       "credito_aprobado_documento_centavos": 262955282000,
       "modificaciones_netas_centavos": 175300366563,
       "credito_vigente_centavos": 438255648563,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 178
     },
     {
@@ -910,7 +910,7 @@
       "credito_aprobado_documento_centavos": 13788282200,
       "modificaciones_netas_centavos": 10825445928,
       "credito_vigente_centavos": 24613728128,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 179
     },
     {
@@ -922,7 +922,7 @@
       "credito_aprobado_documento_centavos": 1403915000,
       "modificaciones_netas_centavos": 571916399,
       "credito_vigente_centavos": 1975831399,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 179
     },
     {
@@ -934,7 +934,7 @@
       "credito_aprobado_documento_centavos": 4655052200,
       "modificaciones_netas_centavos": -1506630883,
       "credito_vigente_centavos": 3148421317,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 179
     },
     {
@@ -946,7 +946,7 @@
       "credito_aprobado_documento_centavos": 20205594200,
       "modificaciones_netas_centavos": 12507172115,
       "credito_vigente_centavos": 32712766315,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 179
     },
     {
@@ -958,7 +958,7 @@
       "credito_aprobado_documento_centavos": 149851683500,
       "modificaciones_netas_centavos": 61862275081,
       "credito_vigente_centavos": 211713958581,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 179
     },
     {
@@ -970,7 +970,7 @@
       "credito_aprobado_documento_centavos": 133288618700,
       "modificaciones_netas_centavos": 46312269432,
       "credito_vigente_centavos": 179600888132,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 179
     },
     {
@@ -982,7 +982,7 @@
       "credito_aprobado_documento_centavos": 502344516600,
       "modificaciones_netas_centavos": 617195007585,
       "credito_vigente_centavos": 1119539524185,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -994,7 +994,7 @@
       "credito_aprobado_documento_centavos": 74141012700,
       "modificaciones_netas_centavos": 30836150188,
       "credito_vigente_centavos": 104977162888,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1006,7 +1006,7 @@
       "credito_aprobado_documento_centavos": 6957163200,
       "modificaciones_netas_centavos": 3386205893,
       "credito_vigente_centavos": 10343369093,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1018,7 +1018,7 @@
       "credito_aprobado_documento_centavos": 40016188800,
       "modificaciones_netas_centavos": 5654292712,
       "credito_vigente_centavos": 45670481512,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1030,7 +1030,7 @@
       "credito_aprobado_documento_centavos": 328481955500,
       "modificaciones_netas_centavos": 167136831459,
       "credito_vigente_centavos": 495618786959,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1042,7 +1042,7 @@
       "credito_aprobado_documento_centavos": 24125518200,
       "modificaciones_netas_centavos": 8349040199,
       "credito_vigente_centavos": 32474558399,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1054,7 +1054,7 @@
       "credito_aprobado_documento_centavos": 276321690700,
       "modificaciones_netas_centavos": 65052229874,
       "credito_vigente_centavos": 341373920574,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1066,7 +1066,7 @@
       "credito_aprobado_documento_centavos": 90510254500,
       "modificaciones_netas_centavos": 53149760202,
       "credito_vigente_centavos": 143660014702,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1078,7 +1078,7 @@
       "credito_aprobado_documento_centavos": 208836439300,
       "modificaciones_netas_centavos": 80434203196,
       "credito_vigente_centavos": 289270642496,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1090,7 +1090,7 @@
       "credito_aprobado_documento_centavos": 39623215900,
       "modificaciones_netas_centavos": -1030623626,
       "credito_vigente_centavos": 38592592274,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1102,7 +1102,7 @@
       "credito_aprobado_documento_centavos": 22522623800,
       "modificaciones_netas_centavos": 7822446676,
       "credito_vigente_centavos": 30345070476,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1114,7 +1114,7 @@
       "credito_aprobado_documento_centavos": 65567887400,
       "modificaciones_netas_centavos": 6841771985,
       "credito_vigente_centavos": 72409659385,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1126,7 +1126,7 @@
       "credito_aprobado_documento_centavos": 190730252300,
       "modificaciones_netas_centavos": 74701830273,
       "credito_vigente_centavos": 265432082573,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1138,7 +1138,7 @@
       "credito_aprobado_documento_centavos": 687504195900,
       "modificaciones_netas_centavos": 149369858709,
       "credito_vigente_centavos": 836874054609,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1150,7 +1150,7 @@
       "credito_aprobado_documento_centavos": 31872041900,
       "modificaciones_netas_centavos": 9712101209,
       "credito_vigente_centavos": 41584143109,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1162,7 +1162,7 @@
       "credito_aprobado_documento_centavos": 480629457800,
       "modificaciones_netas_centavos": 562934038728,
       "credito_vigente_centavos": 1043563496528,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1174,7 +1174,7 @@
       "credito_aprobado_documento_centavos": 570185920700,
       "modificaciones_netas_centavos": 457049528041,
       "credito_vigente_centavos": 1027235448741,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1186,7 +1186,7 @@
       "credito_aprobado_documento_centavos": 189473884700,
       "modificaciones_netas_centavos": 97357516716,
       "credito_vigente_centavos": 286831401416,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1198,7 +1198,7 @@
       "credito_aprobado_documento_centavos": 33801353500,
       "modificaciones_netas_centavos": 8970517190,
       "credito_vigente_centavos": 42771870690,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -1210,7 +1210,7 @@
       "credito_aprobado_documento_centavos": 2776790100,
       "modificaciones_netas_centavos": 741821763,
       "credito_vigente_centavos": 3518611863,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -1222,7 +1222,7 @@
       "credito_aprobado_documento_centavos": 3501218900,
       "modificaciones_netas_centavos": -1218193698,
       "credito_vigente_centavos": 2283025202,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -1234,7 +1234,7 @@
       "credito_aprobado_documento_centavos": 43034405200,
       "modificaciones_netas_centavos": 18996345565,
       "credito_vigente_centavos": 62030750765,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -1246,7 +1246,7 @@
       "credito_aprobado_documento_centavos": 356095660900,
       "modificaciones_netas_centavos": 25973709284,
       "credito_vigente_centavos": 382069370184,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -1258,7 +1258,7 @@
       "credito_aprobado_documento_centavos": 264556651900,
       "modificaciones_netas_centavos": 150867837917,
       "credito_vigente_centavos": 415424489817,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -1270,7 +1270,7 @@
       "credito_aprobado_documento_centavos": 17432886600,
       "modificaciones_netas_centavos": 36355349373,
       "credito_vigente_centavos": 53788235973,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1282,7 +1282,7 @@
       "credito_aprobado_documento_centavos": 1680040210300,
       "modificaciones_netas_centavos": -64332272891,
       "credito_vigente_centavos": 1615707937409,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1294,7 +1294,7 @@
       "credito_aprobado_documento_centavos": 143047193600,
       "modificaciones_netas_centavos": 72500548479,
       "credito_vigente_centavos": 215547742079,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1306,7 +1306,7 @@
       "credito_aprobado_documento_centavos": 20946179600,
       "modificaciones_netas_centavos": 7632760844,
       "credito_vigente_centavos": 28578940444,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1318,7 +1318,7 @@
       "credito_aprobado_documento_centavos": 773966437100,
       "modificaciones_netas_centavos": 904504119152,
       "credito_vigente_centavos": 1678470556252,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1330,7 +1330,7 @@
       "credito_aprobado_documento_centavos": 45449882300,
       "modificaciones_netas_centavos": 80786847486,
       "credito_vigente_centavos": 126236729786,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1342,7 +1342,7 @@
       "credito_aprobado_documento_centavos": 710308255700,
       "modificaciones_netas_centavos": 419873648839,
       "credito_vigente_centavos": 1130181904539,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1354,7 +1354,7 @@
       "credito_aprobado_documento_centavos": 141864107900,
       "modificaciones_netas_centavos": 53953261928,
       "credito_vigente_centavos": 195817369828,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1366,7 +1366,7 @@
       "credito_aprobado_documento_centavos": 105570445500,
       "modificaciones_netas_centavos": 33755043683,
       "credito_vigente_centavos": 139325489183,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1378,7 +1378,7 @@
       "credito_aprobado_documento_centavos": 870808192100,
       "modificaciones_netas_centavos": 409654085456,
       "credito_vigente_centavos": 1280462277556,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1390,7 +1390,7 @@
       "credito_aprobado_documento_centavos": 49118595600,
       "modificaciones_netas_centavos": 106818009216,
       "credito_vigente_centavos": 155936604816,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1402,7 +1402,7 @@
       "credito_aprobado_documento_centavos": 72309550500,
       "modificaciones_netas_centavos": 28558716831,
       "credito_vigente_centavos": 100868267331,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1414,7 +1414,7 @@
       "credito_aprobado_documento_centavos": 209245700000,
       "modificaciones_netas_centavos": 191598598621,
       "credito_vigente_centavos": 400844298621,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1426,7 +1426,7 @@
       "credito_aprobado_documento_centavos": 297777288700,
       "modificaciones_netas_centavos": 395287602971,
       "credito_vigente_centavos": 693064891671,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1438,7 +1438,7 @@
       "credito_aprobado_documento_centavos": 85005175400,
       "modificaciones_netas_centavos": 48426794315,
       "credito_vigente_centavos": 133431969715,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1450,7 +1450,7 @@
       "credito_aprobado_documento_centavos": 1840801402600,
       "modificaciones_netas_centavos": 1452290591849,
       "credito_vigente_centavos": 3293091994449,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1462,7 +1462,7 @@
       "credito_aprobado_documento_centavos": 1849955591700,
       "modificaciones_netas_centavos": 1273934785640,
       "credito_vigente_centavos": 3123890377340,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1474,7 +1474,7 @@
       "credito_aprobado_documento_centavos": 296880742100,
       "modificaciones_netas_centavos": 161166973700,
       "credito_vigente_centavos": 458047715800,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -1486,7 +1486,7 @@
       "credito_aprobado_documento_centavos": 44278809000,
       "modificaciones_netas_centavos": 60386503718,
       "credito_vigente_centavos": 104665312718,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -1498,7 +1498,7 @@
       "credito_aprobado_documento_centavos": 8763572600,
       "modificaciones_netas_centavos": 3539019656,
       "credito_vigente_centavos": 12302592256,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -1510,7 +1510,7 @@
       "credito_aprobado_documento_centavos": 136067326300,
       "modificaciones_netas_centavos": 89096059155,
       "credito_vigente_centavos": 225163385455,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -1522,7 +1522,7 @@
       "credito_aprobado_documento_centavos": 818137485600,
       "modificaciones_netas_centavos": -112260945295,
       "credito_vigente_centavos": 705876540305,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -1534,7 +1534,7 @@
       "credito_aprobado_documento_centavos": 588699422900,
       "modificaciones_netas_centavos": 688712230363,
       "credito_vigente_centavos": 1277411653263,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -1546,7 +1546,7 @@
       "credito_aprobado_documento_centavos": 41409160000,
       "modificaciones_netas_centavos": 5154769398,
       "credito_vigente_centavos": 46563929398,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1558,7 +1558,7 @@
       "credito_aprobado_documento_centavos": 1866607177900,
       "modificaciones_netas_centavos": 433097753850,
       "credito_vigente_centavos": 2299704931750,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1570,7 +1570,7 @@
       "credito_aprobado_documento_centavos": 284437317600,
       "modificaciones_netas_centavos": 33873218755,
       "credito_vigente_centavos": 318310536355,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1582,7 +1582,7 @@
       "credito_aprobado_documento_centavos": 37478480000,
       "modificaciones_netas_centavos": 7367230754,
       "credito_vigente_centavos": 44845710754,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1594,7 +1594,7 @@
       "credito_aprobado_documento_centavos": 2005070045300,
       "modificaciones_netas_centavos": 621526850767,
       "credito_vigente_centavos": 2626596896067,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1606,7 +1606,7 @@
       "credito_aprobado_documento_centavos": 68471363100,
       "modificaciones_netas_centavos": 54445562912,
       "credito_vigente_centavos": 122916926012,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1618,7 +1618,7 @@
       "credito_aprobado_documento_centavos": 1413468328800,
       "modificaciones_netas_centavos": 403048541654,
       "credito_vigente_centavos": 1816516870454,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1630,7 +1630,7 @@
       "credito_aprobado_documento_centavos": 626333402800,
       "modificaciones_netas_centavos": 156571084164,
       "credito_vigente_centavos": 782904486964,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1642,7 +1642,7 @@
       "credito_aprobado_documento_centavos": 1092631300,
       "modificaciones_netas_centavos": -785352300,
       "credito_vigente_centavos": 307279000,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1654,7 +1654,7 @@
       "credito_aprobado_documento_centavos": 259551865500,
       "modificaciones_netas_centavos": -25669846315,
       "credito_vigente_centavos": 233882019185,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1666,7 +1666,7 @@
       "credito_aprobado_documento_centavos": 1160735500500,
       "modificaciones_netas_centavos": 331383994885,
       "credito_vigente_centavos": 1492119495385,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1678,7 +1678,7 @@
       "credito_aprobado_documento_centavos": 194400079000,
       "modificaciones_netas_centavos": 60440448780,
       "credito_vigente_centavos": 254840527780,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1690,7 +1690,7 @@
       "credito_aprobado_documento_centavos": 159437057000,
       "modificaciones_netas_centavos": -30580056978,
       "credito_vigente_centavos": 128857000022,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1702,7 +1702,7 @@
       "credito_aprobado_documento_centavos": 576747705900,
       "modificaciones_netas_centavos": 497170518137,
       "credito_vigente_centavos": 1073918224037,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1714,7 +1714,7 @@
       "credito_aprobado_documento_centavos": 1012470215000,
       "modificaciones_netas_centavos": 36771272906,
       "credito_vigente_centavos": 1049241487906,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1726,7 +1726,7 @@
       "credito_aprobado_documento_centavos": 166933846300,
       "modificaciones_netas_centavos": 28410477441,
       "credito_vigente_centavos": 195344323741,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1738,7 +1738,7 @@
       "credito_aprobado_documento_centavos": 4100664172900,
       "modificaciones_netas_centavos": 880373032441,
       "credito_vigente_centavos": 4981037205341,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1750,7 +1750,7 @@
       "credito_aprobado_documento_centavos": 3416891718200,
       "modificaciones_netas_centavos": 1247771769384,
       "credito_vigente_centavos": 4664663487584,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -1762,7 +1762,7 @@
       "credito_aprobado_documento_centavos": 963281131200,
       "modificaciones_netas_centavos": -343431440742,
       "credito_vigente_centavos": 619849690458,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -1774,7 +1774,7 @@
       "credito_aprobado_documento_centavos": 123481744000,
       "modificaciones_netas_centavos": 100116524601,
       "credito_vigente_centavos": 223598268601,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -1786,7 +1786,7 @@
       "credito_aprobado_documento_centavos": 15952508900,
       "modificaciones_netas_centavos": 1213938240,
       "credito_vigente_centavos": 17166447140,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -1798,7 +1798,7 @@
       "credito_aprobado_documento_centavos": 299889052200,
       "modificaciones_netas_centavos": 42893216819,
       "credito_vigente_centavos": 342782269019,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -1810,7 +1810,7 @@
       "credito_aprobado_documento_centavos": 2094762981800,
       "modificaciones_netas_centavos": -401957327789,
       "credito_vigente_centavos": 1692805654011,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -1822,7 +1822,7 @@
       "credito_aprobado_documento_centavos": 1620036394700,
       "modificaciones_netas_centavos": 512024894296,
       "credito_vigente_centavos": 2132061288996,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 150
     }
   ],
@@ -1834,7 +1834,7 @@
       "credito_aprobado_documento_centavos": 5149523800,
       "modificaciones_netas_centavos": -5149523800,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 141
     },
     {
@@ -1844,7 +1844,7 @@
       "credito_aprobado_documento_centavos": 18400673200,
       "modificaciones_netas_centavos": -18400673200,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 141
     },
     {
@@ -1854,7 +1854,7 @@
       "credito_aprobado_documento_centavos": 5141547700,
       "modificaciones_netas_centavos": -5141547700,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 141
     },
     {
@@ -1864,7 +1864,7 @@
       "credito_aprobado_documento_centavos": 2703944900,
       "modificaciones_netas_centavos": -2703944900,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 141
     },
     {
@@ -1874,7 +1874,7 @@
       "credito_aprobado_documento_centavos": 144116654500,
       "modificaciones_netas_centavos": -144116654500,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 141
     },
     {
@@ -1884,7 +1884,7 @@
       "credito_aprobado_documento_centavos": 82904791000,
       "modificaciones_netas_centavos": -82904791000,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -1894,7 +1894,7 @@
       "credito_aprobado_documento_centavos": 573529900,
       "modificaciones_netas_centavos": -573529900,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -1904,7 +1904,7 @@
       "credito_aprobado_documento_centavos": 24576510600,
       "modificaciones_netas_centavos": -24576510600,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 142
     },
     {
@@ -1914,7 +1914,7 @@
       "credito_aprobado_documento_centavos": 8329386900,
       "modificaciones_netas_centavos": -8329386900,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -1924,7 +1924,7 @@
       "credito_aprobado_documento_centavos": 37672718300,
       "modificaciones_netas_centavos": -37672718300,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -1934,7 +1934,7 @@
       "credito_aprobado_documento_centavos": 10063998200,
       "modificaciones_netas_centavos": -10063998200,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -1944,7 +1944,7 @@
       "credito_aprobado_documento_centavos": 15957633300,
       "modificaciones_netas_centavos": -15957633300,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -1954,7 +1954,7 @@
       "credito_aprobado_documento_centavos": 30416815700,
       "modificaciones_netas_centavos": -30416815700,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 143
     },
     {
@@ -1964,7 +1964,7 @@
       "credito_aprobado_documento_centavos": 118524443600,
       "modificaciones_netas_centavos": -118524443600,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1974,7 +1974,7 @@
       "credito_aprobado_documento_centavos": 37553156800,
       "modificaciones_netas_centavos": -37553156800,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1984,7 +1984,7 @@
       "credito_aprobado_documento_centavos": 130055178300,
       "modificaciones_netas_centavos": -130055178300,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -1994,7 +1994,7 @@
       "credito_aprobado_documento_centavos": 19619546400,
       "modificaciones_netas_centavos": -19619546400,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 144
     },
     {
@@ -2004,7 +2004,7 @@
       "credito_aprobado_documento_centavos": 85185129600,
       "modificaciones_netas_centavos": -85185129600,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -2014,7 +2014,7 @@
       "credito_aprobado_documento_centavos": 77222695100,
       "modificaciones_netas_centavos": -77222695100,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -2024,7 +2024,7 @@
       "credito_aprobado_documento_centavos": 24688068700,
       "modificaciones_netas_centavos": -24688068700,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -2034,7 +2034,7 @@
       "credito_aprobado_documento_centavos": 4382734000,
       "modificaciones_netas_centavos": -4382734000,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -2044,7 +2044,7 @@
       "credito_aprobado_documento_centavos": 2501050800,
       "modificaciones_netas_centavos": -46406124,
       "credito_vigente_centavos": 2454644676,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 145
     },
     {
@@ -2054,7 +2054,7 @@
       "credito_aprobado_documento_centavos": 16675938600,
       "modificaciones_netas_centavos": 290771295,
       "credito_vigente_centavos": 16966709895,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 146
     },
     {
@@ -2064,7 +2064,7 @@
       "credito_aprobado_documento_centavos": 5716258700,
       "modificaciones_netas_centavos": 420607129,
       "credito_vigente_centavos": 6136865829,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 146
     },
     {
@@ -2074,7 +2074,7 @@
       "credito_aprobado_documento_centavos": 2054050200,
       "modificaciones_netas_centavos": -1765426,
       "credito_vigente_centavos": 2052284774,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 146
     },
     {
@@ -2084,7 +2084,7 @@
       "credito_aprobado_documento_centavos": 134340676600,
       "modificaciones_netas_centavos": -76701029433,
       "credito_vigente_centavos": 57639647167,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 146
     },
     {
@@ -2094,7 +2094,7 @@
       "credito_aprobado_documento_centavos": 119298088600,
       "modificaciones_netas_centavos": -38590381490,
       "credito_vigente_centavos": 80707707110,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -2104,7 +2104,7 @@
       "credito_aprobado_documento_centavos": 844658100,
       "modificaciones_netas_centavos": -231805158,
       "credito_vigente_centavos": 612852942,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -2114,7 +2114,7 @@
       "credito_aprobado_documento_centavos": 23815408600,
       "modificaciones_netas_centavos": -438275593,
       "credito_vigente_centavos": 23377133007,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 147
     },
     {
@@ -2124,7 +2124,7 @@
       "credito_aprobado_documento_centavos": 8461976200,
       "modificaciones_netas_centavos": 139860216,
       "credito_vigente_centavos": 8601836416,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -2134,7 +2134,7 @@
       "credito_aprobado_documento_centavos": 40979388400,
       "modificaciones_netas_centavos": 1703117936,
       "credito_vigente_centavos": 42682506336,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -2144,7 +2144,7 @@
       "credito_aprobado_documento_centavos": 21579624100,
       "modificaciones_netas_centavos": 4886222670,
       "credito_vigente_centavos": 26465846770,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 148
     },
     {
@@ -2154,7 +2154,7 @@
       "credito_aprobado_documento_centavos": 41432777600,
       "modificaciones_netas_centavos": 2861314879,
       "credito_vigente_centavos": 44294092479,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -2164,7 +2164,7 @@
       "credito_aprobado_documento_centavos": 178851893600,
       "modificaciones_netas_centavos": -2286191996,
       "credito_vigente_centavos": 176565701604,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 149
     },
     {
@@ -2174,7 +2174,7 @@
       "credito_aprobado_documento_centavos": 72230476600,
       "modificaciones_netas_centavos": 14170495128,
       "credito_vigente_centavos": 86400971728,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -2184,7 +2184,7 @@
       "credito_aprobado_documento_centavos": 133053710600,
       "modificaciones_netas_centavos": 140302717295,
       "credito_vigente_centavos": 273356427895,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 150
     },
     {
@@ -2194,7 +2194,7 @@
       "credito_aprobado_documento_centavos": 32081810300,
       "modificaciones_netas_centavos": -7459220269,
       "credito_vigente_centavos": 24622590031,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 151
     },
     {
@@ -2204,7 +2204,7 @@
       "credito_aprobado_documento_centavos": 86892986600,
       "modificaciones_netas_centavos": 5092900943,
       "credito_vigente_centavos": 91985887543,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 151
     },
     {
@@ -2214,7 +2214,7 @@
       "credito_aprobado_documento_centavos": 83122936300,
       "modificaciones_netas_centavos": 4607174047,
       "credito_vigente_centavos": 87730110347,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 152
     },
     {
@@ -2224,7 +2224,7 @@
       "credito_aprobado_documento_centavos": 16306417200,
       "modificaciones_netas_centavos": 1741800557,
       "credito_vigente_centavos": 18048217757,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 152
     },
     {
@@ -2234,7 +2234,7 @@
       "credito_aprobado_documento_centavos": 5232381600,
       "modificaciones_netas_centavos": -169918720,
       "credito_vigente_centavos": 5062462880,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 152
     },
     {
@@ -2244,7 +2244,7 @@
       "credito_aprobado_documento_centavos": 33168315400,
       "modificaciones_netas_centavos": -227034662,
       "credito_vigente_centavos": 32941280738,
-      "fuente": "CUENTA-INVERSION-2020.pdf",
+      "fuente": "2020-cuenta-inversion.pdf",
       "pagina_pdf": 153
     },
     {
@@ -2254,7 +2254,7 @@
       "credito_aprobado_documento_centavos": 3355261600,
       "modificaciones_netas_centavos": 1011410768,
       "credito_vigente_centavos": 4366672368,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 102
     },
     {
@@ -2264,7 +2264,7 @@
       "credito_aprobado_documento_centavos": 24135663000,
       "modificaciones_netas_centavos": 15722760762,
       "credito_vigente_centavos": 39858423762,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 102
     },
     {
@@ -2274,7 +2274,7 @@
       "credito_aprobado_documento_centavos": 7082626400,
       "modificaciones_netas_centavos": 1338883510,
       "credito_vigente_centavos": 8421509910,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 102
     },
     {
@@ -2284,7 +2284,7 @@
       "credito_aprobado_documento_centavos": 2649664400,
       "modificaciones_netas_centavos": 371308357,
       "credito_vigente_centavos": 3020972757,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 102
     },
     {
@@ -2294,7 +2294,7 @@
       "credito_aprobado_documento_centavos": 117032530800,
       "modificaciones_netas_centavos": 39483064224,
       "credito_vigente_centavos": 156515595024,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 103
     },
     {
@@ -2304,7 +2304,7 @@
       "credito_aprobado_documento_centavos": 125976916500,
       "modificaciones_netas_centavos": 5616753686,
       "credito_vigente_centavos": 131593670186,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 103
     },
     {
@@ -2314,7 +2314,7 @@
       "credito_aprobado_documento_centavos": 716846300,
       "modificaciones_netas_centavos": 301869981,
       "credito_vigente_centavos": 1018716281,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 104
     },
     {
@@ -2324,7 +2324,7 @@
       "credito_aprobado_documento_centavos": 29658716900,
       "modificaciones_netas_centavos": -1384425942,
       "credito_vigente_centavos": 28274290958,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 104
     },
     {
@@ -2334,7 +2334,7 @@
       "credito_aprobado_documento_centavos": 10894435000,
       "modificaciones_netas_centavos": 1943413455,
       "credito_vigente_centavos": 12837848455,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 104
     },
     {
@@ -2344,7 +2344,7 @@
       "credito_aprobado_documento_centavos": 53077698500,
       "modificaciones_netas_centavos": 9058411126,
       "credito_vigente_centavos": 62136109626,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 104
     },
     {
@@ -2354,7 +2354,7 @@
       "credito_aprobado_documento_centavos": 37402065500,
       "modificaciones_netas_centavos": 11003014989,
       "credito_vigente_centavos": 48405080489,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 105
     },
     {
@@ -2364,7 +2364,7 @@
       "credito_aprobado_documento_centavos": 43146686900,
       "modificaciones_netas_centavos": 12106308582,
       "credito_vigente_centavos": 55252995482,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 105
     },
     {
@@ -2374,7 +2374,7 @@
       "credito_aprobado_documento_centavos": 226816089800,
       "modificaciones_netas_centavos": 98660816611,
       "credito_vigente_centavos": 325476906411,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 106
     },
     {
@@ -2384,7 +2384,7 @@
       "credito_aprobado_documento_centavos": 88074221000,
       "modificaciones_netas_centavos": 30675196716,
       "credito_vigente_centavos": 118749417716,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 106
     },
     {
@@ -2394,7 +2394,7 @@
       "credito_aprobado_documento_centavos": 206697196700,
       "modificaciones_netas_centavos": 104745215412,
       "credito_vigente_centavos": 311442412112,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2404,7 +2404,7 @@
       "credito_aprobado_documento_centavos": 25505264800,
       "modificaciones_netas_centavos": 14940043076,
       "credito_vigente_centavos": 40445307876,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2414,7 +2414,7 @@
       "credito_aprobado_documento_centavos": 109968895400,
       "modificaciones_netas_centavos": 25231404594,
       "credito_vigente_centavos": 135200299994,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -2424,7 +2424,7 @@
       "credito_aprobado_documento_centavos": 107068116400,
       "modificaciones_netas_centavos": 35133505585,
       "credito_vigente_centavos": 142201621985,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -2434,7 +2434,7 @@
       "credito_aprobado_documento_centavos": 20306921900,
       "modificaciones_netas_centavos": 3766275788,
       "credito_vigente_centavos": 24073197688,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2444,7 +2444,7 @@
       "credito_aprobado_documento_centavos": 6753191600,
       "modificaciones_netas_centavos": 1515446312,
       "credito_vigente_centavos": 8268637912,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2454,7 +2454,7 @@
       "credito_aprobado_documento_centavos": 102315769600,
       "modificaciones_netas_centavos": 27031553645,
       "credito_vigente_centavos": 129347323245,
-      "fuente": "CUENTA-INVERSION-2021.pdf",
+      "fuente": "2021-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2464,7 +2464,7 @@
       "credito_aprobado_documento_centavos": 5206406900,
       "modificaciones_netas_centavos": 5740959889,
       "credito_vigente_centavos": 10947366789,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 121
     },
     {
@@ -2474,7 +2474,7 @@
       "credito_aprobado_documento_centavos": 58705746200,
       "modificaciones_netas_centavos": 79913898378,
       "credito_vigente_centavos": 138619644578,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 121
     },
     {
@@ -2484,7 +2484,7 @@
       "credito_aprobado_documento_centavos": 11229762700,
       "modificaciones_netas_centavos": 3434624680,
       "credito_vigente_centavos": 14664387380,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 121
     },
     {
@@ -2494,7 +2494,7 @@
       "credito_aprobado_documento_centavos": 4322020400,
       "modificaciones_netas_centavos": 324054650,
       "credito_vigente_centavos": 4646075050,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 122
     },
     {
@@ -2504,7 +2504,7 @@
       "credito_aprobado_documento_centavos": 149851683500,
       "modificaciones_netas_centavos": 61862275081,
       "credito_vigente_centavos": 211713958581,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 122
     },
     {
@@ -2514,7 +2514,7 @@
       "credito_aprobado_documento_centavos": 217120579700,
       "modificaciones_netas_centavos": 34316059127,
       "credito_vigente_centavos": 251436638827,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 123
     },
     {
@@ -2524,7 +2524,7 @@
       "credito_aprobado_documento_centavos": 1403915000,
       "modificaciones_netas_centavos": 571916399,
       "credito_vigente_centavos": 1975831399,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 123
     },
     {
@@ -2534,7 +2534,7 @@
       "credito_aprobado_documento_centavos": 31679822200,
       "modificaciones_netas_centavos": 17373692257,
       "credito_vigente_centavos": 49053514457,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 123
     },
     {
@@ -2544,7 +2544,7 @@
       "credito_aprobado_documento_centavos": 17159543000,
       "modificaciones_netas_centavos": 5559052236,
       "credito_vigente_centavos": 22718595236,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 123
     },
     {
@@ -2554,7 +2554,7 @@
       "credito_aprobado_documento_centavos": 83620290600,
       "modificaciones_netas_centavos": 30522495829,
       "credito_vigente_centavos": 114142786429,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 124
     },
     {
@@ -2564,7 +2564,7 @@
       "credito_aprobado_documento_centavos": 64851420300,
       "modificaciones_netas_centavos": 8792154773,
       "credito_vigente_centavos": 73643575073,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 124
     },
     {
@@ -2574,7 +2574,7 @@
       "credito_aprobado_documento_centavos": 66959190000,
       "modificaciones_netas_centavos": 22901727232,
       "credito_vigente_centavos": 89860917232,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 125
     },
     {
@@ -2584,7 +2584,7 @@
       "credito_aprobado_documento_centavos": 469720620300,
       "modificaciones_netas_centavos": -469720620300,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 125
     },
     {
@@ -2594,7 +2594,7 @@
       "credito_aprobado_documento_centavos": 131316591200,
       "modificaciones_netas_centavos": -131316591200,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 126
     },
     {
@@ -2604,7 +2604,7 @@
       "credito_aprobado_documento_centavos": 299870063400,
       "modificaciones_netas_centavos": -299870063400,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 126
     },
     {
@@ -2614,7 +2614,7 @@
       "credito_aprobado_documento_centavos": 57176990500,
       "modificaciones_netas_centavos": -26411541419,
       "credito_vigente_centavos": 30765449081,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 127
     },
     {
@@ -2624,7 +2624,7 @@
       "credito_aprobado_documento_centavos": 181411523300,
       "modificaciones_netas_centavos": 60269885559,
       "credito_vigente_centavos": 241681408859,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 127
     },
     {
@@ -2634,7 +2634,7 @@
       "credito_aprobado_documento_centavos": 172528842100,
       "modificaciones_netas_centavos": 81625190440,
       "credito_vigente_centavos": 254154032540,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 128
     },
     {
@@ -2644,7 +2644,7 @@
       "credito_aprobado_documento_centavos": 31441859200,
       "modificaciones_netas_centavos": 15816888574,
       "credito_vigente_centavos": 47258747774,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 128
     },
     {
@@ -2654,7 +2654,7 @@
       "credito_aprobado_documento_centavos": 10844748200,
       "modificaciones_netas_centavos": -10844748200,
       "credito_vigente_centavos": 0,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 128
     },
     {
@@ -2664,7 +2664,7 @@
       "credito_aprobado_documento_centavos": 234534646700,
       "modificaciones_netas_centavos": 86019916835,
       "credito_vigente_centavos": 320554563535,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 129
     },
     {
@@ -2674,7 +2674,7 @@
       "credito_aprobado_documento_centavos": 0,
       "modificaciones_netas_centavos": 455770271094,
       "credito_vigente_centavos": 455770271094,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 129
     },
     {
@@ -2684,7 +2684,7 @@
       "credito_aprobado_documento_centavos": 0,
       "modificaciones_netas_centavos": 484943195649,
       "credito_vigente_centavos": 484943195649,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 130
     },
     {
@@ -2694,7 +2694,7 @@
       "credito_aprobado_documento_centavos": 0,
       "modificaciones_netas_centavos": 462802897755,
       "credito_vigente_centavos": 462802897755,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 130
     },
     {
@@ -2704,7 +2704,7 @@
       "credito_aprobado_documento_centavos": 0,
       "modificaciones_netas_centavos": 64403734990,
       "credito_vigente_centavos": 64403734990,
-      "fuente": "CUENTA-INVERSION-2022.pdf",
+      "fuente": "2022-cuenta-inversion.pdf",
       "pagina_pdf": 130
     },
     {
@@ -2714,7 +2714,7 @@
       "credito_aprobado_documento_centavos": 15811269100,
       "modificaciones_netas_centavos": 36388522252,
       "credito_vigente_centavos": 52199791352,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2724,7 +2724,7 @@
       "credito_aprobado_documento_centavos": 225454185200,
       "modificaciones_netas_centavos": 91398688997,
       "credito_vigente_centavos": 316852874197,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2734,7 +2734,7 @@
       "credito_aprobado_documento_centavos": 21851950300,
       "modificaciones_netas_centavos": 11692648386,
       "credito_vigente_centavos": 33544598686,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2744,7 +2744,7 @@
       "credito_aprobado_documento_centavos": 6957163200,
       "modificaciones_netas_centavos": 3386205893,
       "credito_vigente_centavos": 10343369093,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2754,7 +2754,7 @@
       "credito_aprobado_documento_centavos": 356095660900,
       "modificaciones_netas_centavos": 25973709284,
       "credito_vigente_centavos": 382069370184,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 110
     },
     {
@@ -2764,7 +2764,7 @@
       "credito_aprobado_documento_centavos": 368124704700,
       "modificaciones_netas_centavos": 533854696438,
       "credito_vigente_centavos": 901979401138,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 111
     },
     {
@@ -2774,7 +2774,7 @@
       "credito_aprobado_documento_centavos": 2776790100,
       "modificaciones_netas_centavos": 741821763,
       "credito_vigente_centavos": 3518611863,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 111
     },
     {
@@ -2784,7 +2784,7 @@
       "credito_aprobado_documento_centavos": 85482694200,
       "modificaciones_netas_centavos": 17990074495,
       "credito_vigente_centavos": 103472768695,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 113
     },
     {
@@ -2794,7 +2794,7 @@
       "credito_aprobado_documento_centavos": 35028196900,
       "modificaciones_netas_centavos": 12339445342,
       "credito_vigente_centavos": 47367642242,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 113
     },
     {
@@ -2804,7 +2804,7 @@
       "credito_aprobado_documento_centavos": 168372269000,
       "modificaciones_netas_centavos": 75018041175,
       "credito_vigente_centavos": 243390310175,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 114
     },
     {
@@ -2814,7 +2814,7 @@
       "credito_aprobado_documento_centavos": 120616216600,
       "modificaciones_netas_centavos": 26862789694,
       "credito_vigente_centavos": 147479006294,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 115
     },
     {
@@ -2824,7 +2824,7 @@
       "credito_aprobado_documento_centavos": 131693290000,
       "modificaciones_netas_centavos": 42181558590,
       "credito_vigente_centavos": 173874848590,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 117
     },
     {
@@ -2834,7 +2834,7 @@
       "credito_aprobado_documento_centavos": 109554800500,
       "modificaciones_netas_centavos": -45861428236,
       "credito_vigente_centavos": 63693372264,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 119
     },
     {
@@ -2844,7 +2844,7 @@
       "credito_aprobado_documento_centavos": 343956961800,
       "modificaciones_netas_centavos": 170978051919,
       "credito_vigente_centavos": 514935013719,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 120
     },
     {
@@ -2854,7 +2854,7 @@
       "credito_aprobado_documento_centavos": 349721679400,
       "modificaciones_netas_centavos": 170692740435,
       "credito_vigente_centavos": 520414419835,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 122
     },
     {
@@ -2864,7 +2864,7 @@
       "credito_aprobado_documento_centavos": 64801755900,
       "modificaciones_netas_centavos": 28895249574,
       "credito_vigente_centavos": 93697005474,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 124
     },
     {
@@ -2874,7 +2874,7 @@
       "credito_aprobado_documento_centavos": 467548367800,
       "modificaciones_netas_centavos": 270432233544,
       "credito_vigente_centavos": 737980601344,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 126
     },
     {
@@ -2884,7 +2884,7 @@
       "credito_aprobado_documento_centavos": 477004326500,
       "modificaciones_netas_centavos": 275456274100,
       "credito_vigente_centavos": 752460600600,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 131
     },
     {
@@ -2894,7 +2894,7 @@
       "credito_aprobado_documento_centavos": 557768166000,
       "modificaciones_netas_centavos": 570692233602,
       "credito_vigente_centavos": 1128460399602,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 132
     },
     {
@@ -2904,7 +2904,7 @@
       "credito_aprobado_documento_centavos": 531152551100,
       "modificaciones_netas_centavos": 225343432861,
       "credito_vigente_centavos": 756495983961,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 136
     },
     {
@@ -2914,7 +2914,7 @@
       "credito_aprobado_documento_centavos": 94814970700,
       "modificaciones_netas_centavos": 54849568432,
       "credito_vigente_centavos": 149664539132,
-      "fuente": "Cuenta-Inversion-2023.pdf",
+      "fuente": "2023-cuenta-inversion.pdf",
       "pagina_pdf": 138
     },
     {
@@ -2924,7 +2924,7 @@
       "credito_aprobado_documento_centavos": 37328944900,
       "modificaciones_netas_centavos": -2889993551,
       "credito_vigente_centavos": 34438951349,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2934,7 +2934,7 @@
       "credito_aprobado_documento_centavos": 64334501600,
       "modificaciones_netas_centavos": 36085956510,
       "credito_vigente_centavos": 100420458110,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2944,7 +2944,7 @@
       "credito_aprobado_documento_centavos": 20946179600,
       "modificaciones_netas_centavos": 7632760844,
       "credito_vigente_centavos": 28578940444,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2954,7 +2954,7 @@
       "credito_aprobado_documento_centavos": 818137485600,
       "modificaciones_netas_centavos": -112260945295,
       "credito_vigente_centavos": 705876540305,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 107
     },
     {
@@ -2964,7 +2964,7 @@
       "credito_aprobado_documento_centavos": 1152843383300,
       "modificaciones_netas_centavos": 654731369105,
       "credito_vigente_centavos": 1807574752405,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -2974,7 +2974,7 @@
       "credito_aprobado_documento_centavos": 8763572600,
       "modificaciones_netas_centavos": 3539019656,
       "credito_vigente_centavos": 12302592256,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -2984,7 +2984,7 @@
       "credito_aprobado_documento_centavos": 321591252000,
       "modificaciones_netas_centavos": 165613782950,
       "credito_vigente_centavos": 487205034950,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -2994,7 +2994,7 @@
       "credito_aprobado_documento_centavos": 91745112100,
       "modificaciones_netas_centavos": 49259395764,
       "credito_vigente_centavos": 141004507864,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -3004,7 +3004,7 @@
       "credito_aprobado_documento_centavos": 83022433600,
       "modificaciones_netas_centavos": 116726257377,
       "credito_vigente_centavos": 199748690977,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -3014,7 +3014,7 @@
       "credito_aprobado_documento_centavos": 1330196572400,
       "modificaciones_netas_centavos": 880891374208,
       "credito_vigente_centavos": 2211087946608,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 110
     },
     {
@@ -3024,7 +3024,7 @@
       "credito_aprobado_documento_centavos": 371195582500,
       "modificaciones_netas_centavos": 162372979492,
       "credito_vigente_centavos": 533568561992,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 110
     },
     {
@@ -3034,7 +3034,7 @@
       "credito_aprobado_documento_centavos": 1066231901100,
       "modificaciones_netas_centavos": 426629403155,
       "credito_vigente_centavos": 1492861304255,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 111
     },
     {
@@ -3044,7 +3044,7 @@
       "credito_aprobado_documento_centavos": 208569064000,
       "modificaciones_netas_centavos": 115524840532,
       "credito_vigente_centavos": 324093904532,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 111
     },
     {
@@ -3054,7 +3054,7 @@
       "credito_aprobado_documento_centavos": 397764877800,
       "modificaciones_netas_centavos": 159000615152,
       "credito_vigente_centavos": 556765492952,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 112
     },
     {
@@ -3064,7 +3064,7 @@
       "credito_aprobado_documento_centavos": 3261025021300,
       "modificaciones_netas_centavos": 2648558912559,
       "credito_vigente_centavos": 5909583933859,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 112
     },
     {
@@ -3074,7 +3074,7 @@
       "credito_aprobado_documento_centavos": 623971209400,
       "modificaciones_netas_centavos": 389152018962,
       "credito_vigente_centavos": 1013123228362,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 113
     },
     {
@@ -3084,7 +3084,7 @@
       "credito_aprobado_documento_centavos": 614907422200,
       "modificaciones_netas_centavos": 304606732232,
       "credito_vigente_centavos": 919514154432,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 114
     },
     {
@@ -3094,7 +3094,7 @@
       "credito_aprobado_documento_centavos": 169364210100,
       "modificaciones_netas_centavos": 101835850956,
       "credito_vigente_centavos": 271200061056,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 114
     },
     {
@@ -3104,7 +3104,7 @@
       "credito_aprobado_documento_centavos": 12389119600,
       "modificaciones_netas_centavos": 39087131252,
       "credito_vigente_centavos": 51476250852,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 114
     },
     {
@@ -3114,7 +3114,7 @@
       "credito_aprobado_documento_centavos": 58250359900,
       "modificaciones_netas_centavos": 101562612745,
       "credito_vigente_centavos": 159812972645,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 115
     },
     {
@@ -3124,7 +3124,7 @@
       "credito_aprobado_documento_centavos": 93896248100,
       "modificaciones_netas_centavos": 94578258484,
       "credito_vigente_centavos": 188474506584,
-      "fuente": "CUENTA-INVERSION-2024.pdf",
+      "fuente": "2024-cuenta-inversion.pdf",
       "pagina_pdf": 115
     },
     {
@@ -3134,7 +3134,7 @@
       "credito_aprobado_documento_centavos": 45822878300,
       "modificaciones_netas_centavos": 4548103919,
       "credito_vigente_centavos": 50370982219,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -3144,7 +3144,7 @@
       "credito_aprobado_documento_centavos": 129877098700,
       "modificaciones_netas_centavos": 10382898523,
       "credito_vigente_centavos": 140259997223,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -3154,7 +3154,7 @@
       "credito_aprobado_documento_centavos": 37478480000,
       "modificaciones_netas_centavos": 7367230754,
       "credito_vigente_centavos": 44845710754,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -3164,7 +3164,7 @@
       "credito_aprobado_documento_centavos": 2094762981800,
       "modificaciones_netas_centavos": -401957327789,
       "credito_vigente_centavos": 1692805654011,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 108
     },
     {
@@ -3174,7 +3174,7 @@
       "credito_aprobado_documento_centavos": 2089555775500,
       "modificaciones_netas_centavos": 604670423963,
       "credito_vigente_centavos": 2694226199463,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -3184,7 +3184,7 @@
       "credito_aprobado_documento_centavos": 15952508900,
       "modificaciones_netas_centavos": 1213938240,
       "credito_vigente_centavos": 17166447140,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 109
     },
     {
@@ -3194,7 +3194,7 @@
       "credito_aprobado_documento_centavos": 628503812500,
       "modificaciones_netas_centavos": 84760802873,
       "credito_vigente_centavos": 713264615373,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 110
     },
     {
@@ -3204,7 +3204,7 @@
       "credito_aprobado_documento_centavos": 180662849700,
       "modificaciones_netas_centavos": 36756421553,
       "credito_vigente_centavos": 217419271253,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 110
     },
     {
@@ -3214,7 +3214,7 @@
       "credito_aprobado_documento_centavos": 268576902000,
       "modificaciones_netas_centavos": -93255548576,
       "credito_vigente_centavos": 175321353424,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 110
     },
     {
@@ -3224,7 +3224,7 @@
       "credito_aprobado_documento_centavos": 2637506858900,
       "modificaciones_netas_centavos": 741794704705,
       "credito_vigente_centavos": 3379301563605,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 111
     },
     {
@@ -3234,7 +3234,7 @@
       "credito_aprobado_documento_centavos": 675890404400,
       "modificaciones_netas_centavos": 139671525903,
       "credito_vigente_centavos": 815561930303,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 111
     },
     {
@@ -3244,7 +3244,7 @@
       "credito_aprobado_documento_centavos": 1633097764200,
       "modificaciones_netas_centavos": 837623681425,
       "credito_vigente_centavos": 2470721445625,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 112
     },
     {
@@ -3254,7 +3254,7 @@
       "credito_aprobado_documento_centavos": 422022778800,
       "modificaciones_netas_centavos": 78212435439,
       "credito_vigente_centavos": 500235214239,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 112
     },
     {
@@ -3264,7 +3264,7 @@
       "credito_aprobado_documento_centavos": 626333402800,
       "modificaciones_netas_centavos": 156571084164,
       "credito_vigente_centavos": 782904486964,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 113
     },
     {
@@ -3274,7 +3274,7 @@
       "credito_aprobado_documento_centavos": 7730585133100,
       "modificaciones_netas_centavos": 1446546443698,
       "credito_vigente_centavos": 9177131576798,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 113
     },
     {
@@ -3284,7 +3284,7 @@
       "credito_aprobado_documento_centavos": 1348239538900,
       "modificaciones_netas_centavos": 372662732145,
       "credito_vigente_centavos": 1720902271045,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 114
     },
     {
@@ -3294,7 +3294,7 @@
       "credito_aprobado_documento_centavos": 1161828131800,
       "modificaciones_netas_centavos": 330598642585,
       "credito_vigente_centavos": 1492426774385,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 115
     },
     {
@@ -3304,7 +3304,7 @@
       "credito_aprobado_documento_centavos": 314338169600,
       "modificaciones_netas_centavos": 110637580630,
       "credito_vigente_centavos": 424975750230,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 115
     },
     {
@@ -3314,7 +3314,7 @@
       "credito_aprobado_documento_centavos": 65161391300,
       "modificaciones_netas_centavos": 10877077386,
       "credito_vigente_centavos": 76038468686,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 115
     },
     {
@@ -3324,7 +3324,7 @@
       "credito_aprobado_documento_centavos": 196442585500,
       "modificaciones_netas_centavos": 128914026940,
       "credito_vigente_centavos": 325356612440,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 116
     },
     {
@@ -3334,8 +3334,82 @@
       "credito_aprobado_documento_centavos": 206964433200,
       "modificaciones_netas_centavos": 42634197580,
       "credito_vigente_centavos": 249598630780,
-      "fuente": "Cuenta-inversion-2025.pdf",
+      "fuente": "2025-cuenta-inversion.pdf",
       "pagina_pdf": 116
+    }
+  ],
+  "intereses_deuda": [
+    {
+      "anio": 2020,
+      "jurisdiccion_codigo": "1110151000",
+      "jurisdiccion_nombre": "Servicios de la Deuda",
+      "programa_codigo": "01.00.00",
+      "programa_nombre": "Pago de Intereses",
+      "credito_aprobado_documento_centavos": 8102304700,
+      "modificaciones_netas_centavos": 2507154073,
+      "credito_vigente_centavos": 10609458773,
+      "fuente": "2020-cuenta-inversion.pdf",
+      "pagina_pdf": 75
+    },
+    {
+      "anio": 2021,
+      "jurisdiccion_codigo": "1110151000",
+      "jurisdiccion_nombre": "Servicios de la Deuda",
+      "programa_codigo": "01.00.00",
+      "programa_nombre": "Pago de Intereses",
+      "credito_aprobado_documento_centavos": 13094634300,
+      "modificaciones_netas_centavos": 3787083652,
+      "credito_vigente_centavos": 16881717952,
+      "fuente": "2021-cuenta-inversion.pdf",
+      "pagina_pdf": 43
+    },
+    {
+      "anio": 2022,
+      "jurisdiccion_codigo": "1110151000",
+      "jurisdiccion_nombre": "Servicios de la Deuda",
+      "programa_codigo": "01.00.00",
+      "programa_nombre": "Pago de Intereses",
+      "credito_aprobado_documento_centavos": 8480856800,
+      "modificaciones_netas_centavos": 28599208491,
+      "credito_vigente_centavos": 37080065291,
+      "fuente": "2022-cuenta-inversion.pdf",
+      "pagina_pdf": 47
+    },
+    {
+      "anio": 2023,
+      "jurisdiccion_codigo": "1110151000",
+      "jurisdiccion_nombre": "Servicios de la Deuda",
+      "programa_codigo": "01.00.00",
+      "programa_nombre": "Pago de Intereses",
+      "credito_aprobado_documento_centavos": 64882752700,
+      "modificaciones_netas_centavos": 35973068497,
+      "credito_vigente_centavos": 100855821197,
+      "fuente": "2023-cuenta-inversion.pdf",
+      "pagina_pdf": 51
+    },
+    {
+      "anio": 2024,
+      "jurisdiccion_codigo": "1110151000",
+      "jurisdiccion_nombre": "Servicios de la Deuda",
+      "programa_codigo": "01.00.00",
+      "programa_nombre": "Pago de Intereses",
+      "credito_aprobado_documento_centavos": 152560540300,
+      "modificaciones_netas_centavos": -22714507035,
+      "credito_vigente_centavos": 129846033265,
+      "fuente": "2024-cuenta-inversion.pdf",
+      "pagina_pdf": 37
+    },
+    {
+      "anio": 2025,
+      "jurisdiccion_codigo": "1110151000",
+      "jurisdiccion_nombre": "Servicios de la Deuda",
+      "programa_codigo": "01.00.00",
+      "programa_nombre": "Pago de Intereses",
+      "credito_aprobado_documento_centavos": 249411992100,
+      "modificaciones_netas_centavos": -120960281356,
+      "credito_vigente_centavos": 128451710744,
+      "fuente": "2025-cuenta-inversion.pdf",
+      "pagina_pdf": 38
     }
   ]
 }
