@@ -521,8 +521,9 @@ function renderPublicSummary() {
   const debtPredicate = (row) => row.codigo === "7.0.0.0", debt2024 = summaryClassificationAmount("objeto_gasto", "2024", debtPredicate), debt2027 = summaryClassificationAmount("objeto_gasto", "2027", debtPredicate), debtShare2024 = summaryClassificationShare("objeto_gasto", "2024", debtPredicate), debtShare2027 = summaryClassificationShare("objeto_gasto", "2027", debtPredicate);
   const perceivedResource = (period, code) => resourceData.filter((row) => row.fecha_corte === period && row.rubro_codigo === code).reduce((result, row) => result + cents(row, "recurso_percibido_centavos"), 0), fines2026June = perceivedResource("30/06/2026", "12.6.01.00"), fines2026October = perceivedResource("31/10/2026", "12.6.01.00"), fines2027 = resourceAmount(["12.6.01.00"]);
 
-  $("#summary-project-total").textContent = formatBillions(projectTotal);
-  $("#summary-project-growth").textContent = `${totalGrowth >= 0 ? "+" : "−"}${formatPercent(Math.abs(totalGrowth))} nominal frente al presupuesto 2026`;
+  const summaryProjectTotal = $("#summary-project-total"), summaryProjectGrowth = $("#summary-project-growth");
+  if (summaryProjectTotal) summaryProjectTotal.textContent = formatBillions(projectTotal);
+  if (summaryProjectGrowth) summaryProjectGrowth.textContent = `${totalGrowth >= 0 ? "+" : "−"}${formatPercent(Math.abs(totalGrowth))} nominal frente al presupuesto 2026`;
 
   const keyCards = [
     { index: "1", title: "Retroceso del gasto social", value: budgetShare(social2027), kicker: summaryChangeMarkup(social2027 - socialBase, "respecto a 2024"), copy: `<p>En el Presupuesto 2027 los <strong>Servicios Sociales representan ${budgetShare(social2027)}</strong>, una caída de ${Math.abs(social2027 - socialBase).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} p.p. respecto a 2024.</p><p class="summary-key-question">¿Ves la ciudad más limpia?</p><p>La Municipalidad destina a Recolección de residuos, barrido y limpieza <strong>${formatBillions(cleaning2027)}</strong>. Aunque son más pesos, su participación baja de ${budgetShare(cleaningShare2024)} a ${budgetShare(cleaningShare2027)}: <strong>disminuye ${Math.abs(cleaningShare2027 - cleaningShare2024).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} p.p.</strong></p>`, tone: "teal" },
