@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261130-2" />
+    <link rel="stylesheet" href="styles.css?v=20261201-1" />
   </head>
   <body>
     <header class="site-header">
@@ -91,13 +91,13 @@
         </div>
 
         <section class="budgets-section panel budget-years-panel" aria-labelledby="budget-years-title">
-          <div class="public-section-heading"><div><p class="eyebrow">Tamaño del presupuesto</p><h2 id="budget-years-title">Presupuesto aprobado y crédito vigente</h2></div><p>El tramo azul muestra el presupuesto aprobado. El tramo superior completa la diferencia hasta el crédito vigente de cierre; para 2026 se utiliza el último corte disponible, octubre.</p></div>
+          <div class="public-section-heading"><div><p class="eyebrow">Tamaño del presupuesto</p><h2 id="budget-years-title">Presupuesto aprobado y crédito vigente</h2></div><p>El tramo azul muestra el presupuesto aprobado. El tramo superior completa la diferencia hasta el crédito vigente de cierre; para 2026 se utiliza el último corte disponible, noviembre.</p></div>
           <div id="budget-years-chart-wrap" class="budget-years-chart" tabindex="0" aria-label="Gráfico con los presupuestos de 2024 a 2027">
             <div class="budget-years-chart-inner"><canvas id="budget-years-chart"></canvas></div>
           </div>
-          <div class="budget-years-legend" aria-label="Referencias del gráfico"><span><i class="budget-years-bar-key"></i>Presupuesto aprobado</span><span><i class="budget-years-closing-key"></i>Diferencia hasta cierre anual</span><span><i class="budget-years-monthly-key"></i>Diferencia hasta octubre 2026</span><span><i class="budget-years-line-key"></i>Aumento del presupuesto aprobado</span><span><i class="budget-project-key"></i>2027 · Proyecto de Presupuesto</span></div>
+          <div class="budget-years-legend" aria-label="Referencias del gráfico"><span><i class="budget-years-bar-key"></i>Presupuesto aprobado</span><span><i class="budget-years-closing-key"></i>Diferencia hasta cierre anual</span><span><i class="budget-years-monthly-key"></i>Diferencia hasta noviembre 2026</span><span><i class="budget-years-line-key"></i>Aumento del presupuesto aprobado</span><span><i class="budget-project-key"></i>2027 · Proyecto de Presupuesto</span></div>
           <p class="budget-chart-mobile-note">Deslizá el gráfico para ver todos los años.</p>
-          <p class="budget-source-note">Crédito vigente: Cuentas de Inversión 2020–2025. Para 2026 se usa el informe mensual al 31/10/2026; todavía no existe Cuenta de Inversión anual. El Proyecto 2027 no tiene crédito vigente ni ejecución.</p>
+          <p class="budget-source-note">Crédito vigente: Cuentas de Inversión 2020–2025. Para 2026 se usa el informe mensual al 30/11/2026; todavía no existe Cuenta de Inversión anual. El Proyecto 2027 no tiene crédito vigente ni ejecución.</p>
         </section>
 
         <div class="budget-analysis-divider" role="separator"><span>Análisis por función</span></div>
@@ -140,7 +140,7 @@
             <div class="table-wrap"><table class="budget-functions-table budget-secretaries-table"><thead><tr id="budget-secretaries-head"></tr></thead><tbody id="budget-secretaries-table"></tbody></table></div>
             <button id="toggle-budget-secretaries" class="public-inline-link" type="button" aria-expanded="false">Ver todas las áreas <span aria-hidden="true">↓</span></button>
           </div>
-          <p class="budget-source-note">Fuente: crédito vigente al cierre de las Cuentas de Inversión 2020–2025; crédito vigente a octubre para 2026; Proyecto de Presupuesto para 2027. Los nombres reflejan el organigrama de cada año, por lo que un cambio de denominación puede interrumpir una serie.</p>
+          <p class="budget-source-note">Fuente: crédito vigente al cierre de las Cuentas de Inversión 2020–2025; crédito vigente a noviembre para 2026; Proyecto de Presupuesto para 2027. Los nombres reflejan el organigrama de cada año, por lo que un cambio de denominación puede interrumpir una serie.</p>
         </section>
 
         <section class="budgets-section panel budget-composition-panel" aria-labelledby="budget-composition-title">
@@ -554,6 +554,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261130-2"></script>
+    <script src="app.js?v=20261201-1"></script>
   </body>
 </html>

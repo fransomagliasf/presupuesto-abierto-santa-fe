@@ -2,7 +2,7 @@
 
 Sitio estático para explorar la ejecución presupuestaria municipal. Actualmente
 incluye los informes mensuales de gastos por objeto y fuente de financiamiento,
-recursos por rubro y Fondos Especiales de enero a octubre de 2026.
+recursos por rubro y Fondos Especiales de enero a noviembre de 2026.
 
 La interfaz usa JavaScript y CSS nativos. Las visualizaciones se renderizan con
 **Chart.js 4.4.7**, cargado desde jsDelivr con una versión fijada en

@@ -22,8 +22,10 @@ Una fila sin señal pasó estos cuatro controles exactos:
 3. Crédito vigente − devengado = crédito vigente − devengado calculado.
 4. Devengado no pagado = devengado − pagado.
 
-La fuente original debe conservarse junto a cada publicación futura. Para
-regenerar un CSV se necesita `pdftotext` y se ejecuta:
+La fuente original debe conservarse junto a cada publicación futura. Los PDF
+mensuales incorporados al repositorio se archivan en
+`recursos/fuentes/seguimiento-mensual/`. Para regenerar un CSV se necesita
+`pdftotext` y se ejecuta:
 
 ```sh
 python3 scripts/extract_gastos_por_objeto.py INFORME.pdf data/processed/gastos_por_objeto_YYYY-MM-DD.csv
@@ -60,7 +62,7 @@ Cada fila pasa tres controles exactos:
 3. Devengado − percibido = diferencia informada.
 
 El extractor también compara la suma de los conceptos con el `TOTAL GENERAL`
-impreso. En los diez informes de enero a octubre de 2026 las filas pasan
+impreso. En los once informes de enero a noviembre de 2026 las filas pasan
 los controles, pero el total impreso de devengado y percibido supera el detalle
 en `$ 200.721,46`. Esa diferencia del documento fuente queda registrada en
 `total_general_reconcilia` y `diferencias_total_general_centavos`; no se altera
@@ -86,7 +88,7 @@ El extractor controla exactamente que:
 4. La suma de los fondos coincide con cada total de origen y con el total
    general impreso.
 
-Los diez cierres de enero a octubre de 2026 pasan todos los controles. El
+Los once cierres de enero a noviembre de 2026 pasan todos los controles. El
 fondo `35.1.01.51` cambia a una denominación abreviada desde junio; se conserva
 el texto publicado y la aplicación lo unifica por código.
 
@@ -142,7 +144,7 @@ vigente total de cada cierre anual. Esta apertura está disponible hasta 2025.
 `jurisdicciones` contiene el crédito vigente por secretaría o área
 presupuestaria extraído del cuadro por categoría programática. También se
 valida que la suma de todas las jurisdicciones coincida con el total anual. La
-interfaz completa 2026 con el corte mensual de octubre y 2027 con el proyecto.
+interfaz completa 2026 con el corte mensual de noviembre y 2027 con el proyecto.
 
 `intereses_deuda` conserva únicamente el programa `01.00.00 - Pago de
 Intereses` de la jurisdicción Servicios de la Deuda. La comparación de la
@@ -150,7 +152,7 @@ función 510 usa esta serie para no sumar el programa `92.00.00 - Cancelación d
 Deuda` a las barras de intereses.
 
 Para 2026 no existe todavía una Cuenta de Inversión anual: el registro se toma
-del informe mensual de gastos al 31/10/2026 y queda identificado como corte
+del informe mensual de gastos al 30/11/2026 y queda identificado como corte
 mensual. El script reproducible es `extract_credito_vigente_cierres.py`.
 
 ## Proyecto de Presupuesto 2027

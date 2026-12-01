@@ -85,14 +85,14 @@
     {
       "anio": 2026,
       "tipo_corte": "corte_mensual",
-      "periodo_referencia": "Ejecución mensual al 31/10/2026",
+      "periodo_referencia": "Ejecución mensual al 30/11/2026",
       "credito_inicial_documento_texto": null,
       "credito_inicial_documento_centavos": 29588141529900,
       "modificaciones_netas_texto": null,
-      "modificaciones_netas_centavos": 1853249586493,
+      "modificaciones_netas_centavos": 5911152513481,
       "credito_vigente_texto": null,
-      "credito_vigente_centavos": 31441391116393,
-      "fuente": "gastos_por_objeto_2026-10-31.csv",
+      "credito_vigente_centavos": 35499294043381,
+      "fuente": "gastos_por_objeto_2026-11-30.csv",
       "pagina_pdf": null
     }
   ],
