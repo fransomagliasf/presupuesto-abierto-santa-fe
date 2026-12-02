@@ -1256,7 +1256,8 @@ async function init() {
     fillFilters(); fillResourceFilters(); fillFundFilters(); fillBudgetFunctionFilter(); fillBudgetFinalityFilter(); render(); renderResources(false); renderFunds(false); renderBudgets(false); renderPublicSummary(); renderGuideDirectory();
     document.querySelectorAll("[data-period-year-toggle]").forEach((button) => button.addEventListener("click", () => { const months = button.closest(".period-year").querySelector(".month-list"), expanded = months.hidden; months.hidden = !expanded; button.classList.toggle("expanded", expanded); button.setAttribute("aria-expanded", String(expanded)); }));
     const latestLoadedPeriod = [...periods(), ...resourcePeriods(), ...fundPeriods()].sort((a, b) => date({ fecha_corte: a }) - date({ fecha_corte: b })).at(-1);
-    $("#updated-period").textContent = latestLoadedPeriod ? updateDateFormat.format(date({ fecha_corte: latestLoadedPeriod })) : "Sin datos";
+    const updatedPeriod = $("#updated-period");
+    if (updatedPeriod) updatedPeriod.textContent = latestLoadedPeriod ? updateDateFormat.format(date({ fecha_corte: latestLoadedPeriod })) : "Sin datos";
     $("#period-filter").addEventListener("click", (event) => {
       const yearButton = event.target.closest("[data-year]");
       if (yearButton) {
@@ -1332,6 +1333,6 @@ async function init() {
     document.querySelectorAll("[data-fund-ranking]").forEach((button) => button.addEventListener("click", () => { fundRankingMetric = button.dataset.fundRanking; renderFunds(); }));
     document.querySelectorAll("[data-fund-chart]").forEach((button) => button.addEventListener("click", () => { fundActiveChart = button.dataset.fundChart; document.querySelectorAll("[data-fund-chart]").forEach((item) => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); }); renderFundChart(fundFilteredRows()); }));
     $("#fund-show-values").addEventListener("change", (event) => { fundShowValues = event.target.checked; renderFundChart(fundFilteredRows()); });
-  } catch (error) { $("#updated-period").textContent = "Error al cargar"; console.error(error); }
+  } catch (error) { const updatedPeriod = $("#updated-period"); if (updatedPeriod) updatedPeriod.textContent = "Error al cargar"; console.error(error); }
 }
 init();
