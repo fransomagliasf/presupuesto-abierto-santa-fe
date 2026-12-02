@@ -177,6 +177,7 @@ main { width: min(1540px, calc(100% - 1rem)); }
 .summary-key-red .summary-key-metric > strong { color: #aa3e4a; }
 .summary-contract-copy { font-weight: 850 !important; }
 .summary-contract-lead { color: #62569b !important; font-size: clamp(1.55rem, 2.7vw, 2.25rem); letter-spacing: -.035em; line-height: 1.15; }
+.summary-contract-detail { display: block; margin-top: .45rem; }
 .summary-priority-summary-block { display: grid; gap: 1.2rem; padding: clamp(1.25rem, 2.5vw, 1.8rem); border: 1px solid #d7e0e9; border-radius: 16px; background: #f8fafc; }
 .summary-priority-summary-heading h3 { margin: 0; color: #21364f; font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
 .summary-priority-summary-heading > p:last-child { max-width: 980px; margin: .5rem 0 0; color: #53637a; font-size: .92rem; line-height: 1.6; }
