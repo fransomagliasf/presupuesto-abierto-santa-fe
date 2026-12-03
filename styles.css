@@ -684,3 +684,51 @@ th.project-budget-column small { display: block; margin-top: .18rem; font-size: 
 /* Ancho editorial general: el menú y el fondo del banner conservan el ancho completo. */
 main { width: 80%; max-width: none; }
 .site-footer { padding-inline: 10%; }
+
+/* Portada de ancho completo, con el texto alineado al ancho editorial. */
+.public-summary-page { margin-top: -1.5rem; }
+.summary-hero-banner {
+  width: 125%;
+  margin-inline: -12.5%;
+  padding-inline: 10%;
+  box-shadow: none;
+  clip-path: none;
+}
+
+/* Jerarquía de lectura de las cuatro entradas del resumen. */
+.summary-section-nav a > span {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  letter-spacing: .015em;
+}
+.summary-section-nav a > strong {
+  margin-top: 1.05rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.55rem, 1.8vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+.summary-section-nav a > small { font-size: .88rem; }
+
+/* Frases principales de las tarjetas del apartado 1. */
+.summary-key-card .summary-key-copy .summary-key-emphasis {
+  font-size: clamp(1.35rem, 2.25vw, 1.95rem);
+  font-weight: 850;
+  letter-spacing: -.025em;
+  line-height: 1.22;
+}
+.summary-key-card .summary-key-copy .summary-key-statement { font-weight: 850; }
+.summary-key-red .summary-key-emphasis strong { color: #aa3e4a; }
+.summary-key-teal .summary-key-statement strong { color: #087269; }
+.summary-key-amber .summary-key-statement strong { color: #9a6511; }
+.summary-key-card .summary-key-copy .summary-key-shares,
+.summary-key-card .summary-key-copy .summary-key-detail {
+  margin-top: .85rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 700px) {
+  .summary-section-nav a { min-height: 0; }
+  .summary-section-nav a > strong { font-size: clamp(1.55rem, 6.5vw, 1.9rem); }
+}
