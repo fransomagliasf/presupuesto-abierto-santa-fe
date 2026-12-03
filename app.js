@@ -512,8 +512,6 @@ function summaryClassificationShare(collection, year, predicate) { const total =
 function summaryPointChange(value) { if (value === null || !Number.isFinite(value)) return "—"; const decimals = Math.abs(value) < 1 ? 2 : 1; return `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toLocaleString("es-AR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} p.p.`; }
 function summaryChangeMarkup(value, comparison) { const direction = value > 0 ? "up" : value < 0 ? "down" : "flat"; return `<span class="summary-change summary-change-${direction}">${summaryPointChange(value)} <small>${escapeHtml(comparison)}</small></span>`; }
 function renderPublicSummary() {
-  const totalByYear = budgetTotalsByYear(), projectTotal = totalByYear.get(BUDGET_PROJECT_YEAR) || projectBudgetData.meta.total_centavos || 0;
-  const projectResources = projectBudgetData.recursos || [], resourceAmount = (codes) => projectResources.filter((row) => codes.includes(row.rubro_codigo)).reduce((result, row) => result + Number(row.monto_centavos || 0), 0);
   const cleaning2027 = summaryFunctionAmount("393", "2027"), cleaningShare2024 = summaryFunctionShare("393", "2024"), cleaningShare2027 = summaryFunctionShare("393", "2027");
   const debtPredicate = (row) => row.codigo === "7.0.0.0", debt2024 = summaryClassificationAmount("objeto_gasto", "2024", debtPredicate), debt2027 = summaryClassificationAmount("objeto_gasto", "2027", debtPredicate), debtShare2027 = summaryClassificationShare("objeto_gasto", "2027", debtPredicate);
   const servicesPredicate = (row) => row.codigo === "3.0.0.0", servicesShare2027 = summaryClassificationShare("objeto_gasto", "2027", servicesPredicate), servicesShareLabel = `${servicesShare2027.toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -526,15 +524,6 @@ function renderPublicSummary() {
     { title: "La caja negra", copy: `<p class="summary-contract-copy"><strong class="summary-contract-lead">1 de cada 4 pesos se destina a contratos.</strong><strong class="summary-contract-detail">La partida de Servicios No Personales representa ${servicesShareLabel}, más de $107 mil millones.</strong></p>`, tone: "violet" },
   ];
   $("#summary-key-cards").innerHTML = keyCards.map((card) => `<article class="summary-key-card summary-key-${card.tone}"><h3>${escapeHtml(card.title)}</h3><div class="summary-key-description">${card.metric ? `<div class="summary-key-metric"><strong>${card.metric}</strong><span>${escapeHtml(card.metricLabel)}</span></div>` : ""}<div class="summary-key-copy">${card.copy}</div></div></article>`).join("");
-
-  const resources = [
-    { label: "Derecho de Registro e Inspección", short: "DReI", value: resourceAmount(["12.2.01.00"]) },
-    { label: "Coparticipación Federal", short: "Recursos nacionales", value: resourceAmount(["11.4.04.00"]) },
-    { label: "Tasa General de Inmuebles", short: "TGI", value: resourceAmount(["12.1.01.00"]) },
-    { label: "Intereses financieros", short: "Depósitos y títulos", value: resourceAmount(["16.2.01.00", "16.3.01.00"]) },
-    { label: "Transferencias nacionales de capital", short: "Afectación específica", value: resourceAmount(["22.2.01.00"]) },
-  ];
-  $("#summary-resource-cards").innerHTML = resources.map((item, index) => `<article><span class="summary-resource-rank">${index + 1}</span><p>${escapeHtml(item.short)}</p><h3>${escapeHtml(item.label)}</h3><strong>${formatBillions(item.value)}</strong><small>${columnShare(item.value, projectTotal)} del total proyectado</small></article>`).join("");
 }
 function executionAssessment(values, period) {
   const actual = executionPercent(values.accrued, values.current);

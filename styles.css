@@ -732,3 +732,59 @@ main { width: 80%; max-width: none; }
   .summary-section-nav a { min-height: 0; }
   .summary-section-nav a > strong { font-size: clamp(1.55rem, 6.5vw, 1.9rem); }
 }
+
+/* Relato de recaudación del capítulo 4. */
+.summary-revenue-argument {
+  padding: .35rem 0 0;
+}
+.summary-revenue-intro {
+  max-width: 980px;
+  margin: 0;
+  color: #33465d;
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  font-weight: 750;
+  line-height: 1.5;
+}
+.summary-revenue-share {
+  max-width: 1080px;
+  margin: 1.35rem 0 0;
+  color: #183d5e;
+  font-size: clamp(1.85rem, 3.35vw, 3rem);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+.summary-revenue-share span { color: #087269; }
+.summary-revenue-explanation {
+  margin: .85rem 0 0;
+  color: #5b6b7f;
+  font-size: clamp(.95rem, 1.35vw, 1.12rem);
+  line-height: 1.55;
+}
+.summary-tax-highlight {
+  display: grid;
+  grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+  gap: 1.4rem;
+  margin-top: 1.65rem;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  align-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: #0b5f59;
+  box-shadow: 0 8px 18px rgb(11 95 89 / 18%);
+}
+.summary-tax-highlight > strong {
+  font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.summary-tax-highlight > strong span { color: #bcf1d9; }
+.summary-tax-highlight p {
+  margin: 0;
+  color: rgb(255 255 255 / 88%);
+  font-size: clamp(.88rem, 1.2vw, 1rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 700px) {
+  .summary-tax-highlight { grid-template-columns: 1fr; gap: .85rem; }
+}
