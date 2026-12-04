@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261204-1" />
+    <link rel="stylesheet" href="styles.css?v=20261204-2" />
   </head>
   <body>
     <header class="site-header">
@@ -62,33 +62,43 @@
 
         <section id="summary-section-4" class="public-summary-section summary-chapter" aria-labelledby="summary-resources-title">
           <div class="summary-chapter-heading"><span>04</span><div><p class="eyebrow">CON LA TUYA CONTRIBUYENTE</p><h2 id="summary-resources-title">La máquina recaudadora de Poletti</h2></div></div>
-          <figure class="panel summary-revenue-chart" aria-labelledby="summary-revenue-chart-title" aria-describedby="summary-revenue-chart-source">
-            <h3 id="summary-revenue-chart-title">Recursos no tributarios como porcentaje del total de recursos</h3>
-            <ul class="summary-revenue-bars" role="list">
-              <li style="--share: 37%">
-                <span class="summary-revenue-period">2023</span>
-                <span class="summary-revenue-track"><strong>37,0%</strong></span>
-              </li>
-              <li style="--share: 39.1%">
-                <span class="summary-revenue-period">2024</span>
-                <span class="summary-revenue-track"><strong>39,1%</strong></span>
-              </li>
-              <li style="--share: 42.6%">
-                <span class="summary-revenue-period">2025</span>
-                <span class="summary-revenue-track"><strong>42,6%</strong></span>
-              </li>
-              <li class="summary-revenue-partial" style="--share: 47.6%">
-                <span class="summary-revenue-period">2026 <small>A noviembre</small></span>
-                <span class="summary-revenue-track"><strong>47,6%</strong></span>
-              </li>
-              <li class="summary-revenue-project" style="--share: 35.6%">
-                <span class="summary-revenue-period">2027 <small>Proyecto</small></span>
-                <span class="summary-revenue-track"><strong>35,6%</strong></span>
-              </li>
-            </ul>
-            <div class="summary-revenue-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
-            <figcaption id="summary-revenue-chart-source">2023 a 2025: cuentas de inversión. 2026: ejecución acumulada hasta noviembre. 2027: Proyecto de Presupuesto (barra rayada).</figcaption>
-          </figure>
+          <div class="summary-revenue-layout">
+            <figure class="panel summary-revenue-chart" aria-labelledby="summary-revenue-chart-title" aria-describedby="summary-revenue-chart-source">
+              <h3 id="summary-revenue-chart-title">Recursos no tributarios como porcentaje del total de recursos</h3>
+              <div class="summary-revenue-plot">
+                <div class="summary-revenue-axis" aria-hidden="true"><span>60%</span><span>40%</span><span>20%</span><span>0%</span></div>
+                <ul class="summary-revenue-bars" role="list">
+                  <li style="--share: 37">
+                    <span class="summary-revenue-period">2023</span>
+                    <span class="summary-revenue-track"><strong>37,0%</strong></span>
+                  </li>
+                  <li style="--share: 39.1">
+                    <span class="summary-revenue-period">2024</span>
+                    <span class="summary-revenue-track"><strong>39,1%</strong></span>
+                  </li>
+                  <li style="--share: 42.6">
+                    <span class="summary-revenue-period">2025</span>
+                    <span class="summary-revenue-track"><strong>42,6%</strong></span>
+                  </li>
+                  <li class="summary-revenue-partial" style="--share: 47.6">
+                    <span class="summary-revenue-period">2026 <small>A nov.</small></span>
+                    <span class="summary-revenue-track"><strong>47,6%</strong></span>
+                  </li>
+                  <li class="summary-revenue-project" style="--share: 35.6">
+                    <span class="summary-revenue-period">2027 <small>Proy.</small></span>
+                    <span class="summary-revenue-track"><strong>35,6%</strong></span>
+                  </li>
+                </ul>
+              </div>
+              <figcaption id="summary-revenue-chart-source">2023 a 2025: cuentas de inversión. 2026: ejecución acumulada hasta noviembre. 2027: Proyecto de Presupuesto (barra rayada).</figcaption>
+            </figure>
+            <article class="panel summary-revenue-explanation" aria-labelledby="summary-revenue-explanation-title">
+              <h3 id="summary-revenue-explanation-title">Cómo cambió su participación</h3>
+              <p>Entre 2023 y 2025, los recursos no tributarios pasaron del <strong>37,0% al 42,6%</strong> del total. Son <strong>5,6 puntos porcentuales más</strong> en dos ejercicios cerrados.</p>
+              <p>Hasta noviembre de 2026, su participación llegó al <strong>47,6%</strong>. El proyecto 2027 prevé un <strong>35,6%</strong>, 12 puntos porcentuales por debajo de ese corte.</p>
+              <p class="summary-revenue-note">La comparación muestra el peso de estos recursos dentro del total de cada período. Una participación menor puede coincidir con un monto mayor en pesos.</p>
+            </article>
+          </div>
         </section>
 
         <section class="summary-methodology" aria-label="Metodología y alcance"><strong>Cómo leer este resumen</strong><p>Las cifras provienen de los cuadros oficiales del Proyecto de Presupuesto 2027, presupuestos anteriores y anexos citados en el informe de análisis. Los datos se presentan junto con una interpretación política elaborada desde una banca opositora. Las variaciones en pesos son nominales; 2027 es un proyecto y no registra ejecución.</p>
