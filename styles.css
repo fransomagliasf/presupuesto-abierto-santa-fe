@@ -814,6 +814,13 @@ main { width: 80%; max-width: none; }
   line-height: 1.65;
 }
 .summary-revenue-explanation strong { color: #173b5d; }
+.summary-revenue-definitions {
+  margin-bottom: 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid #ccdce8;
+}
+.summary-revenue-definitions p { margin-bottom: .5rem; }
+.summary-revenue-definitions p:last-child { margin-bottom: 0; }
 .summary-revenue-explanation .summary-revenue-note {
   margin-bottom: 0;
   padding-top: .9rem;
