@@ -6,8 +6,8 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261204-5" />
-    <script src="summary-revenue.js?v=20261204-3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261204-6" />
+    <script src="summary-revenue.js?v=20261204-4" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -65,30 +65,34 @@
           <div class="summary-chapter-heading"><span>04</span><div><p class="eyebrow">CON LA TUYA CONTRIBUYENTE</p><h2 id="summary-resources-title">La máquina recaudadora de Poletti</h2></div></div>
           <section class="summary-revenue-group" aria-labelledby="summary-revenue-local-title">
             <h3 id="summary-revenue-local-title">Recaudación interna</h3>
-            <div class="summary-revenue-tabs" role="tablist" aria-label="Recaudación interna">
-              <button id="revenue-tab-total" type="button" role="tab" aria-controls="revenue-panel-total" aria-selected="true">No Tributarios</button>
-              <button id="revenue-tab-breakdown" type="button" role="tab" aria-controls="revenue-panel-breakdown" aria-selected="false" tabindex="-1">Desglose</button>
-            </div>
-            <div id="revenue-panel-total" class="summary-revenue-layout" role="tabpanel" aria-labelledby="revenue-tab-total">
-              <figure id="summary-revenue-total" class="panel summary-revenue-chart" aria-labelledby="summary-revenue-total-title">
-                <h4 id="summary-revenue-total-title">Recursos no tributarios</h4>
-                <div class="summary-revenue-series"></div>
-                <figcaption>2023 a 2025 corresponden a cuentas de inversión. 2026 incluye la ejecución hasta noviembre. La barra rayada corresponde al Proyecto de Presupuesto 2027.</figcaption>
-              </figure>
-              <article class="panel summary-revenue-explanation">
+            <div class="summary-revenue-layout">
+              <div class="panel summary-revenue-chart-card">
+                <div class="summary-revenue-tabs" role="tablist" aria-label="Recaudación interna">
+                  <button id="revenue-tab-total" type="button" role="tab" aria-controls="revenue-panel-total" aria-selected="true">No Tributarios</button>
+                  <button id="revenue-tab-breakdown" type="button" role="tab" aria-controls="revenue-panel-breakdown" aria-selected="false" tabindex="-1">Desglose</button>
+                </div>
+                <div id="revenue-panel-total" role="tabpanel" aria-labelledby="revenue-tab-total" data-revenue-explanation="revenue-explanation-total">
+                  <figure id="summary-revenue-total" class="summary-revenue-chart" aria-labelledby="summary-revenue-total-title">
+                    <h4 id="summary-revenue-total-title">Recursos no tributarios</h4>
+                    <div class="summary-revenue-series"></div>
+                    <figcaption>2023 a 2025 corresponden a cuentas de inversión. 2026 incluye la ejecución hasta noviembre. La barra rayada corresponde al Proyecto de Presupuesto 2027.</figcaption>
+                  </figure>
+                </div>
+                <div id="revenue-panel-breakdown" role="tabpanel" aria-labelledby="revenue-tab-breakdown" data-revenue-explanation="revenue-explanation-breakdown" hidden>
+                  <figure id="summary-revenue-breakdown" class="summary-revenue-chart" aria-labelledby="summary-revenue-breakdown-title">
+                    <h4 id="summary-revenue-breakdown-title">Tasas, derechos, multas y otros</h4>
+                    <div class="summary-revenue-series"></div>
+                    <figcaption>Los porcentajes del desglose pueden diferir levemente del total por redondeo.</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <article id="revenue-explanation-total" class="panel summary-revenue-explanation">
                 <h4>Cómo cambió su participación</h4>
                 <p>Entre 2023 y 2025, los recursos no tributarios pasaron del <strong>37,0% al 42,6%</strong> del total. Son <strong>5,6 puntos porcentuales más</strong> entre dos ejercicios cerrados.</p>
                 <p>Hasta noviembre de 2026 representaron el <strong>47,6%</strong>. Para 2027, el proyecto prevé <strong>$146,5 mil millones</strong>, equivalentes al <strong>35,6%</strong> de los recursos proyectados.</p>
                 <p class="summary-revenue-note">Si el total de recursos crece más rápido que los recursos no tributarios, su participación baja aunque su monto nominal suba.</p>
               </article>
-            </div>
-            <div id="revenue-panel-breakdown" class="summary-revenue-layout" role="tabpanel" aria-labelledby="revenue-tab-breakdown" hidden>
-              <figure id="summary-revenue-breakdown" class="panel summary-revenue-chart" aria-labelledby="summary-revenue-breakdown-title">
-                <h4 id="summary-revenue-breakdown-title">Tasas, derechos, multas y otros</h4>
-                <div class="summary-revenue-series"></div>
-                <figcaption>Los porcentajes del desglose pueden diferir levemente del total por redondeo.</figcaption>
-              </figure>
-              <article class="panel summary-revenue-explanation">
+              <article id="revenue-explanation-breakdown" class="panel summary-revenue-explanation" hidden>
                 <h4>Qué explica el total</h4>
                 <p>Los <strong>Derechos</strong> son el rubro de mayor peso. En el proyecto 2027 suman <strong>$104,3 mil millones</strong> y representan el <strong>25,3%</strong> de todos los recursos previstos.</p>
                 <p>A noviembre de 2026, se habían recaudado <strong>$10,8 mil millones</strong> en Multas. El proyecto para todo 2027 estima <strong>$5,4 mil millones</strong> para ese rubro.</p>

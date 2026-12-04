@@ -749,15 +749,16 @@ main { width: 80%; max-width: none; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.8rem, 2vw, 1.5rem);
 }
-.summary-revenue-layout[hidden] { display: none; }
 .summary-revenue-layout-wide { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
-.summary-revenue-chart,
+.summary-revenue-chart { position: relative; min-width: 0; margin: 0; }
+.panel.summary-revenue-chart,
+.summary-revenue-chart-card,
 .summary-revenue-explanation {
   min-width: 0;
   margin: 0;
   padding: clamp(.8rem, 2.2vw, 1.75rem);
 }
-.summary-revenue-chart { position: relative; }
+.summary-revenue-chart-card .summary-revenue-tabs { margin-bottom: 1rem; }
 .summary-revenue-chart h4,
 .summary-revenue-explanation h4 {
   margin: 0 0 1.4rem;
@@ -891,16 +892,23 @@ main { width: 80%; max-width: none; }
   --plot-height: clamp(11rem, 22vw, 16rem);
   padding-top: .5rem;
 }
+.summary-revenue-multiplot.has-ranges { padding-top: 1.75rem; }
 .summary-revenue-annotations {
-  grid-column: 2;
+  position: absolute;
+  inset: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(var(--year-count), minmax(0, 1fr));
-  margin-bottom: .45rem;
+  height: var(--plot-height);
+  pointer-events: none;
 }
-.summary-revenue-annotations span {
-  margin-inline: .1rem;
-  padding-bottom: .3rem;
-  border-bottom: 2px dotted #5681a0;
+.summary-revenue-range {
+  position: relative;
+  border-inline-start: 2px dotted #5681a0;
+}
+.summary-revenue-range.is-closed { border-inline-end: 2px dotted #5681a0; }
+.summary-revenue-range span {
+  position: absolute;
+  inset: auto 0 calc(100% + .35rem);
   color: #234d6a;
   font-size: .7rem;
   font-weight: 800;

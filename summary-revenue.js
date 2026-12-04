@@ -38,7 +38,7 @@
       moneyMax: 9,
       wide: true,
       ranges: [
-        { title: "PANDEMIA", from: 2020, to: 2020 },
+        { title: "COVID-19", from: 2020, to: 2020, closed: true },
         { title: "Poletti", from: 2024, to: 2027 },
       ],
       series: [
@@ -96,10 +96,10 @@
     const ticks = [scale, scale * 2 / 3, scale / 3, 0].map((value) =>
       `<span>${value}${money ? "" : "%"}</span>`
     ).join("");
-    const annotations = ranges?.map(({ title, from, to }) => {
+    const annotations = ranges?.map(({ title, from, to, closed }) => {
       const start = rows.findIndex(([year]) => year === from) + 1;
       const end = rows.findIndex(([year]) => year === to) + 2;
-      return `<span style="grid-column: ${start} / ${end}">${title}</span>`;
+      return `<div class="summary-revenue-range${closed ? " is-closed" : ""}" style="grid-column: ${start} / ${end}"><span>${title}</span></div>`;
     }).join("");
     const columns = rows.map(([year, shares, amounts]) => {
       const period = periods[year];
@@ -131,10 +131,12 @@
     return `
       <div class="summary-revenue-scroll${wide ? " summary-revenue-scroll-wide" : ""}"
         ${wide ? `role="region" aria-labelledby="${id}-title" tabindex="0"` : ""}>
-        <div class="summary-revenue-plot summary-revenue-multiplot${stacked ? " summary-revenue-stacked" : ""}">
-          ${annotations ? `<div class="summary-revenue-annotations" style="--year-count: ${rows.length}">${annotations}</div>` : ""}
+        <div class="summary-revenue-plot summary-revenue-multiplot${stacked ? " summary-revenue-stacked" : ""}${annotations ? " has-ranges" : ""}">
           <div class="summary-revenue-axis" aria-hidden="true">${ticks}</div>
-          <div class="summary-revenue-years" style="--year-count: ${rows.length}">${columns}</div>
+          <div class="summary-revenue-years" style="--year-count: ${rows.length}">
+            ${annotations ? `<div class="summary-revenue-annotations">${annotations}</div>` : ""}
+            ${columns}
+          </div>
         </div>
       </div>
       <details class="summary-revenue-values">
@@ -232,7 +234,9 @@
       const selected = position === index;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      panel.hidden = !selected;
+      document.getElementById(panel.dataset.revenueExplanation).hidden = !selected;
       localCharts[position].hideTooltip();
     });
   }
