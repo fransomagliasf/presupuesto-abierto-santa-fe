@@ -946,12 +946,6 @@ main { width: 80%; max-width: none; }
 #summary-revenue-total .is-project .summary-revenue-segment {
   background: repeating-linear-gradient(135deg, transparent 0 5px, rgb(131 97 18 / 40%) 5px 6px), #f5d77e;
 }
-.summary-revenue-missing {
-  align-self: end;
-  padding-bottom: .2rem;
-  color: #52657d;
-  font-size: .72rem;
-}
 .summary-revenue-tooltip {
   position: absolute;
   z-index: 2;

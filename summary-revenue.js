@@ -46,11 +46,10 @@
         { name: "Transferencias de capital", tone: "blue" },
       ],
       rows: [
-        [2019, [3.6, 5.4], [null, null]],
-        // Cuentas de inversión, ejecución de recursos por rubro: recaudado, total rubros 17 y 22.
-        [2020, [1.4, 1.1], [123_273_945.25, 96_865_614.45]],
-        [2021, [0.8, 5.7], [117_563_405.16, 790_447_358.53]],
-        [2022, [0.4, 6.9], [100_280_915.34, 1_919_517_442.34]],
+        [2019, [3.6, 5.4], [258_149_925, 387_760_258]],
+        [2020, [1.4, 1.1], [123_273_945, 96_865_614]],
+        [2021, [0.8, 5.7], [117_563_405, 790_447_358]],
+        [2022, [0.4, 6.9], [100_280_915, 1_919_517_442]],
         [2023, [0.3, 6.7], [137_843_097, 3_599_092_211]],
         [2024, [0.2, 2.0], [260_690_771, 3_077_782_780]],
         [2025, [0.2, 1.2], [538_799_258, 3_083_336_074]],
@@ -86,8 +85,8 @@
     2027: { short: "Proy.", full: "Proyecto" },
   };
 
-  const pesos = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
-  const formatMoney = (value) => value === null ? "Sin dato" : `$ ${pesos.format(value)}`;
+  const pesos = new Intl.NumberFormat("es-AR");
+  const formatMoney = (value) => `$ ${pesos.format(value)}`;
   const compact = (value) => number.format(value / 1e9);
 
   function renderRevenuePlot(chart, unit) {
@@ -108,7 +107,6 @@
       const segments = series.map(({ name, tone }, index) => {
         const amount = amounts[index];
         const share = shares[index];
-        if (money && amount === null) return "";
         const value = money ? amount / 1e9 : share;
         const label = money ? `$${compact(amount)}` : percent(share);
         const showLabel = !stacked || value / scale >= .105;
@@ -117,10 +115,7 @@
           role="img" tabindex="0" aria-label="${detail}">${showLabel ? `<b aria-hidden="true">${label}</b>` : ""}</span>`;
         return stacked ? segment : `<span class="summary-revenue-column">${segment}</span>`;
       }).join("");
-      let bars = stacked ? `<span class="summary-revenue-column">${segments}</span>` : segments;
-      if (money && amounts.every((amount) => amount === null)) {
-        bars = '<span class="summary-revenue-missing">Sin dato</span>';
-      }
+      const bars = stacked ? `<span class="summary-revenue-column">${segments}</span>` : segments;
       return `<div class="summary-revenue-year${year === 2027 ? " is-project" : ""}${year === 2026 ? " is-partial" : ""}">
         <div class="summary-revenue-year-bars">${bars}</div>
         <span class="summary-revenue-period">${year}${period ? ` <small>${period.short}</small>` : ""}</span>
