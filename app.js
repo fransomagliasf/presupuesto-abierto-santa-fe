@@ -523,7 +523,17 @@ function renderPublicSummary() {
     { title: "Quién paga la deuda", copy: `<p class="summary-key-statement"><strong>${budgetShare(debtShare2027)} del presupuesto se destina a deuda y disminución de otros pasivos.</strong></p><p class="summary-key-detail"><strong>El monto pasa de ${formatBillions(debt2024)} en 2024 a ${formatBillions(debt2027)} en 2027, contemplando intereses y cancelación de deuda.</strong></p>`, tone: "amber" },
     { title: "La caja negra", copy: `<p class="summary-contract-copy"><strong class="summary-contract-lead">1 de cada 4 pesos se destina a contratos.</strong><strong class="summary-contract-detail">La partida de Servicios No Personales representa ${servicesShareLabel}, más de $107 mil millones.</strong></p>`, tone: "violet" },
   ];
-  $("#summary-key-cards").innerHTML = keyCards.map((card) => `<article class="summary-key-card summary-key-${card.tone}"><h3>${escapeHtml(card.title)}</h3><div class="summary-key-description">${card.metric ? `<div class="summary-key-metric"><strong>${card.metric}</strong><span>${escapeHtml(card.metricLabel)}</span></div>` : ""}<div class="summary-key-copy">${card.copy}</div></div></article>`).join("");
+  $("#summary-key-cards").innerHTML = keyCards.map((card, index) => {
+    const title = escapeHtml(card.title);
+    const budgetSection = index < 2 ? "budget-functions-table-title" : "budget-composition-title";
+    return `<article class="summary-key-card summary-key-${card.tone}">
+      <h3 id="summary-priority-${card.tone}">${title}</h3>
+      <div class="summary-key-description">
+        <div class="summary-key-copy">${card.copy}</div>
+        <a class="summary-key-more" href="#${budgetSection}" aria-label="Ver más en Presupuestos sobre ${title}">Ver más <span aria-hidden="true">→</span></a>
+      </div>
+    </article>`;
+  }).join("");
 }
 function executionAssessment(values, period) {
   const actual = executionPercent(values.accrued, values.current);
@@ -1230,6 +1240,148 @@ function renderBudgetHistoryControl() {
   $("#budget-history-status").textContent = budgetEarlierYearsExpanded ? "Se muestran 2020–2027." : "Vista inicial: 2024–2027.";
 }
 function renderBudgets(renderGraphs = true) { renderBudgetHistoryControl(); renderBudgetYearsChart(renderGraphs); renderBudgetFunction(renderGraphs); renderBudgetComposition(renderGraphs); renderBudgetFunctionsTable(); renderBudgetSecretaries(); }
+
+function openSiteTarget(id, focus = false) {
+  const target = document.getElementById(id);
+  const pageView = target?.closest(".page-view");
+  if (!pageView) return;
+
+  const page = pageView.id.slice("page-".length);
+  const pageChanged = pageView.hidden;
+  document.querySelectorAll(".page-view").forEach((view) => { view.hidden = view !== pageView; });
+  $("#header-tracking-tabs").hidden = page !== "tracking";
+  document.querySelectorAll(".header-tabs [data-page]").forEach((button) => {
+    const active = button.dataset.page === page;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+
+  const trackingTarget = target.closest(".tracking-view");
+  if (trackingTarget?.hidden) {
+    const tracking = trackingTarget.id.slice("tracking-".length);
+    document.querySelector(`.tracking-tabs [data-tracking="${tracking}"]`)?.click();
+  } else if (pageChanged && page === "tracking") {
+    requestAnimationFrame(() => {
+      const activeTracking = $(".tracking-tabs [data-tracking].active")?.dataset.tracking;
+      if (activeTracking === "resources") renderResources();
+      else if (activeTracking === "funds") renderFunds();
+      else render();
+    });
+  }
+  if (pageChanged && page === "budgets") requestAnimationFrame(() => renderBudgets());
+
+  const explanation = target.closest(".summary-revenue-explanation[hidden][id]");
+  const revenueTab = target.closest(".summary-revenue-chart-card [role=tabpanel]") ??
+    (explanation && document.querySelector(`[data-revenue-explanation="${explanation.id}"]`));
+  if (revenueTab?.hidden) document.getElementById(revenueTab.getAttribute("aria-labelledby"))?.click();
+
+  requestAnimationFrame(() => {
+    if (focus) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+    if (target === pageView) window.scrollTo(0, 0);
+    else target.scrollIntoView({ block: "start" });
+  });
+}
+
+function navigateToSiteTarget(id, focus = false) {
+  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+  openSiteTarget(id, focus);
+}
+
+function setupSiteSearch() {
+  const search = $(".site-search");
+  const toggle = $("#site-search-toggle");
+  const panel = $("#site-search-panel");
+  const input = $("#site-search-input");
+  const status = $("#site-search-status");
+  const results = $("#site-search-results");
+
+  function setOpen(open, restoreFocus = false) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) input.focus();
+    else if (restoreFocus) toggle.focus();
+  }
+
+  function updateResults() {
+    const query = normalizeDescriptionKey(input.value);
+    results.replaceChildren();
+    if (!query) {
+      status.textContent = "";
+      return;
+    }
+
+    const terms = query.split(" ");
+    const matches = [...document.querySelectorAll("main .page-view :is(h2, h3, h4)[id]")].flatMap((heading) => {
+      const scope = heading.closest("article, section, figure, header, aside");
+      const textBlocks = [...scope.querySelectorAll("p, figcaption")].filter(
+        (block) => block.closest("article, section, figure, header, aside") === scope
+      ).map((block) => block.textContent.trim()).filter(Boolean);
+      const title = heading.textContent.trim();
+      const normalizedTitle = normalizeDescriptionKey(title);
+      const content = normalizeDescriptionKey(textBlocks.join(" "));
+      if (!terms.every((term) => normalizedTitle.includes(term) || content.includes(term))) return [];
+
+      const page = heading.closest(".page-view").id.slice("page-".length);
+      const area = document.querySelector(`.header-tabs [data-page="${page}"]`).textContent.trim();
+      const score = terms.filter((term) => normalizedTitle.includes(term)).length * 3 + Number(normalizedTitle.includes(query)) * 4;
+      const excerpt = textBlocks.find((block) => terms.some((term) => normalizeDescriptionKey(block).includes(term)));
+      return [{ heading, title, area, score, excerpt }];
+    }).sort((first, second) => second.score - first.score).slice(0, 8);
+
+    status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? "resultado" : "resultados"}` : "No encontramos coincidencias.";
+    matches.forEach(({ heading, title, area, excerpt }) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const name = document.createElement("strong");
+      const context = document.createElement("span");
+      link.href = `#${heading.id}`;
+      name.textContent = title;
+      context.textContent = area;
+      link.append(name, context);
+      if (excerpt) {
+        const snippet = document.createElement("small");
+        snippet.textContent = excerpt.length > 140 ? `${excerpt.slice(0, 137).trimEnd()}…` : excerpt;
+        link.append(snippet);
+      }
+      item.append(link);
+      results.append(item);
+    });
+  }
+
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  input.addEventListener("input", updateResults);
+  $("#site-search-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    results.querySelector("a")?.click();
+  });
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) setOpen(false, true);
+  });
+  document.addEventListener("click", (event) => {
+    if (!search.contains(event.target)) setOpen(false);
+    const link = event.target.closest("#site-search-results a, .summary-key-more");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setOpen(false);
+    navigateToSiteTarget(link.hash.slice(1), true);
+  });
+}
+
+function setupSiteNavigation() {
+  document.querySelectorAll(".header-tabs [data-page], [data-page-target]").forEach((button) =>
+    button.addEventListener("click", () => navigateToSiteTarget(`page-${button.dataset.page ?? button.dataset.pageTarget}`))
+  );
+  document.querySelectorAll("[data-tracking-target]").forEach((button) =>
+    button.addEventListener("click", () => navigateToSiteTarget(`tracking-${button.dataset.trackingTarget}`))
+  );
+  window.addEventListener("hashchange", () => openSiteTarget(location.hash.slice(1) || "page-summary"));
+  if (location.hash) openSiteTarget(location.hash.slice(1));
+  setupSiteSearch();
+}
+
 async function init() {
   try {
     if (typeof Chart !== "undefined") Chart.defaults.devicePixelRatio = 2;
@@ -1276,9 +1428,6 @@ async function init() {
     $("#show-bar-values").addEventListener("change", (event) => { showBarValues = event.target.checked; renderChart(filteredRows()); });
     const moveBridgeFocus = (direction) => { const available = aggregatePeriods(filteredRows(true)).map((value) => value.period), index = available.indexOf(bridgeFocusPeriod), nextIndex = Math.min(Math.max(index + direction, 0), available.length - 1); if (available[nextIndex]) { bridgeFocusPeriod = available[nextIndex]; renderChart(filteredRows()); } };
     $("#bridge-previous").addEventListener("click", () => moveBridgeFocus(-1)); $("#bridge-next").addEventListener("click", () => moveBridgeFocus(1));
-    document.querySelectorAll(".header-tabs [data-page]").forEach((button) => button.addEventListener("click", () => { const page = button.dataset.page; document.querySelectorAll(".page-view").forEach((view) => { view.hidden = view.id !== `page-${page}`; }); $("#header-tracking-tabs").hidden = page !== "tracking"; document.querySelectorAll(".header-tabs [data-page]").forEach((item) => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); }); if (page === "tracking") requestAnimationFrame(() => { const tracking = document.querySelector(".tracking-tabs [data-tracking].active")?.dataset.tracking; if (tracking === "resources") renderResources(); else if (tracking === "funds") renderFunds(); else render(); }); else if (page === "budgets") requestAnimationFrame(() => renderBudgets()); window.scrollTo({ top: 0, behavior: "smooth" }); }));
-    document.querySelectorAll("[data-page-target]").forEach((button) => button.addEventListener("click", () => document.querySelector(`.header-tabs [data-page="${button.dataset.pageTarget}"]`)?.click()));
-    document.querySelectorAll("[data-tracking-target]").forEach((button) => button.addEventListener("click", () => { document.querySelector('.header-tabs [data-page="tracking"]')?.click(); document.querySelector(`.tracking-tabs [data-tracking="${button.dataset.trackingTarget}"]`)?.click(); }));
     $("#budget-function-filter").addEventListener("change", (event) => { selectedBudgetFunction = event.target.value; renderBudgetFunction(); });
     document.querySelectorAll("[data-budget-composition-view]").forEach((button) => button.addEventListener("click", () => { budgetCompositionView = button.dataset.budgetCompositionView; renderBudgetComposition(); }));
     $("#budget-economic-filter").addEventListener("change", (event) => { selectedBudgetEconomicConcept = event.target.value; renderBudgetEconomic(); });
@@ -1291,7 +1440,7 @@ async function init() {
     $("#budget-secretary-year").addEventListener("change", (event) => { selectedBudgetSecretaryYear = event.target.value; renderBudgetSecretaryRanking(); });
     $("#budget-secretaries-head").addEventListener("click", (event) => { const button = event.target.closest("[data-budget-secretary-sort]"); if (!button) return; const key = button.dataset.budgetSecretarySort; if (budgetSecretarySort.key === key) budgetSecretarySort.direction = budgetSecretarySort.direction === "asc" ? "desc" : "asc"; else budgetSecretarySort = { key, direction: "desc" }; renderBudgetSecretariesTable(); });
     $("#toggle-budget-secretaries").addEventListener("click", () => { budgetSecretaryTableExpanded = !budgetSecretaryTableExpanded; renderBudgetSecretariesTable(); });
-    document.querySelectorAll(".tracking-tabs [data-tracking]").forEach((button) => button.addEventListener("click", () => { const tracking = button.dataset.tracking; document.querySelectorAll(".tracking-view").forEach((view) => { view.hidden = view.id !== `tracking-${tracking}`; }); document.querySelectorAll(".tracking-tabs [data-tracking]").forEach((item) => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); }); if (tracking === "resources") requestAnimationFrame(() => renderResources()); if (tracking === "funds") requestAnimationFrame(() => renderFunds()); }));
+    document.querySelectorAll(".tracking-tabs [data-tracking]").forEach((button) => button.addEventListener("click", () => { const tracking = button.dataset.tracking; document.querySelectorAll(".tracking-view").forEach((view) => { view.hidden = view.id !== `tracking-${tracking}`; }); document.querySelectorAll(".tracking-tabs [data-tracking]").forEach((item) => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); }); if (tracking === "resources") requestAnimationFrame(() => renderResources()); else if (tracking === "funds") requestAnimationFrame(() => renderFunds()); else requestAnimationFrame(() => render()); }));
     $("#detail-table").addEventListener("click", (event) => { const button = event.target.closest(".expand-row"); if (!button) return; const name = button.dataset.secretary; expandedSecretaries.has(name) ? expandedSecretaries.delete(name) : expandedSecretaries.add(name); renderTable(filteredRows()); });
     document.querySelectorAll(".sort-header").forEach((button) => button.addEventListener("click", () => { const key = button.dataset.sort; expenseTablePage = 1; if (tableSort.key === key) tableSort.direction = tableSort.direction === "asc" ? "desc" : "asc"; else { tableSort.key = key; tableSort.direction = key === "name" || key === "breakdown" ? "asc" : "desc"; } renderTable(filteredRows()); }));
     $("#clear-filters").addEventListener("click", resetFilters);
@@ -1322,5 +1471,6 @@ async function init() {
     document.querySelectorAll("[data-fund-chart]").forEach((button) => button.addEventListener("click", () => { fundActiveChart = button.dataset.fundChart; document.querySelectorAll("[data-fund-chart]").forEach((item) => { item.classList.toggle("active", item === button); item.setAttribute("aria-selected", String(item === button)); }); renderFundChart(fundFilteredRows()); }));
     $("#fund-show-values").addEventListener("change", (event) => { fundShowValues = event.target.checked; renderFundChart(fundFilteredRows()); });
   } catch (error) { const updatedPeriod = $("#updated-period"); if (updatedPeriod) updatedPeriod.textContent = "Error al cargar"; console.error(error); }
+  setupSiteNavigation();
 }
 init();

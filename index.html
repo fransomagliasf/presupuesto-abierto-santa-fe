@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261204-7" />
+    <link rel="stylesheet" href="styles.css?v=20261209-1" />
     <script src="summary-revenue.js?v=20261204-4" defer></script>
   </head>
   <body>
@@ -19,6 +19,19 @@
           <button type="button" data-page="tracking" aria-selected="false">Seguimiento mensual</button>
           <button type="button" data-page="guide" aria-selected="false">¿Cómo leer el presupuesto?</button>
         </nav>
+        <div class="site-search">
+          <button id="site-search-toggle" class="site-search-toggle" type="button" aria-label="Buscar en el sitio" aria-expanded="false" aria-controls="site-search-panel">
+            <span class="site-search-icon" aria-hidden="true"></span>
+          </button>
+          <div id="site-search-panel" class="site-search-panel" hidden>
+            <form id="site-search-form" role="search" aria-label="Buscar en el sitio">
+              <label for="site-search-input">Buscar en el sitio</label>
+              <input id="site-search-input" type="search" placeholder="Salud, transferencias, tasas…" autocomplete="off" />
+            </form>
+            <p id="site-search-status" class="site-search-status" role="status"></p>
+            <ul id="site-search-results" class="site-search-results" role="list"></ul>
+          </div>
+        </div>
       </div>
       <nav id="header-tracking-tabs" class="tracking-tabs header-tracking-tabs" role="tablist" aria-label="Tipo de seguimiento mensual" hidden>
         <button class="active" type="button" role="tab" data-tracking="expenses" aria-controls="tracking-expenses" aria-selected="true"><span>Gastos</span></button>
@@ -58,13 +71,58 @@
 
         <section id="summary-section-3" class="public-summary-section summary-chapter summary-works-chapter" aria-labelledby="summary-works-title">
           <div class="summary-chapter-heading"><span>03</span><div><p class="eyebrow">LA OBRA PÚBLICA QUE NO LLEGA</p><h2 id="summary-works-title">¿eficiencia para quiénes?</h2></div></div>
-          <div class="summary-works-grid"><article class="summary-big-fact"><span>Gastos de capital</span><strong>9,8% <i>2024</i> → 12,1% <i>2027</i></strong><p>La participación mejora dentro de la gestión, aunque el proyecto sigue concentrando la ejecución en partidas generales y obras con financiamiento provincial.</p></article><article><span class="summary-fact-number">16</span><h3>barrios enumerados</h3><p>El esquema de intervenciones integrales identifica solo 16 barrios. Nuestra posición es que las obras deben estar georreferenciadas y alcanzar también a los sectores que quedaron fuera del listado.</p></article><article><span class="summary-fact-number">40%</span><h3>de capital a corriente</h3><p>El Ejecutivo solicita autorización para trasladar hasta el 40% del presupuesto de gastos de capital hacia gastos corrientes, reduciendo el control previo del Concejo.</p></article></div>
+          <div class="summary-works-grid">
+            <article class="summary-works-bridge">
+              <h3 id="summary-pedestrian-bridge">Puente Peatonal</h3>
+              <p>Con obras básicas pendientes en los barrios, priorizar el puente peatonal deja menos margen para atender esas urgencias. Para evaluar la decisión, hace falta conocer su costo, a quiénes beneficia y qué otras obras pueden financiarse con esos fondos.</p>
+            </article>
+            <article class="summary-works-neighborhoods">
+              <h3 id="summary-neighborhood-works">Obras necesarias</h3>
+              <p>Los desagües, la iluminación y las mejoras de calles son obras básicas que afectan la vida cotidiana. El presupuesto debería identificar en qué barrios hacen falta y prever recursos y plazos para atenderlas.</p>
+            </article>
+          </div>
         </section>
 
         <section id="summary-section-4" class="public-summary-section summary-chapter" aria-labelledby="summary-resources-title">
           <div class="summary-chapter-heading"><span>04</span><div><p class="eyebrow">CON LA TUYA CONTRIBUYENTE</p><h2 id="summary-resources-title">La máquina recaudadora de Poletti</h2></div></div>
+          <section class="summary-revenue-group" aria-labelledby="summary-revenue-external-title">
+            <h3 id="summary-revenue-external-title">MILEI ABANDONÓ LAS CIUDADES…</h3>
+            <div class="summary-revenue-layout summary-revenue-layout-wide">
+              <figure id="summary-revenue-transfers" class="panel summary-revenue-chart" aria-labelledby="summary-revenue-transfers-title">
+                <h4 id="summary-revenue-transfers-title">Transferencias corrientes y de capital</h4>
+                <div class="summary-revenue-series"></div>
+                <figcaption>Provincia y Nación en conjunto. La serie incluye el corte a noviembre de 2026 y el Proyecto de Presupuesto 2027.</figcaption>
+              </figure>
+              <article class="panel summary-revenue-explanation">
+                <h4 id="summary-transfer-definitions">Para qué sirven las transferencias</h4>
+                <div class="summary-revenue-definitions">
+                  <p><strong>Transferencias corrientes.</strong> Son fondos que Provincia o Nación giran al municipio para financiar gastos de funcionamiento o programas, como la prestación de servicios.</p>
+                  <p><strong>Transferencias de capital.</strong> Son fondos de Provincia o Nación destinados a inversiones, como obras públicas o compra de equipamiento.</p>
+                </div>
+                <p>Las corrientes representan <strong>0,2%</strong> del total en cada período desde 2024, con el redondeo del gráfico. El proyecto 2027 prevé <strong>$746 millones</strong>.</p>
+                <p>Las transferencias de capital pasaron del <strong>6,7% del total en 2023 al 2,0% en 2024</strong>. En pesos corrientes, bajaron de <strong>$3,6 mil millones a $3,1 mil millones</strong>.</p>
+                <p>El proyecto 2027 prevé <strong>$6,8 mil millones</strong> en transferencias de capital, equivalentes al <strong>1,7%</strong> de los recursos proyectados.</p>
+              </article>
+            </div>
+            <div class="summary-revenue-layout">
+              <figure id="summary-revenue-sharing" class="panel summary-revenue-chart" aria-labelledby="summary-revenue-sharing-title">
+                <h4 id="summary-revenue-sharing-title">Coparticipación de Ingresos Brutos y federal</h4>
+                <div class="summary-revenue-series"></div>
+              </figure>
+              <article class="panel summary-revenue-explanation">
+                <h4 id="summary-sharing-definitions">Qué impuestos se coparticipan</h4>
+                <div class="summary-revenue-definitions">
+                  <p><strong>Coparticipación de Ingresos Brutos.</strong> Es la parte del impuesto provincial sobre la actividad económica que la Provincia de Santa Fe distribuye al municipio.</p>
+                  <p><strong>Coparticipación federal.</strong> Es la parte de los impuestos nacionales coparticipables que la ciudad recibe a través de la Provincia. Incluye recursos de impuestos como el IVA y Ganancias.</p>
+                </div>
+                <p>La coparticipación federal pasó del <strong>25,0% de los recursos en 2024 al 21,0% en 2025</strong>. Para 2027 se proyectan <strong>$83,9 mil millones</strong>, el <strong>20,4%</strong> del total.</p>
+                <p>La participación de Ingresos Brutos se mantuvo entre el <strong>13,4% y el 14,0%</strong>. El proyecto 2027 prevé <strong>$55,7 mil millones</strong>, el <strong>13,5%</strong> del total.</p>
+                <p class="summary-revenue-note">El proyecto 2027 estima <strong>$198,7 mil millones</strong> de recursos tributarios en total, incluidos otros ingresos además de estas dos coparticipaciones.</p>
+              </article>
+            </div>
+          </section>
           <section class="summary-revenue-group" aria-labelledby="summary-revenue-local-title">
-            <h3 id="summary-revenue-local-title">Recaudación interna</h3>
+            <h3 id="summary-revenue-local-title">POLETTI DECIDIÓ TRASLADARLE TODOS LOS COSTOS A LA GENTE</h3>
             <div class="summary-revenue-layout">
               <div class="panel summary-revenue-chart-card">
                 <div class="summary-revenue-tabs" role="tablist" aria-label="Recaudación interna">
@@ -87,7 +145,7 @@
                 </div>
               </div>
               <article id="revenue-explanation-total" class="panel summary-revenue-explanation">
-                <h4>Ingresos no tributarios y tributarios</h4>
+                <h4 id="summary-income-definitions">Ingresos no tributarios y tributarios</h4>
                 <div class="summary-revenue-definitions">
                   <p><strong>Ingresos no tributarios.</strong> En el presupuesto municipal, este rubro agrupa cobros como tasas, derechos, multas y alquileres.</p>
                   <p><strong>Ingresos tributarios.</strong> Son recursos de origen impositivo. En Santa Fe incluyen lo que recibe la ciudad por la distribución de impuestos provinciales y nacionales.</p>
@@ -97,7 +155,7 @@
                 <p class="summary-revenue-note">Si el total de recursos crece más rápido que los recursos no tributarios, su participación baja aunque su monto nominal suba.</p>
               </article>
               <article id="revenue-explanation-breakdown" class="panel summary-revenue-explanation" hidden>
-                <h4>Qué recauda el municipio</h4>
+                <h4 id="summary-breakdown-definitions">Qué recauda el municipio</h4>
                 <div class="summary-revenue-definitions">
                   <p><strong>Tasas.</strong> Son cobros vinculados a servicios o trámites municipales. Un ejemplo es la Tasa General de Inmuebles (TGI).</p>
                   <p><strong>Derechos.</strong> Son cobros por actividades sujetas a control municipal, trámites o usos del espacio público. Un ejemplo es el Derecho de Registro e Inspección (DReI).</p>
@@ -109,42 +167,6 @@
               </article>
             </div>
           </section>
-          <section class="summary-revenue-group" aria-labelledby="summary-revenue-external-title">
-            <h3 id="summary-revenue-external-title">Recursos de Provincia y Nación</h3>
-            <div class="summary-revenue-layout summary-revenue-layout-wide">
-              <figure id="summary-revenue-transfers" class="panel summary-revenue-chart" aria-labelledby="summary-revenue-transfers-title">
-                <h4 id="summary-revenue-transfers-title">Transferencias corrientes y de capital</h4>
-                <div class="summary-revenue-series"></div>
-                <figcaption>Provincia y Nación en conjunto. La serie incluye el corte a noviembre de 2026 y el Proyecto de Presupuesto 2027.</figcaption>
-              </figure>
-              <article class="panel summary-revenue-explanation">
-                <h4>Para qué sirven las transferencias</h4>
-                <div class="summary-revenue-definitions">
-                  <p><strong>Transferencias corrientes.</strong> Son fondos que Provincia o Nación giran al municipio para financiar gastos de funcionamiento o programas, como la prestación de servicios.</p>
-                  <p><strong>Transferencias de capital.</strong> Son fondos de Provincia o Nación destinados a inversiones, como obras públicas o compra de equipamiento.</p>
-                </div>
-                <p>Las corrientes representan <strong>0,2%</strong> del total en cada período desde 2024, con el redondeo del gráfico. El proyecto 2027 prevé <strong>$746 millones</strong>.</p>
-                <p>Las transferencias de capital pasaron del <strong>6,7% del total en 2023 al 2,0% en 2024</strong>. En pesos corrientes, bajaron de <strong>$3,6 mil millones a $3,1 mil millones</strong>.</p>
-                <p>El proyecto 2027 prevé <strong>$6,8 mil millones</strong> en transferencias de capital, equivalentes al <strong>1,7%</strong> de los recursos proyectados.</p>
-              </article>
-            </div>
-            <div class="summary-revenue-layout">
-              <figure id="summary-revenue-sharing" class="panel summary-revenue-chart" aria-labelledby="summary-revenue-sharing-title">
-                <h4 id="summary-revenue-sharing-title">Coparticipación de Ingresos Brutos y federal</h4>
-                <div class="summary-revenue-series"></div>
-              </figure>
-              <article class="panel summary-revenue-explanation">
-                <h4>Qué impuestos se coparticipan</h4>
-                <div class="summary-revenue-definitions">
-                  <p><strong>Coparticipación de Ingresos Brutos.</strong> Es la parte del impuesto provincial sobre la actividad económica que la Provincia de Santa Fe distribuye al municipio.</p>
-                  <p><strong>Coparticipación federal.</strong> Es la parte de los impuestos nacionales coparticipables que la ciudad recibe a través de la Provincia. Incluye recursos de impuestos como el IVA y Ganancias.</p>
-                </div>
-                <p>La coparticipación federal pasó del <strong>25,0% de los recursos en 2024 al 21,0% en 2025</strong>. Para 2027 se proyectan <strong>$83,9 mil millones</strong>, el <strong>20,4%</strong> del total.</p>
-                <p>La participación de Ingresos Brutos se mantuvo entre el <strong>13,4% y el 14,0%</strong>. El proyecto 2027 prevé <strong>$55,7 mil millones</strong>, el <strong>13,5%</strong> del total.</p>
-                <p class="summary-revenue-note">El proyecto 2027 estima <strong>$198,7 mil millones</strong> de recursos tributarios en total, incluidos otros ingresos además de estas dos coparticipaciones.</p>
-              </article>
-            </div>
-          </section>
         </section>
 
         <section class="summary-methodology" aria-label="Metodología y alcance"><strong>Cómo leer este resumen</strong><p>Las cifras provienen de los cuadros oficiales del Proyecto de Presupuesto 2027, presupuestos anteriores y anexos citados en el informe de análisis. Los datos se presentan junto con una interpretación política elaborada desde una banca opositora. Las variaciones en pesos son nominales; 2027 es un proyecto y no registra ejecución.</p>
@@ -153,7 +175,7 @@
 
       <section id="page-budgets" class="page-view budgets-page" hidden>
         <header class="budgets-hero">
-          <div><p class="eyebrow">Comparación 2020–2027</p><h2>¿A qué destina dinero el presupuesto?</h2><p>Esta comparación organiza el gasto según su <strong>finalidad y función</strong>: salud, seguridad, cultura, vivienda y otros objetivos. Para comparar años con distintos niveles de precios, la lectura principal muestra qué porcentaje del presupuesto representa cada categoría.</p></div>
+          <div><p class="eyebrow">Comparación 2020–2027</p><h2 id="budget-overview-title">¿A qué destina dinero el presupuesto?</h2><p>Esta comparación organiza el gasto según su <strong>finalidad y función</strong>: salud, seguridad, cultura, vivienda y otros objetivos. Para comparar años con distintos niveles de precios, la lectura principal muestra qué porcentaje del presupuesto representa cada categoría.</p></div>
           <button class="public-guide-link" type="button" data-page-target="guide">¿Cómo leer estos datos? <span aria-hidden="true">→</span></button>
         </header>
 
@@ -626,6 +648,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261203-2"></script>
+    <script src="app.js?v=20261209-1"></script>
   </body>
 </html>
