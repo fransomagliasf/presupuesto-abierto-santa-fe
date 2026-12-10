@@ -1,0 +1,33 @@
+{
+  "fuente": "2023-cuenta-inversion.pdf",
+  "paginas_pdf": [144, 145],
+  "devengado_total_centavos": 5697263731759,
+  "cancelacion_deuda_centavos": 278768642835,
+  "cancelacion_deuda_pagina_pdf": 51,
+  "funciones": [
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración gubernamental","funcion_codigo":"130","funcion_nombre":"Dirección superior ejecutiva","devengado_centavos":776519891608,"pagina_pdf":144},
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración gubernamental","funcion_codigo":"160","funcion_nombre":"Administración Fiscal","devengado_centavos":104977162888,"pagina_pdf":144},
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración gubernamental","funcion_codigo":"170","funcion_nombre":"Control de la gestión pública","devengado_centavos":10339199093,"pagina_pdf":144},
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración gubernamental","funcion_codigo":"180","funcion_nombre":"Información y estadísticas básicas","devengado_centavos":45545822703,"pagina_pdf":144},
+    {"finalidad_codigo":"200","finalidad_nombre":"Servicios de seguridad","funcion_codigo":"210","funcion_nombre":"Seguridad interior","devengado_centavos":490297178231,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"310","funcion_nombre":"Salud","devengado_centavos":29089870268,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"320","funcion_nombre":"Promoción y asistencia social","devengado_centavos":320362602314,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"345","funcion_nombre":"Cultura (incluye culto)","devengado_centavos":143348632031,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"342","funcion_nombre":"Educación elemental","devengado_centavos":269103335580,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"346","funcion_nombre":"Deporte y recreación","devengado_centavos":34399972374,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"360","funcion_nombre":"Trabajo","devengado_centavos":30224332215,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"370","funcion_nombre":"Vivienda","devengado_centavos":2290718191,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"380","funcion_nombre":"Agua potable y alcantarillado","devengado_centavos":207400557527,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"391","funcion_nombre":"Planeamiento y desarrollo urbano","devengado_centavos":542311765973,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"394","funcion_nombre":"Cementerios","devengado_centavos":41564143109,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"393","funcion_nombre":"Recolección de residuos, barrido y limpieza","devengado_centavos":1039247743680,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"399","funcion_nombre":"Otros servicios urbanos","devengado_centavos":470284185317,"pagina_pdf":144},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"392","funcion_nombre":"Alumbrado público","devengado_centavos":247143457227,"pagina_pdf":144},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios económicos","funcion_codigo":"420","funcion_nombre":"Comunicaciones","devengado_centavos":42676277391,"pagina_pdf":145},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios económicos","funcion_codigo":"430","funcion_nombre":"Transporte","devengado_centavos":3518578074,"pagina_pdf":145},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios económicos","funcion_codigo":"440","funcion_nombre":"Ecología y medio ambiente","devengado_centavos":2196559027,"pagina_pdf":145},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios económicos","funcion_codigo":"470","funcion_nombre":"Comercio, turismo y otros servicios","devengado_centavos":53024971794,"pagina_pdf":145},
+    {"finalidad_codigo":"500","finalidad_nombre":"Deuda pública","funcion_codigo":"510","funcion_nombre":"Servicios de la deuda pública (intereses y gastos)","devengado_centavos":378916325326,"pagina_pdf":145},
+    {"finalidad_codigo":"900","finalidad_nombre":"Sin clasificar","funcion_codigo":"990","funcion_nombre":"Sin clasificar","devengado_centavos":412480449818,"pagina_pdf":145}
+  ]
+}

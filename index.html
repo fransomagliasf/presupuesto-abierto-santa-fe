@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261209-1" />
+    <link rel="stylesheet" href="styles.css?v=20261210-1" />
     <script src="summary-revenue.js?v=20261204-4" defer></script>
   </head>
   <body>
@@ -57,7 +57,34 @@
 
         <section id="summary-section-1" class="public-summary-section summary-chapter" aria-labelledby="summary-keys-title">
           <div class="summary-chapter-heading"><span>01</span><div><p class="eyebrow">PRESUPUESTO Y PRIORIDADES</p><h2 id="summary-keys-title">¿Dónde pone la plata el intendente?</h2></div></div>
-          <div id="summary-key-cards" class="summary-key-cards"></div>
+          <figure class="panel summary-priority-chart" aria-labelledby="summary-priority-chart-title" aria-describedby="summary-priority-chart-description">
+            <div class="summary-priority-heading">
+              <h3 id="summary-priority-chart-title">Cómo cambian las prioridades del gasto</h3>
+              <div class="summary-priority-levels" role="group" aria-label="Nivel de comparación">
+                <button type="button" data-priority-level="function" aria-pressed="true">Por función</button>
+                <button type="button" data-priority-level="finality" aria-pressed="false">Por finalidad</button>
+              </div>
+            </div>
+            <p id="summary-priority-chart-description">Las barras muestran el porcentaje del gasto total de cada año. Los rubros se ordenan por la mayor diferencia en puntos porcentuales, tanto al subir como al bajar. Los montos están en miles de millones de pesos corrientes de cada año.</p>
+            <ul class="summary-priority-legend" aria-label="Referencias">
+              <li><i class="summary-priority-base" aria-hidden="true"></i>2023 · Cuenta de Inversión (gasto devengado)</li>
+              <li><i class="summary-priority-project" aria-hidden="true"></i>2027 · Proyecto de Presupuesto</li>
+            </ul>
+            <p class="summary-priority-scroll-note">Deslizá para ver los seis pares.</p>
+            <div class="summary-priority-scroll" role="region" aria-label="Barras comparadas de 2023 y 2027" tabindex="0">
+              <p id="summary-priority-status" class="summary-priority-status" role="status">Cargando la comparación…</p>
+              <ul id="summary-priority-pairs" class="summary-priority-pairs" role="list"></ul>
+            </div>
+            <figcaption>
+              <p>Fuentes: Cuenta de Inversión 2023 y cuadro de gastos por finalidad y función del Proyecto de Presupuesto 2027.</p>
+              <p>Educación elemental y Administración de la educación se muestran por separado según los códigos de cada cuadro. Parte de la variación puede deberse a cambios de clasificación.</p>
+              <details>
+                <summary>Cómo se hizo la comparación</summary>
+                <p>Para aplicar el criterio de 2027 a ambos años, la cancelación de deuda de 2023 se agrupa en «Sin clasificar». La finalidad Deuda pública muestra intereses en ambos años.</p>
+              </details>
+              <a class="summary-key-more" href="#budget-functions-table-title">Ver más en Presupuestos <span aria-hidden="true">→</span></a>
+            </figcaption>
+          </figure>
         </section>
 
         <section id="summary-section-2" class="public-summary-section summary-chapter" aria-labelledby="summary-staff-title">
@@ -648,6 +675,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261209-1"></script>
+    <script src="app.js?v=20261210-1"></script>
   </body>
 </html>

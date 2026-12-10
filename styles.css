@@ -398,7 +398,7 @@ main { width: min(1540px, calc(100% - 1rem)); }
 .tracking-tabs button span { font-weight: 750; }
 .tracking-tabs button small { margin: 0; color: inherit; font-size: .7rem; }
 .tracking-tabs button.active { color: white; background: var(--blue); box-shadow: 0 2px 6px rgb(18 100 163 / 22%); }
-.header-tracking-tabs { justify-content: center; gap: 0; width: min(620px, 100%); margin: .2rem auto 0; padding: .35rem 0 0; border: 0; border-top: 1px solid rgb(255 255 255 / 18%); border-radius: 0; background: transparent; }
+.header-tracking-tabs { display: flex; justify-content: center; gap: 0; width: min(620px, 100%); margin: .2rem auto 0; padding: .35rem 0 0; border: 0; border-top: 1px solid rgb(255 255 255 / 18%); border-radius: 0; background: transparent; }
 .header-tracking-tabs button { min-width: 0; flex: 1; padding: .62rem .8rem .58rem; border-bottom: 2px solid transparent; border-radius: 0; color: #cfe3f2; background: transparent; text-align: center; font-size: .84rem; }
 .header-tracking-tabs button:hover { color: white; background: rgb(255 255 255 / 5%); }
 .header-tracking-tabs button.active { border-bottom-color: #fff; color: white; background: rgb(255 255 255 / 8%); box-shadow: none; }
@@ -815,6 +815,100 @@ main { width: 80%; max-width: none; }
 @media (max-width: 700px) {
   .summary-section-nav a { min-height: 0; }
   .summary-section-nav a > strong { font-size: clamp(1.55rem, 6.5vw, 1.9rem); }
+}
+
+/* Comparación del gasto por finalidad y función en el Resumen. */
+.summary-priority-chart { min-width: 0; margin: 0; padding: clamp(.85rem, 2.4vw, 1.75rem); }
+.summary-priority-chart h3 { margin: 0; color: #173b5d; font-size: clamp(1.2rem, 2.5vw, 1.75rem); }
+.summary-priority-chart > p, .summary-priority-chart figcaption { color: #52657d; line-height: 1.6; }
+.summary-priority-chart > p { margin: .75rem 0; }
+.summary-priority-levels {
+  display: flex;
+  flex: none;
+  gap: .2rem;
+  padding: .25rem;
+  border: 1px solid #cddde8;
+  border-radius: 8px;
+  background: #edf5fa;
+}
+.summary-priority-levels button {
+  padding: .45rem .65rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #173b5d;
+  cursor: pointer;
+  font: 750 .85rem/1.2 system-ui, sans-serif;
+}
+.summary-priority-levels button[aria-pressed="true"] { background: #12578a; color: #fff; }
+.summary-priority-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.1rem;
+  margin: 1rem 0 .75rem;
+  padding: 0;
+  list-style: none;
+}
+.summary-priority-legend li { display: flex; gap: .45rem; align-items: center; font-size: .84rem; font-weight: 650; color: #314b66; }
+.summary-priority-legend i { width: .85rem; height: .85rem; flex: none; border-radius: 3px; }
+.summary-priority-base { background: #397eaf; }
+.summary-priority-project { background: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / 56%) 6px 7px), #69499a; }
+.summary-priority-scroll { overflow-x: auto; padding: .1rem .1rem .5rem; }
+.summary-priority-scroll:focus-visible { outline-offset: 2px; }
+.summary-priority-chart .summary-priority-scroll-note { display: none; margin: .5rem 0; font-size: .82rem; }
+.summary-priority-status { margin: 0 0 .55rem; color: #52657d; font-size: .78rem; }
+.summary-priority-pairs {
+  display: grid;
+  min-width: 48rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.summary-priority-pairs:empty { min-width: 0; }
+.summary-priority-item { display: flex; min-width: 0; flex-direction: column; text-align: center; }
+.summary-priority-item h4 { margin: .6rem 0 .18rem; color: #173b5d; font-size: .94rem; line-height: 1.28; }
+.summary-priority-finality { margin: 0 0 .4rem; color: #52657d; font-size: .74rem; }
+.summary-priority-plot {
+  display: grid;
+  height: clamp(12rem, 20vw, 16rem);
+  order: -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .2rem;
+  padding: 2.7rem .15rem 0;
+  border-bottom: 1px solid #b9cbd9;
+}
+.summary-priority-track {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.summary-priority-bar {
+  position: relative;
+  width: min(80%, 2.65rem);
+  height: var(--priority-height);
+  border-radius: 4px 4px 0 0;
+}
+.summary-priority-values {
+  position: absolute;
+  bottom: calc(100% + .3rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #173b5d;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.summary-priority-values small { margin: .12rem 0 0; color: #52657d; font-size: .72rem; }
+.summary-priority-difference { margin: auto 0 0; padding-top: .4rem; font-weight: 850; }
+.summary-priority-chart figcaption { margin-top: .65rem; font-size: .82rem; }
+.summary-priority-chart figcaption p { margin-bottom: .45rem; }
+.summary-priority-chart details summary { width: fit-content; cursor: pointer; color: #145882; font-weight: 750; }
+.summary-priority-chart details p { margin-top: .4rem; }
+@media (max-width: 1050px) {
+  .summary-priority-chart .summary-priority-scroll-note { display: block; }
 }
 
 /* Participación de los recursos no tributarios en el capítulo 4. */
