@@ -8,8 +8,8 @@
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
     <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bvp7idj.css" />
-    <link rel="stylesheet" href="styles.css?v=20261211-7" />
-    <script src="summary-revenue.js?v=20261211-3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261211-8" />
+    <script src="summary-revenue.js?v=20261211-4" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -146,25 +146,10 @@
           <section class="summary-revenue-group" aria-labelledby="summary-revenue-local-title">
             <h3 id="summary-revenue-local-title">POLETTI DECIDIÓ TRASLADARLE TODOS LOS COSTOS A LA GENTE</h3>
             <div class="summary-revenue-layout">
-              <div class="panel summary-revenue-chart-card">
-                <div class="summary-revenue-tabs" role="tablist" aria-label="Recaudación interna">
-                  <button id="revenue-tab-total" type="button" role="tab" aria-controls="revenue-panel-total" aria-selected="true">No Tributarios</button>
-                  <button id="revenue-tab-breakdown" type="button" role="tab" aria-controls="revenue-panel-breakdown" aria-selected="false" tabindex="-1">Desglose</button>
-                </div>
-                <div id="revenue-panel-total" role="tabpanel" aria-labelledby="revenue-tab-total">
-                  <figure id="summary-revenue-total" class="summary-revenue-chart" aria-labelledby="summary-revenue-total-title">
-                    <h4 id="summary-revenue-total-title" class="summary-revenue-accessible-title">Recursos no tributarios</h4>
-                    <div class="summary-revenue-series"></div>
-                  </figure>
-                </div>
-                <div id="revenue-panel-breakdown" role="tabpanel" aria-labelledby="revenue-tab-breakdown" hidden>
-                  <figure id="summary-revenue-breakdown" class="summary-revenue-chart" aria-labelledby="summary-revenue-breakdown-title">
-                    <h4 id="summary-revenue-breakdown-title" class="summary-revenue-accessible-title">Tasas, derechos, multas y otros</h4>
-                    <div class="summary-revenue-series"></div>
-                    <figcaption>Los porcentajes del desglose pueden diferir levemente del total por redondeo.</figcaption>
-                  </figure>
-                </div>
-              </div>
+              <figure id="summary-revenue-total" class="panel summary-revenue-chart summary-revenue-chart-card" aria-labelledby="summary-revenue-total-title">
+                <h4 id="summary-revenue-total-title" class="summary-revenue-accessible-title">Recursos no tributarios</h4>
+                <div class="summary-revenue-series"></div>
+              </figure>
               <div class="panel summary-revenue-callout">
                 <p>Para el presupuesto de 2027, el gobierno dice que esa recaudación va a representar 12 puntos porcentuales menos del total que a noviembre de 2026… <strong>¿VOS LES CREÉS?</strong></p>
               </div>
@@ -651,6 +636,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261211-3"></script>
+    <script src="app.js?v=20261211-4"></script>
   </body>
 </html>

@@ -1325,9 +1325,6 @@ function openSiteTarget(id, focus = false) {
   }
   if (pageChanged && page === "budgets") requestAnimationFrame(() => renderBudgets());
 
-  const revenueTab = target.closest(".summary-revenue-chart-card [role=tabpanel]");
-  if (revenueTab?.hidden) document.getElementById(revenueTab.getAttribute("aria-labelledby"))?.click();
-
   requestAnimationFrame(() => {
     if (focus) {
       target.tabIndex = -1;
