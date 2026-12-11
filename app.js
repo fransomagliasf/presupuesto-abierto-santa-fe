@@ -505,83 +505,104 @@ function renderAlerts(rows, latestPeriod) {
 function renderInsights(rows, latestRows, latestPeriod) { renderHeatmap(rows, latestPeriod); renderContribution(latestRows, latestPeriod); renderAlerts(latestRows, latestPeriod); }
 function totals(rows) { return { approved: sum(rows, "credito_aprobado_centavos"), current: sum(rows, "credito_vigente_centavos"), accrued: sum(rows, "devengado_centavos"), available: sum(rows, "credito_disponible_centavos") }; }
 async function setupSummaryPriorities() {
-  const status = $("#summary-priority-status");
-  const list = $("#summary-priority-pairs");
-  const buttons = [...document.querySelectorAll("[data-priority-level]")];
-  const amountLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
-  const shareLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
-  const tinyShareLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 3 });
-  const differenceLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
-  let base;
-  try {
-    const response = await fetch("data/processed/ejecucion_finalidad_funcion_2023.json");
-    if (!response.ok) throw new Error("Cuenta de Inversión 2023");
-    base = await response.json();
-  } catch (error) {
-    status.textContent = "No se pudo cargar la comparación por finalidad y función.";
-    console.error(error);
-    return;
-  }
-
   const project = budgetFunctionData.filter((row) => row.anio === BUDGET_PROJECT_YEAR);
-  const totals = [base.devengado_total_centavos, sum(project, "monto_centavos")];
+  const projectTotal = sum(project, "monto_centavos");
+  const byCode = new Map(project.map((row) => [row.funcion_codigo, row]));
+  const getAmount = (code) => cents(byCode.get(code), "monto_centavos");
+  const shareLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const billionsLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+  const millionsLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
+  const differenceLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
+  const shareText = (share) => `${shareLabel.format(share)}%`;
+  const inMillions = (amount) => `$ ${millionsLabel.format(amount / 1e8)} millones`;
+  const projectShare = (amount) => shareText(amount / projectTotal * 100);
 
-  function renderPriorities(level) {
-    const byFunction = level === "function";
-    const groups = new Map();
-    function addRow(row, yearIndex, amount) {
-      const code = byFunction ? row.funcion_codigo : row.finalidad_codigo;
-      const group = groups.get(code) ?? { code, amounts: [0, 0] };
-      group.name = byFunction ? row.funcion_nombre : row.finalidad_nombre;
-      group.finality = row.finalidad_nombre;
-      group.amounts[yearIndex] += amount;
-      groups.set(code, group);
-    }
-    for (const row of base.funciones) {
-      let amount = row.devengado_centavos;
-      // El proyecto 2027 clasifica la cancelación de deuda en el código 990.
-      if (row.funcion_codigo === "510") amount -= base.cancelacion_deuda_centavos;
-      if (row.funcion_codigo === "990") amount += base.cancelacion_deuda_centavos;
-      addRow(row, 0, amount);
-    }
-    for (const row of project) addRow(row, 1, cents(row, "monto_centavos"));
+  const urbanCodes = ["393", "380", "392"];
+  const urbanMax = Math.max(...urbanCodes.map(getAmount));
+  $("#summary-urban-spending").innerHTML = urbanCodes.map((code) => {
+    const amount = getAmount(code);
+    return `<li class="summary-urban-item" data-priority-code="${code}">
+      <div class="summary-urban-label">
+        <strong>${escapeHtml(byCode.get(code).funcion_nombre)}</strong>
+        <span title="${exactCurrency.format(amount / 100)}">${inMillions(amount)}</span>
+      </div>
+      <div class="summary-urban-track" aria-hidden="true">
+        <span class="summary-priority-project" style="width: ${amount / urbanMax * 100}%"></span>
+      </div>
+    </li>`;
+  }).join("");
 
-    const rows = [...groups.values()].map((group) => {
-      const shares = group.amounts.map((amount, index) => amount / totals[index] * 100);
-      return { ...group, shares, difference: shares[1] - shares[0] };
-    }).sort((first, second) =>
-      Math.abs(second.difference) - Math.abs(first.difference) || first.code.localeCompare(second.code)
-    ).slice(0, 6);
-    const scale = Math.max(...rows.flatMap((row) => row.shares), 1);
-    const bars = [
-      { tone: "base", label: "2023, gasto devengado" },
-      { tone: "project", label: "2027, Proyecto de Presupuesto" },
-    ];
-    list.innerHTML = rows.map((row) => `<li class="summary-priority-item" data-priority-code="${row.code}">
+  const essentialCodes = ["310", "360", "370"];
+  const essentialTotal = essentialCodes.reduce((total, code) => total + getAmount(code), 0);
+  $("#summary-essential-spending-total").textContent = `En conjunto, las tres funciones representan el ${projectShare(essentialTotal)} del Proyecto 2027.`;
+  $("#summary-essential-spending").innerHTML = essentialCodes.map((code) => {
+    const amount = getAmount(code);
+    return `<article class="summary-spending-metric" data-priority-code="${code}">
+      <h4>${escapeHtml(byCode.get(code).funcion_nombre)}</h4>
+      <strong>${projectShare(amount)}</strong>
+      <p title="${exactCurrency.format(amount / 100)}">${inMillions(amount)}</p>
+    </article>`;
+  }).join("");
+
+  const communication = [
+    {
+      name: "Dirección General de Comunicación Pública y Relaciones Institucionales",
+      classification: "Por área municipal",
+      amount: sum(projectBudgetData.programas.filter((row) => row.jurisdiccion_codigo === "1110182000"), "monto_centavos"),
+    },
+    {
+      name: "Comunicaciones",
+      classification: "Por finalidad y función",
+      amount: getAmount("420"),
+    },
+  ];
+  $("#summary-communication-spending").innerHTML = communication.map(({ name, classification, amount }) => `
+    <article class="summary-spending-metric">
+      <p class="summary-spending-classification">${classification}</p>
+      <h4>${name}</h4>
+      <strong title="${exactCurrency.format(amount / 100)}">${inMillions(amount)}</strong>
+      <p>${projectShare(amount)} del Proyecto 2027</p>
+    </article>`).join("");
+
+  const comparisons = [
+    { code: "391", baseYear: "2023" },
+    { code: "341", baseYear: "2024" },
+  ];
+  const status = $("#summary-priority-status");
+  try {
+    const rows = await Promise.all(comparisons.map(async ({ code, baseYear }) => {
+      const response = await fetch(`data/processed/ejecucion_finalidad_funcion_${baseYear}.json`);
+      if (!response.ok) throw new Error(`Cuenta de Inversión ${baseYear}`);
+      const base = await response.json();
+      const baseAmount = base.funciones.find((item) => item.funcion_codigo === code).devengado_centavos;
+      const amount2027 = getAmount(code);
+      const bars = [
+        { year: baseYear, amount: baseAmount, share: baseAmount / base.devengado_total_centavos * 100, tone: "base", source: "Cuenta de Inversión" },
+        { year: BUDGET_PROJECT_YEAR, amount: amount2027, share: amount2027 / projectTotal * 100, tone: "project", source: "Proyecto de Presupuesto" },
+      ];
+      return { code, name: byCode.get(code).funcion_nombre, baseYear, bars, difference: bars[1].share - bars[0].share };
+    }));
+    const scale = Math.max(...rows.flatMap((row) => row.bars.map((bar) => bar.share)), 1);
+    $("#summary-priority-pairs").innerHTML = rows.map((row) => `<li class="summary-priority-item" data-priority-code="${row.code}">
       <h4>${escapeHtml(row.name)}</h4>
-      ${byFunction && row.name !== row.finality ? `<p class="summary-priority-finality">${escapeHtml(row.finality)}</p>` : ""}
+      <p class="summary-priority-finality">${row.baseYear} y ${BUDGET_PROJECT_YEAR}</p>
       <div class="summary-priority-plot">
-        ${bars.map(({ tone, label }, index) => {
-          const share = row.shares[index];
-          const amount = row.amounts[index];
-          const shareText = `${(share < .01 ? tinyShareLabel : shareLabel).format(share)}%`;
-          const description = `${label}: ${shareText} del total · ${exactCurrency.format(amount / 100)}`;
+        ${row.bars.map(({ year, amount, share, tone, source }) => {
+          const description = `${year}, ${source} · ${shareText(share)} del total · ${exactCurrency.format(amount / 100)}`;
           return `<div class="summary-priority-track">
             <div class="summary-priority-bar summary-priority-${tone}" style="--priority-height: ${share / scale * 100}%">
-              <span class="summary-priority-values" role="img" aria-label="${escapeHtml(description)}" title="${escapeHtml(description)}"><strong>${shareText}</strong><small>$${amountLabel.format(amount / 1e11)}</small></span>
+              <span class="summary-priority-values" role="img" aria-label="${escapeHtml(description)}" title="${escapeHtml(description)}"><strong>${shareText(share)}</strong><small>$${billionsLabel.format(amount / 1e11)}</small></span>
             </div>
           </div>`;
         }).join("")}
       </div>
       <p class="summary-priority-difference ${budgetChangeClass(row.difference)}">${differenceLabel.format(row.difference)} p.p.</p>
     </li>`).join("");
-    status.textContent = byFunction ? "Se muestran las seis funciones con mayor cambio de participación." : "Se muestran las seis finalidades ordenadas por cambio de participación.";
-    list.parentElement.scrollLeft = 0;
-    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.priorityLevel === level)));
+    status.hidden = true;
+  } catch (error) {
+    status.textContent = "No se pudo cargar la comparación con las Cuentas de Inversión.";
+    console.error(error);
   }
-
-  buttons.forEach((button) => button.addEventListener("click", () => renderPriorities(button.dataset.priorityLevel)));
-  renderPriorities("function");
 }
 function executionAssessment(values, period) {
   const actual = executionPercent(values.accrued, values.current);

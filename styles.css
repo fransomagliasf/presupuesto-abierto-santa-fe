@@ -817,25 +817,6 @@ main { width: 80%; max-width: none; }
 .summary-priority-chart h3 { margin: 0; color: #173b5d; font-size: clamp(1.2rem, 2.5vw, 1.75rem); }
 .summary-priority-chart > p, .summary-priority-chart figcaption { color: #52657d; line-height: 1.6; }
 .summary-priority-chart > p { margin: .75rem 0; }
-.summary-priority-levels {
-  display: flex;
-  flex: none;
-  gap: .2rem;
-  padding: .25rem;
-  border: 1px solid #cddde8;
-  border-radius: 8px;
-  background: #edf5fa;
-}
-.summary-priority-levels button {
-  padding: .45rem .65rem;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: #173b5d;
-  cursor: pointer;
-  font: 750 .85rem/1.2 system-ui, sans-serif;
-}
-.summary-priority-levels button[aria-pressed="true"] { background: #12578a; color: #fff; }
 .summary-priority-legend {
   display: flex;
   flex-wrap: wrap;
@@ -847,27 +828,22 @@ main { width: 80%; max-width: none; }
 .summary-priority-legend li { display: flex; gap: .45rem; align-items: center; font-size: .84rem; font-weight: 650; color: #314b66; }
 .summary-priority-legend i { width: .85rem; height: .85rem; flex: none; border-radius: 3px; }
 .summary-priority-base { background: #397eaf; }
-.summary-priority-project { background: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / 56%) 6px 7px), #69499a; }
-.summary-priority-scroll { overflow-x: auto; padding: .1rem .1rem .5rem; }
-.summary-priority-scroll:focus-visible { outline-offset: 2px; }
-.summary-priority-chart .summary-priority-scroll-note { display: none; margin: .5rem 0; font-size: .82rem; }
+.summary-priority-project { background: repeating-linear-gradient(135deg, transparent 0 5px, rgb(131 97 18 / 40%) 5px 6px), #f5d77e; }
 .summary-priority-status { margin: 0 0 .55rem; color: #52657d; font-size: .78rem; }
 .summary-priority-pairs {
   display: grid;
-  min-width: 48rem;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: .5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.summary-priority-pairs:empty { min-width: 0; }
-.summary-priority-item { display: flex; min-width: 0; flex-direction: column; text-align: center; }
+.summary-priority-item { display: flex; width: min(100%, 18rem); min-width: 0; justify-self: center; flex-direction: column; text-align: center; }
 .summary-priority-item h4 { margin: .6rem 0 .18rem; color: #173b5d; font-size: .94rem; line-height: 1.28; }
 .summary-priority-finality { margin: 0 0 .4rem; color: #52657d; font-size: .74rem; }
 .summary-priority-plot {
   display: grid;
-  height: clamp(12rem, 20vw, 16rem);
+  height: clamp(10rem, 18vw, 13rem);
   order: -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .2rem;
@@ -899,11 +875,48 @@ main { width: 80%; max-width: none; }
 .summary-priority-values small { margin: .12rem 0 0; color: #52657d; font-size: .72rem; }
 .summary-priority-difference { margin: auto 0 0; padding-top: .4rem; font-weight: 850; }
 .summary-priority-chart figcaption { margin-top: .65rem; font-size: .82rem; }
-.summary-priority-chart figcaption p { margin-bottom: .45rem; }
-.summary-priority-chart details summary { width: fit-content; cursor: pointer; color: #145882; font-weight: 750; }
-.summary-priority-chart details p { margin-top: .4rem; }
-@media (max-width: 1050px) {
-  .summary-priority-chart .summary-priority-scroll-note { display: block; }
+.summary-urban-spending { display: grid; gap: .9rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.summary-urban-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .18rem .65rem;
+  color: #173b5d;
+  font-size: .91rem;
+}
+.summary-urban-label span { font-weight: 800; }
+.summary-urban-track {
+  height: .9rem;
+  margin-top: .4rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #eef3f7;
+}
+.summary-urban-track span { display: block; height: 100%; border-radius: inherit; }
+.summary-spending-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.summary-spending-metrics-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.summary-spending-metric {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  padding: 1rem;
+  border: 1px solid #ebdbad;
+  border-radius: 9px;
+  background: #fff9e9;
+}
+.summary-spending-metric h4 { margin: 0; color: #173b5d; font-size: 1rem; }
+.summary-spending-metric strong { color: #704a0c; font-size: clamp(1.25rem, 3vw, 2.2rem); line-height: 1.2; }
+.summary-spending-metric p { margin: 0; color: #52657d; font-size: .86rem; }
+.summary-spending-metric .summary-spending-classification { font-weight: 750; }
+.summary-priority-chart .summary-spending-source { margin-bottom: 0; font-size: .8rem; }
+@media (max-width: 650px) {
+  .summary-spending-metrics { grid-template-columns: 1fr; }
+  .summary-priority-pairs { gap: .65rem; }
 }
 
 /* Participación de los recursos no tributarios en el capítulo 4. */

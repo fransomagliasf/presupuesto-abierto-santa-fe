@@ -1,0 +1,30 @@
+{
+  "fuente": "2024-cuenta-inversion.pdf",
+  "paginas_pdf": [147, 148],
+  "devengado_total_centavos": 15646971968519,
+  "funciones": [
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración Gubernamental","funcion_codigo":"120","funcion_nombre":"Judicial","devengado_centavos":53417043508,"pagina_pdf":147},
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración Gubernamental","funcion_codigo":"130","funcion_nombre":"Dirección superior ejecutiva","devengado_centavos":1488787604891,"pagina_pdf":147},
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración Gubernamental","funcion_codigo":"160","funcion_nombre":"Administración Fiscal","devengado_centavos":214215652079,"pagina_pdf":147},
+    {"finalidad_codigo":"100","finalidad_nombre":"Administración Gubernamental","funcion_codigo":"170","funcion_nombre":"Control de la gestión pública","devengado_centavos":28578940444,"pagina_pdf":147},
+    {"finalidad_codigo":"200","finalidad_nombre":"Servicios de seguridad","funcion_codigo":"210","funcion_nombre":"Seguridad interior","devengado_centavos":1587588729287,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"310","funcion_nombre":"Salud","devengado_centavos":125610484084,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"320","funcion_nombre":"Promoción y asistencia social","devengado_centavos":1088334173323,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"345","funcion_nombre":"Cultura (incluye culto)","devengado_centavos":100681149970,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"346","funcion_nombre":"Deporte y recreación","devengado_centavos":116634806235,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"341","funcion_nombre":"Administración de la educación","devengado_centavos":1236710875826,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"360","funcion_nombre":"Trabajo","devengado_centavos":149762931895,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"370","funcion_nombre":"Vivienda","devengado_centavos":100838447331,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"380","funcion_nombre":"Agua potable y alcantarillado","devengado_centavos":60231056596,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"391","funcion_nombre":"Planeamiento y desarrollo urbano","devengado_centavos":628679030067,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"394","funcion_nombre":"Cementerios","devengado_centavos":133371508115,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"393","funcion_nombre":"Recolección de residuos, barrido y","devengado_centavos":3293091994449,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"399","funcion_nombre":"Otros servicios urbanos","devengado_centavos":2603570717692,"pagina_pdf":147},
+    {"finalidad_codigo":"300","finalidad_nombre":"Servicios sociales","funcion_codigo":"392","funcion_nombre":"Alumbrado público","devengado_centavos":360081495403,"pagina_pdf":147},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios Economicos","funcion_codigo":"420","funcion_nombre":"Comunicaciones","devengado_centavos":104274882310,"pagina_pdf":148},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios Economicos","funcion_codigo":"430","funcion_nombre":"Transporte","devengado_centavos":12302592256,"pagina_pdf":148},
+    {"finalidad_codigo":"400","finalidad_nombre":"Servicios Economicos","funcion_codigo":"470","funcion_nombre":"Comercio, turismo y otros servicios","devengado_centavos":190541495398,"pagina_pdf":148},
+    {"finalidad_codigo":"500","finalidad_nombre":"Deuda Publica","funcion_codigo":"510","funcion_nombre":"Servicios de la deuda pública (intereses y","devengado_centavos":699389973824,"pagina_pdf":148},
+    {"finalidad_codigo":"900","finalidad_nombre":"Sin Clasificar","funcion_codigo":"990","funcion_nombre":"Sin Clasificar","devengado_centavos":1270276383536,"pagina_pdf":148}
+  ]
+}
