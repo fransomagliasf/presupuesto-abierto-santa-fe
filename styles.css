@@ -1060,11 +1060,11 @@ main { width: 80%; max-width: none; }
   line-height: 1.45;
   text-wrap: balance;
 }
-.summary-revenue-callout strong {
+.summary-revenue-callout strong { font-weight: 750; }
+.summary-revenue-question {
   display: block;
   margin-top: .65rem;
   color: #a12d3a;
-  font-weight: 750;
 }
 
 .summary-revenue-series { min-width: 0; }
