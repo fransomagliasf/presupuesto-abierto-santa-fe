@@ -1000,7 +1000,6 @@ main { width: 80%; max-width: none; }
   gap: clamp(.8rem, 2vw, 1.5rem);
 }
 .summary-revenue-chart { position: relative; min-width: 0; margin: 0; }
-.summary-revenue-topic .summary-revenue-chart { container-type: inline-size; }
 .summary-revenue-chart-card,
 .summary-revenue-explanation {
   min-width: 0;
@@ -1138,11 +1137,6 @@ main { width: 80%; max-width: none; }
   color: #3f5269;
   font-size: .82rem;
 }
-.summary-revenue-topic .summary-revenue-legend {
-  min-height: 2.8rem;
-  margin: 0 0 .65rem;
-  align-content: start;
-}
 .summary-revenue-legend i {
   width: .8rem;
   height: .8rem;
@@ -1178,7 +1172,6 @@ main { width: 80%; max-width: none; }
   position: relative;
   border-inline-start: 2px dotted #5681a0;
 }
-.summary-revenue-range.is-closed { border-inline-end: 2px dotted #5681a0; }
 .summary-revenue-range span {
   position: absolute;
   inset: auto 0 calc(100% + .35rem);
@@ -1222,7 +1215,8 @@ main { width: 80%; max-width: none; }
 .summary-revenue-year.is-project .summary-revenue-segment {
   background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgb(255 255 255 / 62%) 5px 6px);
 }
-#summary-revenue-total .summary-revenue-column { width: min(66%, 4.1rem); }
+#summary-revenue-total .summary-revenue-column,
+.summary-revenue-topic .summary-revenue-column { width: min(66%, 4.1rem); }
 #summary-revenue-total .is-partial .summary-revenue-segment { --series-color: #087269; }
 #summary-revenue-total .is-project .summary-revenue-segment {
   background: repeating-linear-gradient(135deg, transparent 0 5px, rgb(131 97 18 / 40%) 5px 6px), #f5d77e;
@@ -1258,12 +1252,6 @@ main { width: 80%; max-width: none; }
   color: #fff;
   background: var(--series-color);
 }
-.summary-revenue-scroll-wide {
-  padding-bottom: .45rem;
-  overflow-x: auto;
-}
-.summary-revenue-scroll-wide .summary-revenue-multiplot { min-width: 39rem; }
-.summary-revenue-scroll-note { display: none; }
 .summary-revenue-values { margin-top: 1.05rem; }
 .summary-revenue-values summary {
   width: fit-content;
@@ -1278,17 +1266,6 @@ main { width: 80%; max-width: none; }
   .summary-revenue-layout, .summary-revenue-external-grid { grid-template-columns: minmax(0, 1fr); }
   .summary-revenue-external-grid { row-gap: 1rem; }
   .summary-revenue-topic .summary-revenue-multiplot:not(.has-ranges) { padding-top: .5rem; }
-}
-@container (max-width: 39rem) {
-  #summary-revenue-transfers .summary-revenue-scroll-note { display: block; }
-}
-@container (max-width: 23rem) {
-  #summary-revenue-sharing .summary-revenue-segment b { transform: translateX(-50%) rotate(-60deg); }
-}
-.summary-revenue-scroll-note {
-  margin: .25rem 0 0;
-  color: #52657d;
-  font-size: .78rem;
 }
 @media (max-width: 600px) {
   .summary-revenue-segment b { font-size: .65rem; }

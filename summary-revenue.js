@@ -34,41 +34,31 @@
     },
     {
       id: "summary-revenue-transfers",
-      max: 9,
-      wide: true,
+      max: 6,
+      showLegend: false,
       ranges: [
-        { title: "COVID-19", from: 2020, to: 2020, closed: true },
         { title: "Poletti", from: 2024, to: 2027 },
       ],
-      series: [
-        { name: "Transferencias corrientes", tone: "teal" },
-        { name: "Transferencias de capital", tone: "blue" },
-      ],
+      series: [{ name: "Transferencias corrientes y de capital", tone: "teal" }],
       rows: [
-        [2019, [3.6, 5.4], [258_149_925, 387_760_258]],
-        [2020, [1.4, 1.1], [123_273_945, 96_865_614]],
-        [2021, [0.8, 5.7], [117_563_405, 790_447_358]],
-        [2022, [0.4, 6.9], [100_280_915, 1_919_517_442]],
-        [2023, [0.3, 6.7], [137_843_097, 3_599_092_211]],
-        [2024, [0.2, 2.0], [260_690_771, 3_077_782_780]],
-        [2025, [0.2, 1.2], [538_799_258, 3_083_336_074]],
-        [2026, [0.2, 1.5], [555_026_918, 4_285_816_858]],
-        [2027, [0.2, 1.7], [745_767_056, 6_838_603_293]],
+        [2023, [4.9], [2_629_467_986]],
+        [2024, [0.7], [1_160_747_749]],
+        [2025, [0.4], [945_956_033]],
+        [2026, [0.4], [1_071_299_199]],
+        [2027, [0.4], [1_677_796_345]],
       ],
     },
     {
       id: "summary-revenue-sharing",
       max: 30,
-      series: [
-        { name: "Ingresos Brutos (Provincia)", tone: "teal" },
-        { name: "Coparticipación federal (Nación)", tone: "blue" },
-      ],
+      showLegend: false,
+      series: [{ name: "Coparticipación federal (Nación)", tone: "blue" }],
       rows: [
-        [2023, [13.4, 24.2], [7_133_257_729, 12_887_104_927]],
-        [2024, [14.0, 25.0], [21_917_272_335, 39_095_263_378]],
-        [2025, [13.5, 21.0], [33_370_918_565, 51_783_534_927]],
-        [2026, [13.4, 20.5], [37_620_035_415, 57_467_979_178]],
-        [2027, [13.5, 20.4], [55_701_369_792, 83_912_217_897]],
+        [2023, [24.2], [12_887_104_927]],
+        [2024, [25.0], [39_095_263_378]],
+        [2025, [21.0], [51_783_534_927]],
+        [2026, [20.5], [57_467_979_178]],
+        [2027, [20.4], [83_912_217_897]],
       ],
     },
   ];
@@ -88,16 +78,16 @@
   const compact = (value) => number.format(value / 1e9);
 
   function renderRevenuePlot(chart, unit) {
-    const { id, stacked, max, moneyMax, wide, ranges, series, rows } = chart;
+    const { id, stacked, max, moneyMax, ranges, series, rows } = chart;
     const money = unit === "money";
     const scale = money ? moneyMax : max;
     const ticks = [scale, scale * 2 / 3, scale / 3, 0].map((value) =>
       `<span>${value}${money ? "" : "%"}</span>`
     ).join("");
-    const annotations = ranges?.map(({ title, from, to, closed }) => {
+    const annotations = ranges?.map(({ title, from, to }) => {
       const start = rows.findIndex(([year]) => year === from) + 1;
       const end = rows.findIndex(([year]) => year === to) + 2;
-      return `<div class="summary-revenue-range${closed ? " is-closed" : ""}" style="grid-column: ${start} / ${end}"><span>${title}</span></div>`;
+      return `<div class="summary-revenue-range" style="grid-column: ${start} / ${end}"><span>${title}</span></div>`;
     }).join("");
     const columns = rows.map(([year, shares, amounts]) => {
       const period = periods[year];
@@ -127,17 +117,13 @@
         ${cells.map((value) => `<td class="number">${value}</td>`).join("")}</tr>`;
     }).join("");
     return `
-      <div class="summary-revenue-scroll${wide ? " summary-revenue-scroll-wide" : ""}"
-        ${wide ? `role="region" aria-labelledby="${id}-title" tabindex="0"` : ""}>
-        <div class="summary-revenue-plot summary-revenue-multiplot${stacked ? " summary-revenue-stacked" : ""}${annotations ? " has-ranges" : ""}">
-          <div class="summary-revenue-axis" aria-hidden="true">${ticks}</div>
-          <div class="summary-revenue-years" style="--year-count: ${rows.length}">
-            ${annotations ? `<div class="summary-revenue-annotations">${annotations}</div>` : ""}
-            ${columns}
-          </div>
+      <div class="summary-revenue-plot summary-revenue-multiplot${stacked ? " summary-revenue-stacked" : ""}${annotations ? " has-ranges" : ""}">
+        <div class="summary-revenue-axis" aria-hidden="true">${ticks}</div>
+        <div class="summary-revenue-years" style="--year-count: ${rows.length}">
+          ${annotations ? `<div class="summary-revenue-annotations">${annotations}</div>` : ""}
+          ${columns}
         </div>
       </div>
-      ${wide ? '<p class="summary-revenue-scroll-note">Deslizá el gráfico para ver todos los años.</p>' : ""}
       <details class="summary-revenue-values">
         <summary>Ver ${money ? "montos" : "porcentajes"} por año</summary>
         <div class="table-wrap" tabindex="0">
@@ -150,12 +136,14 @@
   }
 
   function setupRevenueChart(chart) {
-    const { id, moneyMax, series } = chart;
+    const { id, moneyMax, series, showLegend = true } = chart;
     const figure = document.getElementById(id);
     const region = figure.querySelector(".summary-revenue-series");
-    const legend = series.map(({ name, tone }) =>
-      `<li><i class="revenue-tone-${tone}" aria-hidden="true"></i>${name}</li>`
-    ).join("");
+    const legend = showLegend ? `
+      <ul class="summary-revenue-legend" role="list">
+        ${series.map(({ name, tone }) => `<li><i class="revenue-tone-${tone}" aria-hidden="true"></i>${name}</li>`).join("")}
+        <li><i class="summary-revenue-project-key" aria-hidden="true"></i>Proyecto 2027</li>
+      </ul>` : "";
     const controls = moneyMax ? `
       <div class="summary-revenue-controls">
         <p class="summary-revenue-unit" aria-live="polite"></p>
@@ -166,9 +154,7 @@
       </div>` : "";
     region.innerHTML = `
       ${controls}
-      <ul class="summary-revenue-legend" role="list">${legend}
-        <li><i class="summary-revenue-project-key" aria-hidden="true"></i>Proyecto 2027</li>
-      </ul>
+      ${legend}
       <div class="summary-revenue-content"></div>
       <div class="summary-revenue-tooltip" aria-hidden="true" hidden></div>`;
     const content = region.querySelector(".summary-revenue-content");
@@ -208,12 +194,10 @@
       currentUnit = unit;
       hideTooltip();
       const oldDetails = content.querySelector("details");
-      const scrollLeft = content.querySelector(".summary-revenue-scroll")?.scrollLeft ?? 0;
       if (unitLabel) unitLabel.textContent = unit === "money" ? "Miles de millones de pesos corrientes" : "Porcentaje del total de recursos";
       buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.revenueUnit === unit)));
       content.innerHTML = renderRevenuePlot(chart, unit);
       content.querySelector("details").open = oldDetails?.open ?? false;
-      content.querySelector(".summary-revenue-scroll").scrollLeft = scrollLeft;
     }
     setUnit("percent");
     return { buttons, setUnit, hideTooltip };
