@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261211-2" />
+    <link rel="stylesheet" href="styles.css?v=20261211-3" />
     <script src="summary-revenue.js?v=20261204-4" defer></script>
   </head>
   <body>
@@ -58,6 +58,21 @@
         <section id="summary-section-1" class="public-summary-section summary-chapter" aria-labelledby="summary-keys-title">
           <div class="summary-chapter-heading"><span>01</span><h2 id="summary-keys-title">EL AJUSTE DE POLETTI</h2></div>
           <div class="summary-priority-grid">
+            <section class="panel summary-priority-chart summary-priority-feature" aria-labelledby="summary-spending-title">
+              <h3 id="summary-spending-title">Las prioridades de Poletti</h3>
+              <div class="summary-priority-flow">
+                <div>
+                  <p>Mientras el intendente destina <strong>APENAS</strong></p>
+                  <div id="summary-essential-spending" class="summary-spending-metrics"></div>
+                </div>
+                <span class="summary-priority-arrow" aria-hidden="true">→</span>
+                <div>
+                  <p>destina</p>
+                  <div id="summary-communication-spending"></div>
+                </div>
+              </div>
+            </section>
+
             <figure class="panel summary-priority-chart" aria-labelledby="summary-priority-chart-title" aria-describedby="summary-priority-chart-description">
               <h3 id="summary-priority-chart-title">Dónde baja la participación</h3>
               <p id="summary-priority-chart-description">Comparamos el porcentaje del gasto total que representa cada función. Para Planeamiento tomamos el gasto devengado de 2023 y para Educación, el de 2024.</p>
@@ -67,7 +82,10 @@
               </ul>
               <p id="summary-priority-status" class="summary-priority-status" role="status">Cargando la comparación…</p>
               <ul id="summary-priority-pairs" class="summary-priority-pairs" role="list"></ul>
-              <figcaption>La diferencia está expresada en puntos porcentuales. Los montos junto a las barras están en miles de millones de pesos corrientes de cada año.</figcaption>
+              <figcaption>
+                <p>La diferencia está expresada en puntos porcentuales. Los montos junto a las barras están en miles de millones de pesos corrientes de cada año.</p>
+                <a class="summary-key-more" href="#budget-functions-table-title">Ver más en Presupuestos <span aria-hidden="true">→</span></a>
+              </figcaption>
             </figure>
 
             <figure class="panel summary-priority-chart" aria-labelledby="summary-urban-spending-title">
@@ -76,19 +94,6 @@
               <ul id="summary-urban-spending" class="summary-urban-spending" role="list"></ul>
             </figure>
 
-            <section class="panel summary-priority-chart" aria-labelledby="summary-essential-spending-title">
-              <h3 id="summary-essential-spending-title">Cuánto se destina a salud, trabajo y vivienda</h3>
-              <p id="summary-essential-spending-total">Participación en el Proyecto de Presupuesto 2027.</p>
-              <div id="summary-essential-spending" class="summary-spending-metrics"></div>
-            </section>
-
-            <section class="panel summary-priority-chart" aria-labelledby="summary-communication-title">
-              <h3 id="summary-communication-title">El presupuesto de Comunicación</h3>
-              <p>El Proyecto 2027 presenta el gasto por área municipal y también por función. Son dos clasificaciones del mismo presupuesto y pueden incluir los mismos gastos.</p>
-              <div id="summary-communication-spending" class="summary-spending-metrics summary-spending-metrics-pair"></div>
-              <p class="summary-spending-source">Fuentes del Proyecto 2027: Mensaje 22, gastos por categoría programática, y cuadro de gastos por finalidad y función.</p>
-              <a class="summary-key-more" href="#budget-functions-table-title">Ver más en Presupuestos <span aria-hidden="true">→</span></a>
-            </section>
           </div>
         </section>
 
@@ -680,6 +685,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261211-1"></script>
+    <script src="app.js?v=20261211-2"></script>
   </body>
 </html>

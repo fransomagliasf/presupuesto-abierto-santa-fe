@@ -533,8 +533,6 @@ async function setupSummaryPriorities() {
   }).join("");
 
   const essentialCodes = ["310", "360", "370"];
-  const essentialTotal = essentialCodes.reduce((total, code) => total + getAmount(code), 0);
-  $("#summary-essential-spending-total").textContent = `En conjunto, las tres funciones representan el ${projectShare(essentialTotal)} del Proyecto 2027.`;
   $("#summary-essential-spending").innerHTML = essentialCodes.map((code) => {
     const amount = getAmount(code);
     return `<article class="summary-spending-metric" data-priority-code="${code}">
@@ -544,25 +542,13 @@ async function setupSummaryPriorities() {
     </article>`;
   }).join("");
 
-  const communication = [
-    {
-      name: "Dirección General de Comunicación Pública y Relaciones Institucionales",
-      classification: "Por área municipal",
-      amount: sum(projectBudgetData.programas.filter((row) => row.jurisdiccion_codigo === "1110182000"), "monto_centavos"),
-    },
-    {
-      name: "Comunicaciones",
-      classification: "Por finalidad y función",
-      amount: getAmount("420"),
-    },
-  ];
-  $("#summary-communication-spending").innerHTML = communication.map(({ name, classification, amount }) => `
+  const communicationAmount = getAmount("420");
+  $("#summary-communication-spending").innerHTML = `
     <article class="summary-spending-metric">
-      <p class="summary-spending-classification">${classification}</p>
-      <h4>${name}</h4>
-      <strong title="${exactCurrency.format(amount / 100)}">${inMillions(amount)}</strong>
-      <p>${projectShare(amount)} del Proyecto 2027</p>
-    </article>`).join("");
+      <h4>Comunicaciones</h4>
+      <strong title="${exactCurrency.format(communicationAmount / 100)}">${inMillions(communicationAmount)}</strong>
+      <p>${projectShare(communicationAmount)} del Proyecto 2027</p>
+    </article>`;
 
   const comparisons = [
     { code: "391", baseYear: "2023" },
