@@ -35,7 +35,6 @@
     {
       id: "summary-revenue-transfers",
       max: 9,
-      moneyMax: 9,
       wide: true,
       ranges: [
         { title: "COVID-19", from: 2020, to: 2020, closed: true },
@@ -60,7 +59,6 @@
     {
       id: "summary-revenue-sharing",
       max: 30,
-      moneyMax: 90,
       series: [
         { name: "Ingresos Brutos (Provincia)", tone: "teal" },
         { name: "Coparticipación federal (Nación)", tone: "blue" },
@@ -139,6 +137,7 @@
           </div>
         </div>
       </div>
+      ${wide ? '<p class="summary-revenue-scroll-note">Deslizá el gráfico para ver todos los años.</p>' : ""}
       <details class="summary-revenue-values">
         <summary>Ver ${money ? "montos" : "porcentajes"} por año</summary>
         <div class="table-wrap" tabindex="0">
@@ -151,24 +150,25 @@
   }
 
   function setupRevenueChart(chart) {
-    const { id, wide, series } = chart;
+    const { id, moneyMax, series } = chart;
     const figure = document.getElementById(id);
     const region = figure.querySelector(".summary-revenue-series");
     const legend = series.map(({ name, tone }) =>
       `<li><i class="revenue-tone-${tone}" aria-hidden="true"></i>${name}</li>`
     ).join("");
-    region.innerHTML = `
+    const controls = moneyMax ? `
       <div class="summary-revenue-controls">
         <p class="summary-revenue-unit" aria-live="polite"></p>
         <div class="summary-revenue-unit-buttons" role="group" aria-label="Unidad del gráfico">
           <button type="button" data-revenue-unit="percent" aria-label="Ver porcentajes" aria-pressed="true">%</button>
           <button type="button" data-revenue-unit="money" aria-label="Ver montos en pesos" aria-pressed="false">$</button>
         </div>
-      </div>
+      </div>` : "";
+    region.innerHTML = `
+      ${controls}
       <ul class="summary-revenue-legend" role="list">${legend}
         <li><i class="summary-revenue-project-key" aria-hidden="true"></i>Proyecto 2027</li>
       </ul>
-      ${wide ? '<p class="summary-revenue-scroll-note">Deslizá el gráfico para ver todos los años.</p>' : ""}
       <div class="summary-revenue-content"></div>
       <div class="summary-revenue-tooltip" aria-hidden="true" hidden></div>`;
     const content = region.querySelector(".summary-revenue-content");
@@ -209,7 +209,7 @@
       hideTooltip();
       const oldDetails = content.querySelector("details");
       const scrollLeft = content.querySelector(".summary-revenue-scroll")?.scrollLeft ?? 0;
-      unitLabel.textContent = unit === "money" ? "Miles de millones de pesos corrientes" : "Porcentaje del total de recursos";
+      if (unitLabel) unitLabel.textContent = unit === "money" ? "Miles de millones de pesos corrientes" : "Porcentaje del total de recursos";
       buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.revenueUnit === unit)));
       content.innerHTML = renderRevenuePlot(chart, unit);
       content.querySelector("details").open = oldDetails?.open ?? false;
@@ -219,12 +219,10 @@
     return { buttons, setUnit, hideTooltip };
   }
 
-  const instances = charts.map(setupRevenueChart);
-  const localCharts = instances.slice(0, 2);
-  instances.forEach((instance) => {
-    const targets = localCharts.includes(instance) ? localCharts : [instance];
+  const localCharts = charts.map(setupRevenueChart).filter(({ buttons }) => buttons.length);
+  localCharts.forEach((instance) => {
     instance.buttons.forEach((button) => button.addEventListener("click", () => {
-      targets.forEach((target) => target.setUnit(button.dataset.revenueUnit));
+      localCharts.forEach((target) => target.setUnit(button.dataset.revenueUnit));
     }));
   });
 
