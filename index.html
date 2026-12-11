@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <meta name="description" content="Seguimiento de la ejecución presupuestaria de la Ciudad de Santa Fe." />
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
-    <link rel="stylesheet" href="styles.css?v=20261211-1" />
+    <link rel="stylesheet" href="styles.css?v=20261211-2" />
     <script src="summary-revenue.js?v=20261204-4" defer></script>
   </head>
   <body>
@@ -57,37 +57,39 @@
 
         <section id="summary-section-1" class="public-summary-section summary-chapter" aria-labelledby="summary-keys-title">
           <div class="summary-chapter-heading"><span>01</span><h2 id="summary-keys-title">EL AJUSTE DE POLETTI</h2></div>
-          <figure class="panel summary-priority-chart" aria-labelledby="summary-priority-chart-title" aria-describedby="summary-priority-chart-description">
-            <h3 id="summary-priority-chart-title">Dónde baja la participación</h3>
-            <p id="summary-priority-chart-description">Comparamos el porcentaje del gasto total que representa cada función. Para Planeamiento tomamos el gasto devengado de 2023 y para Educación, el de 2024.</p>
-            <ul class="summary-priority-legend" aria-label="Referencias">
-              <li><i class="summary-priority-base" aria-hidden="true"></i>Cuentas de Inversión</li>
-              <li><i class="summary-priority-project" aria-hidden="true"></i>Proyecto de Presupuesto 2027</li>
-            </ul>
-            <p id="summary-priority-status" class="summary-priority-status" role="status">Cargando la comparación…</p>
-            <ul id="summary-priority-pairs" class="summary-priority-pairs" role="list"></ul>
-            <figcaption>La diferencia está expresada en puntos porcentuales. Los montos junto a las barras están en miles de millones de pesos corrientes de cada año.</figcaption>
-          </figure>
+          <div class="summary-priority-grid">
+            <figure class="panel summary-priority-chart" aria-labelledby="summary-priority-chart-title" aria-describedby="summary-priority-chart-description">
+              <h3 id="summary-priority-chart-title">Dónde baja la participación</h3>
+              <p id="summary-priority-chart-description">Comparamos el porcentaje del gasto total que representa cada función. Para Planeamiento tomamos el gasto devengado de 2023 y para Educación, el de 2024.</p>
+              <ul class="summary-priority-legend" aria-label="Referencias">
+                <li><i class="summary-priority-base" aria-hidden="true"></i>Cuentas de Inversión</li>
+                <li><i class="summary-priority-project" aria-hidden="true"></i>Proyecto de Presupuesto 2027</li>
+              </ul>
+              <p id="summary-priority-status" class="summary-priority-status" role="status">Cargando la comparación…</p>
+              <ul id="summary-priority-pairs" class="summary-priority-pairs" role="list"></ul>
+              <figcaption>La diferencia está expresada en puntos porcentuales. Los montos junto a las barras están en miles de millones de pesos corrientes de cada año.</figcaption>
+            </figure>
 
-          <figure class="panel summary-priority-chart" aria-labelledby="summary-urban-spending-title">
-            <h3 id="summary-urban-spending-title">Cuánto se proyecta para los servicios urbanos</h3>
-            <p>Montos del Proyecto de Presupuesto 2027. Con estas asignaciones, ¿qué mejoras concretas se prevén para los servicios cotidianos de la ciudad?</p>
-            <ul id="summary-urban-spending" class="summary-urban-spending" role="list"></ul>
-          </figure>
+            <figure class="panel summary-priority-chart" aria-labelledby="summary-urban-spending-title">
+              <h3 id="summary-urban-spending-title">Cuánto se proyecta para los servicios urbanos</h3>
+              <p>Montos del Proyecto de Presupuesto 2027. Con estas asignaciones, ¿qué mejoras concretas se prevén para los servicios cotidianos de la ciudad?</p>
+              <ul id="summary-urban-spending" class="summary-urban-spending" role="list"></ul>
+            </figure>
 
-          <section class="panel summary-priority-chart" aria-labelledby="summary-essential-spending-title">
-            <h3 id="summary-essential-spending-title">Cuánto se destina a salud, trabajo y vivienda</h3>
-            <p id="summary-essential-spending-total">Participación en el Proyecto de Presupuesto 2027.</p>
-            <div id="summary-essential-spending" class="summary-spending-metrics"></div>
-          </section>
+            <section class="panel summary-priority-chart" aria-labelledby="summary-essential-spending-title">
+              <h3 id="summary-essential-spending-title">Cuánto se destina a salud, trabajo y vivienda</h3>
+              <p id="summary-essential-spending-total">Participación en el Proyecto de Presupuesto 2027.</p>
+              <div id="summary-essential-spending" class="summary-spending-metrics"></div>
+            </section>
 
-          <section class="panel summary-priority-chart" aria-labelledby="summary-communication-title">
-            <h3 id="summary-communication-title">El presupuesto de Comunicación</h3>
-            <p>El Proyecto 2027 presenta el gasto por área municipal y también por función. Son dos clasificaciones del mismo presupuesto y pueden incluir los mismos gastos.</p>
-            <div id="summary-communication-spending" class="summary-spending-metrics summary-spending-metrics-pair"></div>
-            <p class="summary-spending-source">Fuentes del Proyecto 2027: Mensaje 22, gastos por categoría programática, y cuadro de gastos por finalidad y función.</p>
-            <a class="summary-key-more" href="#budget-functions-table-title">Ver más en Presupuestos <span aria-hidden="true">→</span></a>
-          </section>
+            <section class="panel summary-priority-chart" aria-labelledby="summary-communication-title">
+              <h3 id="summary-communication-title">El presupuesto de Comunicación</h3>
+              <p>El Proyecto 2027 presenta el gasto por área municipal y también por función. Son dos clasificaciones del mismo presupuesto y pueden incluir los mismos gastos.</p>
+              <div id="summary-communication-spending" class="summary-spending-metrics summary-spending-metrics-pair"></div>
+              <p class="summary-spending-source">Fuentes del Proyecto 2027: Mensaje 22, gastos por categoría programática, y cuadro de gastos por finalidad y función.</p>
+              <a class="summary-key-more" href="#budget-functions-table-title">Ver más en Presupuestos <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
         </section>
 
         <section id="summary-section-2" class="public-summary-section summary-chapter" aria-labelledby="summary-staff-title">

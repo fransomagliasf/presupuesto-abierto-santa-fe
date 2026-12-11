@@ -813,7 +813,12 @@ main { width: 80%; max-width: none; }
 }
 
 /* Comparación del gasto por finalidad y función en el Resumen. */
-.summary-priority-chart { min-width: 0; margin: 0; padding: clamp(.85rem, 2.4vw, 1.75rem); }
+.summary-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.5rem);
+}
+.summary-priority-chart { container-type: inline-size; min-width: 0; margin: 0; padding: clamp(.85rem, 2.4vw, 1.75rem); }
 .summary-priority-chart h3 { margin: 0; color: #173b5d; font-size: clamp(1.2rem, 2.5vw, 1.75rem); }
 .summary-priority-chart > p, .summary-priority-chart figcaption { color: #52657d; line-height: 1.6; }
 .summary-priority-chart > p { margin: .75rem 0; }
@@ -909,13 +914,19 @@ main { width: 80%; max-width: none; }
   border-radius: 9px;
   background: #fff9e9;
 }
-.summary-spending-metric h4 { margin: 0; color: #173b5d; font-size: 1rem; }
+.summary-spending-metric h4 { margin: 0; color: #173b5d; font-size: 1rem; overflow-wrap: anywhere; }
 .summary-spending-metric strong { color: #704a0c; font-size: clamp(1.25rem, 3vw, 2.2rem); line-height: 1.2; }
+.summary-spending-metrics-pair .summary-spending-metric strong { font-size: clamp(1.2rem, 2.1vw, 1.75rem); }
 .summary-spending-metric p { margin: 0; color: #52657d; font-size: .86rem; }
 .summary-spending-metric .summary-spending-classification { font-weight: 750; }
 .summary-priority-chart .summary-spending-source { margin-bottom: 0; font-size: .8rem; }
-@media (max-width: 650px) {
+@media (max-width: 900px) {
+  .summary-priority-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 345px) {
   .summary-spending-metrics { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
   .summary-priority-pairs { gap: .65rem; }
 }
 
