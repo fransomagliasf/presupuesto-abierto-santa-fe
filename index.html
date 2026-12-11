@@ -8,8 +8,8 @@
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
     <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bvp7idj.css" />
-    <link rel="stylesheet" href="styles.css?v=20261211-6" />
-    <script src="summary-revenue.js?v=20261211-2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261211-7" />
+    <script src="summary-revenue.js?v=20261211-3" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -135,7 +135,7 @@
                 </figure>
               </div>
               <div class="summary-revenue-topic">
-                <p>Menos productividad, menos consumo y menos ingresos.</p>
+                <p>Con sus políticas recesivas bajaron la productividad, el consumo y los ingresos.</p>
                 <figure id="summary-revenue-sharing" class="summary-revenue-chart" aria-labelledby="summary-revenue-sharing-title">
                   <h4 id="summary-revenue-sharing-title" class="summary-revenue-accessible-title">Coparticipación federal</h4>
                   <div class="summary-revenue-series"></div>
@@ -151,42 +151,23 @@
                   <button id="revenue-tab-total" type="button" role="tab" aria-controls="revenue-panel-total" aria-selected="true">No Tributarios</button>
                   <button id="revenue-tab-breakdown" type="button" role="tab" aria-controls="revenue-panel-breakdown" aria-selected="false" tabindex="-1">Desglose</button>
                 </div>
-                <div id="revenue-panel-total" role="tabpanel" aria-labelledby="revenue-tab-total" data-revenue-explanation="revenue-explanation-total">
+                <div id="revenue-panel-total" role="tabpanel" aria-labelledby="revenue-tab-total">
                   <figure id="summary-revenue-total" class="summary-revenue-chart" aria-labelledby="summary-revenue-total-title">
-                    <h4 id="summary-revenue-total-title">Recursos no tributarios</h4>
+                    <h4 id="summary-revenue-total-title" class="summary-revenue-accessible-title">Recursos no tributarios</h4>
                     <div class="summary-revenue-series"></div>
-                    <figcaption>2023 a 2025 corresponden a cuentas de inversión. 2026 incluye la ejecución hasta noviembre. La barra rayada corresponde al Proyecto de Presupuesto 2027.</figcaption>
                   </figure>
                 </div>
-                <div id="revenue-panel-breakdown" role="tabpanel" aria-labelledby="revenue-tab-breakdown" data-revenue-explanation="revenue-explanation-breakdown" hidden>
+                <div id="revenue-panel-breakdown" role="tabpanel" aria-labelledby="revenue-tab-breakdown" hidden>
                   <figure id="summary-revenue-breakdown" class="summary-revenue-chart" aria-labelledby="summary-revenue-breakdown-title">
-                    <h4 id="summary-revenue-breakdown-title">Tasas, derechos, multas y otros</h4>
+                    <h4 id="summary-revenue-breakdown-title" class="summary-revenue-accessible-title">Tasas, derechos, multas y otros</h4>
                     <div class="summary-revenue-series"></div>
                     <figcaption>Los porcentajes del desglose pueden diferir levemente del total por redondeo.</figcaption>
                   </figure>
                 </div>
               </div>
-              <article id="revenue-explanation-total" class="panel summary-revenue-explanation">
-                <h4 id="summary-income-definitions">Ingresos no tributarios y tributarios</h4>
-                <div class="summary-revenue-definitions">
-                  <p><strong>Ingresos no tributarios.</strong> En el presupuesto municipal, este rubro agrupa cobros como tasas, derechos, multas y alquileres.</p>
-                  <p><strong>Ingresos tributarios.</strong> Son recursos de origen impositivo. En Santa Fe incluyen lo que recibe la ciudad por la distribución de impuestos provinciales y nacionales.</p>
-                </div>
-                <p>Los no tributarios pasaron del <strong>37,0% al 42,6%</strong> del total entre 2023 y 2025, una suba de <strong>5,6 puntos porcentuales</strong>.</p>
-                <p>Hasta noviembre de 2026 representaron el <strong>47,6%</strong>. Para 2027, el proyecto prevé <strong>$146,5 mil millones</strong>, equivalentes al <strong>35,6%</strong> de los recursos proyectados.</p>
-                <p class="summary-revenue-note">Si el total de recursos crece más rápido que los recursos no tributarios, su participación baja aunque su monto nominal suba.</p>
-              </article>
-              <article id="revenue-explanation-breakdown" class="panel summary-revenue-explanation" hidden>
-                <h4 id="summary-breakdown-definitions">Qué recauda el municipio</h4>
-                <div class="summary-revenue-definitions">
-                  <p><strong>Tasas.</strong> Son cobros vinculados a servicios o trámites municipales. Un ejemplo es la Tasa General de Inmuebles (TGI).</p>
-                  <p><strong>Derechos.</strong> Son cobros por actividades sujetas a control municipal, trámites o usos del espacio público. Un ejemplo es el Derecho de Registro e Inspección (DReI).</p>
-                  <p><strong>Multas.</strong> Son sanciones económicas por infracciones a las normas municipales.</p>
-                </div>
-                <p>Los <strong>Derechos</strong> son el rubro de mayor peso. En el proyecto 2027 suman <strong>$104,3 mil millones</strong> y representan el <strong>25,3%</strong> de todos los recursos previstos.</p>
-                <p>Las <strong>Tasas</strong> pasaron del <strong>7,8%</strong> del total en 2024 al <strong>13,1%</strong> a noviembre de 2026. El proyecto 2027 estima <strong>$35,1 mil millones</strong>, el <strong>8,5%</strong> del total.</p>
-                <p>A noviembre de 2026, se habían recaudado <strong>$10,8 mil millones</strong> en Multas. El proyecto para todo 2027 estima <strong>$5,4 mil millones</strong> para ese rubro.</p>
-              </article>
+              <div class="panel summary-revenue-callout">
+                <p>Para el presupuesto de 2027, el gobierno dice que esa recaudación va a representar 12 puntos porcentuales menos del total que a noviembre de 2026… <strong>¿VOS LES CREÉS?</strong></p>
+              </div>
             </div>
           </section>
         </section>
@@ -670,6 +651,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261211-2"></script>
+    <script src="app.js?v=20261211-3"></script>
   </body>
 </html>
