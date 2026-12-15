@@ -40,7 +40,7 @@ let financingCompositionChart = null, financingExecutionChart = null;
 let descriptionData = { source: "Presupuesto 2026 de la Municipalidad de Santa Fe", policies: [], programs: [] };
 let budgetFunctionData = [], selectedBudgetFunction = "310", selectedBudgetTableFinality = "", budgetYearsChart = null, budgetFunctionChart = null, budgetCompositionChart = null, budgetTableExpanded = false, budgetTableSort = { key: BUDGET_PROJECT_YEAR, direction: "desc" };
 let projectBudgetData = { meta: {}, programas: [], recursos: [], objetos_gasto: [], fuentes_financiamiento: [] };
-let closingBudgetData = { meta: {}, cierres: [] }, budgetEarlierYearsExpanded = false;
+let closingBudgetData = { meta: {}, cierres: [] };
 let budgetClassificationData = { meta: {}, totales: [], objeto_gasto: [], caracter_economico: [] }, budgetCompositionView = "object", selectedBudgetEconomicConcept = "2121000", budgetEconomicChart = null, budgetEconomicSort = { key: BUDGET_PROJECT_YEAR, direction: "desc" };
 let budgetSecretaryView = "bars", selectedBudgetSecretaryYear = BUDGET_PROJECT_YEAR, budgetSecretaryTableExpanded = false, budgetSecretarySort = { key: BUDGET_PROJECT_YEAR, direction: "desc" };
 const TABLE_PAGE_SIZE = 5;
@@ -523,7 +523,7 @@ async function setupSummaryPriorities() {
   const inMillions = (amount) => `$ ${millionsLabel.format(amount / 1e8)} millones`;
   const projectShare = (amount) => shareText(amount / projectTotal * 100);
 
-  const urbanCodes = ["393", "380", "392"];
+  const urbanCodes = ["393", "392", "380"];
   const urbanMax = Math.max(...urbanCodes.map(getAmount));
   $("#summary-urban-spending").innerHTML = urbanCodes.map((code) => {
     const amount = getAmount(code);
@@ -649,16 +649,10 @@ function renderTable(rows) {
   $("#table-note").textContent = latestPeriod ? `Totales de ${labelPeriod(latestPeriod)}. La columna rayada corresponde al Proyecto de Presupuesto 2027. Sus totales por fuente y objeto están disponibles para toda la Municipalidad, pero el documento no los cruza por secretaría o programa. Los porcentajes muestran la participación sobre el total visible de cada columna. Usá la flecha para ver el detalle por ${breakdownName}.` : "No hay partidas para mostrar.";
   updateSortHeaders();
 }
-function renderAnnualProjectBreakdown() {
-  const total = Number(projectBudgetData.meta.total_centavos || 0);
-  const list = (rows, nameField) => rows.filter((row) => Number(row.monto_centavos) > 0).sort((a, b) => Number(b.monto_centavos) - Number(a.monto_centavos)).map((row) => `<li><i class="budget-project-key" aria-hidden="true"></i><span>${escapeHtml(row[nameField])}</span><strong>${formatCents(row.monto_centavos)}</strong><small>${columnShare(row.monto_centavos, total)}</small></li>`).join("");
-  $("#project-object-list").innerHTML = list(projectBudgetData.objetos_gasto, "objeto_nombre");
-  $("#project-source-list").innerHTML = list(projectBudgetData.fuentes_financiamiento, "fuente_nombre");
-}
 function render() {
   const rows = filteredRows(), periodsSelected = selectedPeriodSequence(), latestPeriod = periodsSelected.at(-1), previousPeriod = periodsSelected.at(-2);
   const latestRows = rows.filter((row) => row.fecha_corte === latestPeriod);
-  renderMetrics(latestRows, latestPeriod, previousPeriod); renderBudgetSize(latestRows, latestPeriod); renderRankings(latestRows, latestPeriod); renderChart(rows); renderAnnualProjectBreakdown(); renderTable(rows); renderInsights(rows, latestRows, latestPeriod); renderFinancingAnalysis(latestRows, latestPeriod);
+  renderMetrics(latestRows, latestPeriod, previousPeriod); renderBudgetSize(latestRows, latestPeriod); renderRankings(latestRows, latestPeriod); renderChart(rows); renderTable(rows); renderInsights(rows, latestRows, latestPeriod); renderFinancingAnalysis(latestRows, latestPeriod);
 }
 function guideDirectoryEntries() {
   const latestPeriod = periods().at(-1), rows = data.filter((row) => row.fecha_corte === latestPeriod), groups = new Map();
@@ -1015,7 +1009,7 @@ function setupFilterPanelToggle(buttonSelector, bodySelector, layoutSelector, na
   $(buttonSelector).addEventListener("click", () => { const body = $(bodySelector), button = $(buttonSelector), collapsed = !body.hidden; body.hidden = collapsed; $(layoutSelector).classList.toggle("filters-collapsed", collapsed); button.textContent = collapsed ? "›" : "‹"; button.setAttribute("aria-expanded", String(!collapsed)); button.setAttribute("aria-label", collapsed ? `Desplegar ${name}` : `Plegar ${name}`); });
 }
 function budgetYears() { return unique(budgetFunctionData.map((row) => row.anio)).filter((year) => Number(year) >= 2020).sort((a, b) => Number(a) - Number(b)); }
-function visibleBudgetYears() { return budgetYears().filter((year) => budgetEarlierYearsExpanded || Number(year) >= 2024); }
+function visibleBudgetYears() { return budgetYears().filter((year) => Number(year) >= 2023); }
 function budgetTotalsByYear() { return new Map(budgetYears().map((year) => [year, sum(budgetFunctionData.filter((row) => row.anio === year), "monto_centavos")])); }
 function budgetClosingByYear() { return new Map(closingBudgetData.cierres.map((row) => [String(row.anio), row])); }
 function budgetShare(value) { return `${value.toLocaleString("es-AR", { minimumFractionDigits: value > 0 && value < 1 ? 2 : 1, maximumFractionDigits: 2 })}%`; }
@@ -1119,10 +1113,22 @@ const budgetManagementBandsPlugin = {
 function renderBudgetYearsChart(renderGraph = true) {
   if (budgetYearsChart) { budgetYearsChart.destroy(); budgetYearsChart = null; }
   if (!renderGraph || typeof Chart === "undefined") return;
-  const totalsByYear = budgetTotalsByYear(), closingByYear = budgetClosingByYear(), allYears = budgetYears(), years = visibleBudgetYears(), totals = years.map((year) => totalsByYear.get(year)), closingValues = years.map((year) => closingByYear.get(year)?.credito_vigente_centavos ?? null), gaps = years.map((year, index) => closingValues[index] === null ? null : Math.max(0, closingValues[index] - totals[index])), changes = years.map((year) => { const index = allYears.indexOf(year), previous = allYears[index - 1]; return previous && totalsByYear.get(previous) ? (totalsByYear.get(year) / totalsByYear.get(previous) - 1) * 100 : null; });
+  const totalsByYear = budgetTotalsByYear(), closingByYear = budgetClosingByYear();
+  // La variación de 2023 usa el crédito inicial de la Cuenta de Inversión de ambos años.
+  for (const year of ["2022", "2023"]) {
+    const approved = closingByYear.get(year)?.credito_inicial_documento_centavos;
+    if (Number.isFinite(approved)) totalsByYear.set(year, approved);
+  }
+  const allYears = budgetYears(), years = visibleBudgetYears();
+  const totals = years.map((year) => totalsByYear.get(year));
+  const closingValues = years.map((year) => closingByYear.get(year)?.credito_vigente_centavos ?? null);
+  const gaps = years.map((_, index) => closingValues[index] === null ? null : Math.max(0, closingValues[index] - totals[index]));
+  const changes = years.map((year) => {
+    const previous = allYears[allYears.indexOf(year) - 1];
+    return totalsByYear.get(previous) ? (totalsByYear.get(year) / totalsByYear.get(previous) - 1) * 100 : null;
+  });
   const chartLabel = `Gráfico con los presupuestos de ${years[0]} a ${years.at(-1)}`;
   $("#budget-years-chart").setAttribute("aria-label", chartLabel); $("#budget-years-chart-wrap").setAttribute("aria-label", chartLabel);
-  $("#budget-years-chart-wrap .budget-years-chart-inner").style.minWidth = budgetEarlierYearsExpanded ? "1180px" : "820px";
   budgetYearsChart = new Chart($("#budget-years-chart"), {
     type: "bar",
     plugins: [budgetManagementBandsPlugin, budgetYearLabelsPlugin],
@@ -1167,17 +1173,16 @@ const budgetFunctionShareLabelsPlugin = {
 };
 function renderBudgetFunction(renderGraph = true) {
   const values = budgetFunctionValues(selectedBudgetFunction), comparable = values.filter((item) => item.row && item.closingShare !== null), selectedRow = budgetFunctionData.filter((row) => row.funcion_codigo === selectedBudgetFunction).at(-1), name = selectedRow?.funcion_nombre || "Función seleccionada", latestComparable = comparable.at(-1), project = values.find((item) => item.year === BUDGET_PROJECT_YEAR), debtInterestOnly = selectedBudgetFunction === "510";
-  $("#budget-function-title").textContent = `Evolución de ${name}`;
+  const canvas = $("#budget-function-chart");
+  canvas.setAttribute("aria-label", `Evolución de ${name}`);
   $("#budget-function-reading-title").textContent = latestComparable ? `${name}: cierre ${latestComparable.year}` : name;
   $("#budget-function-reading").innerHTML = latestComparable ? `<p>En ${latestComparable.year} comenzó con <strong>${budgetShare(latestComparable.share)}</strong> del presupuesto y cerró con <strong class="${budgetChangeClass(latestComparable.shareChange)}">${budgetShare(latestComparable.closingShare)}</strong>.</p><p>El cambio fue de <strong class="${budgetChangeClass(latestComparable.shareChange)}">${budgetPointChange(latestComparable.shareChange)}</strong> de participación.</p><p>${debtInterestOnly ? "El crédito para intereses" : "El crédito"} pasó de <strong>${formatAxisAmount(latestComparable.value)}</strong> a <strong>${formatAxisAmount(latestComparable.closingValue)}</strong>.</p>${project?.row ? `<p>Para 2027, el proyecto le asigna <strong>${budgetShare(project.share)}</strong>; todavía no existe un cierre comparable.</p>` : ""}` : "<p>No hay un cierre anual comparable para esta función.</p>";
   if (!renderGraph || typeof Chart === "undefined") return;
   if (budgetFunctionChart) budgetFunctionChart.destroy();
-  $("#budget-function-chart-inner").style.minWidth = budgetEarlierYearsExpanded ? "920px" : "100%";
-  $("#budget-function-mobile-note").hidden = !budgetEarlierYearsExpanded;
   const chartShares = values.flatMap((item) => [item.share, item.closingShare]).filter(Number.isFinite), maxShare = Math.max(...chartShares, 1), chartMax = Math.ceil(maxShare * 1.35 * 10) / 10;
-  budgetFunctionChart = new Chart($("#budget-function-chart"), { type: "bar", plugins: [budgetFunctionShareLabelsPlugin], data: { labels: values.map((item) => item.year), datasets: [
-    { id: "approved", label: "Presupuesto aprobado", data: values.map((item) => item.share), rawValues: values.map((item) => item.row ? item.value : null), backgroundColor: values.map((item) => item.year === BUDGET_PROJECT_YEAR ? budgetProjectPattern() : theme.sky), borderColor: theme.ink, borderWidth: 1, borderRadius: 6, maxBarThickness: 48 },
-    { id: "closing", label: debtInterestOnly ? "Crédito vigente de intereses al cierre" : "Crédito vigente al cierre", data: values.map((item) => item.closingShare), rawValues: values.map((item) => item.closingValue), shareChanges: values.map((item) => item.shareChange), backgroundColor: values.map((item) => item.shareChange === null ? "transparent" : item.shareChange >= 0 ? theme.green : theme.red), borderColor: values.map((item) => item.shareChange === null ? "transparent" : item.shareChange >= 0 ? theme.ink : theme.red), borderWidth: 1, borderRadius: 6, maxBarThickness: 48 },
+  budgetFunctionChart = new Chart(canvas, { type: "bar", plugins: [budgetFunctionShareLabelsPlugin], data: { labels: values.map((item) => item.year), datasets: [
+    { id: "approved", label: "Presupuesto aprobado", data: values.map((item) => item.share), rawValues: values.map((item) => item.row ? item.value : null), backgroundColor: values.map((item) => item.year === BUDGET_PROJECT_YEAR ? budgetProjectPattern() : theme.sky), borderWidth: 0, borderRadius: 6, maxBarThickness: 48 },
+    { id: "closing", label: debtInterestOnly ? "Crédito vigente de intereses al cierre" : "Crédito vigente al cierre", data: values.map((item) => item.closingShare), rawValues: values.map((item) => item.closingValue), shareChanges: values.map((item) => item.shareChange), backgroundColor: values.map((item) => item.shareChange === null ? "transparent" : item.shareChange >= 0 ? theme.green : theme.red), borderWidth: 0, borderRadius: 6, maxBarThickness: 48 },
   ] }, options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 28 } }, plugins: { legend: { display: false }, tooltip: { backgroundColor: theme.paper, titleColor: theme.ink, bodyColor: theme.ink, borderColor: theme.gray, borderWidth: 1, padding: 11, callbacks: { label: (context) => { const item = values[context.dataIndex], amount = context.dataset.rawValues[context.dataIndex]; if (amount === null || context.parsed.y === null) return "Sin cierre anual comparable"; if (context.dataset.id === "closing") return `${debtInterestOnly ? "Cierre (solo intereses)" : "Cierre"}: ${budgetShare(context.parsed.y)} · ${formatCents(amount)} · ${budgetPointChange(item.shareChange)}`; return `${item.year === BUDGET_PROJECT_YEAR ? "Proyecto 2027" : "Aprobado"}: ${budgetShare(context.parsed.y)} · ${formatCents(amount)}`; } } } }, scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: theme.ink, font: { weight: "700" } } }, y: { beginAtZero: true, max: chartMax, border: { display: false }, grid: { color: theme.gray }, ticks: { callback: (value) => `${value}%`, color: theme.ink } } } } });
 }
 function budgetClassificationValues(key) {
@@ -1224,13 +1229,27 @@ function renderBudgetEconomic(renderGraph = true) {
   renderBudgetEconomicTable();
   if (!renderGraph || typeof Chart === "undefined" || !selected) return;
   if (budgetEconomicChart) budgetEconomicChart.destroy();
-  budgetEconomicChart = new Chart($("#budget-economic-chart"), { type: "bar", plugins: [budgetEconomicLabelsPlugin], data: { labels: years, datasets: [{ label: selected.name, data: selected.values.map((value) => value.share), rawValues: selected.values.map((value) => value.value), backgroundColor: years.map((year) => year === BUDGET_PROJECT_YEAR ? budgetProjectPatternStrong(theme.ink) : theme.sky), borderColor: years.map((year) => year === BUDGET_PROJECT_YEAR ? theme.ink : theme.sky), borderWidth: years.map((year) => year === BUDGET_PROJECT_YEAR ? 2 : 1), borderRadius: 6, categoryPercentage: .78, barPercentage: .92, maxBarThickness: 72 }] }, options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } }, plugins: { legend: { display: false }, tooltip: { backgroundColor: theme.paper, titleColor: theme.ink, bodyColor: theme.ink, borderColor: theme.gray, borderWidth: 1, padding: 11, callbacks: { label: (context) => `${context.label === BUDGET_PROJECT_YEAR ? "Proyecto 2027 · " : ""}${budgetShare(context.parsed.y)} · ${formatCents(context.dataset.rawValues[context.dataIndex])}` } } }, scales: { x: { grid: { display: false }, ticks: { color: theme.ink, font: { weight: "700" } } }, y: { beginAtZero: true, grace: "12%", grid: { color: theme.gray }, ticks: { callback: (value) => `${value}%` }, title: { display: true, text: "Participación en el total", color: theme.ink } } } } });
+  budgetEconomicChart = new Chart($("#budget-economic-chart"), { type: "bar", plugins: [budgetEconomicLabelsPlugin], data: { labels: years, datasets: [{ label: selected.name, data: selected.values.map((value) => value.share), rawValues: selected.values.map((value) => value.value), backgroundColor: years.map((year) => year === BUDGET_PROJECT_YEAR ? budgetProjectPatternStrong(theme.ink) : theme.sky), borderColor: years.map((year) => year === BUDGET_PROJECT_YEAR ? theme.ink : theme.sky), borderWidth: years.map((year) => year === BUDGET_PROJECT_YEAR ? 2 : 1), borderRadius: 6, categoryPercentage: .88, barPercentage: .96, maxBarThickness: 90 }] }, options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } }, plugins: { legend: { display: false }, tooltip: { backgroundColor: theme.paper, titleColor: theme.ink, bodyColor: theme.ink, borderColor: theme.gray, borderWidth: 1, padding: 11, callbacks: { label: (context) => `${context.label === BUDGET_PROJECT_YEAR ? "Proyecto 2027 · " : ""}${budgetShare(context.parsed.y)} · ${formatCents(context.dataset.rawValues[context.dataIndex])}` } } }, scales: { x: { grid: { display: false }, ticks: { color: theme.ink, font: { weight: "700" } } }, y: { beginAtZero: true, grace: "12%", grid: { color: theme.gray }, ticks: { callback: (value) => `${value}%` }, title: { display: true, text: "Participación en el total", color: theme.ink } } } } });
 }
 function renderBudgetComposition(renderGraph = true) {
   document.querySelectorAll("[data-budget-composition-view]").forEach((button) => { const active = button.dataset.budgetCompositionView === budgetCompositionView; button.classList.toggle("active", active); button.setAttribute("aria-selected", String(active)); });
   $("#budget-object-view").hidden = budgetCompositionView !== "object"; $("#budget-economic-view").hidden = budgetCompositionView !== "economic";
   if (budgetCompositionView === "object") { if (budgetEconomicChart) { budgetEconomicChart.destroy(); budgetEconomicChart = null; } renderBudgetObjectComposition(renderGraph); }
   else { if (budgetCompositionChart) { budgetCompositionChart.destroy(); budgetCompositionChart = null; } renderBudgetEconomic(renderGraph); }
+}
+function budgetComparisonYearCell(year, share, value) {
+  const project = year === BUDGET_PROJECT_YEAR;
+  return `<td role="cell" class="number ${project ? "budget-project-column" : ""}">
+    <span class="budget-cell-label" aria-hidden="true">${year}${project ? " · Proy." : ""}</span>
+    <strong>${share === null ? "—" : budgetShare(share)}</strong>
+    <small>${share === null ? "Sin partida" : formatAxisAmount(value)}</small>
+  </td>`;
+}
+function budgetComparisonChangeCell(change) {
+  return `<td role="cell" class="number ${budgetChangeClass(change)}">
+    <span class="budget-cell-label" aria-hidden="true">Cambio vs. 2024</span>
+    ${budgetPointChange(change)}
+  </td>`;
 }
 function renderBudgetFunctionsTable() {
   const years = visibleBudgetYears(), totals = budgetTotalsByYear(), baselineIndex = years.indexOf("2024"), latestIndex = years.length - 1;
@@ -1243,9 +1262,9 @@ function renderBudgetFunctionsTable() {
   const filteredFunctions = selectedBudgetTableFinality ? allFunctions.filter((item) => item.finality === selectedBudgetTableFinality) : allFunctions;
   const functions = filteredFunctions.sort((a, b) => { const valueA = sortValue(a), valueB = sortValue(b), comparableA = Number.isFinite(valueA), comparableB = Number.isFinite(valueB); if (!comparableA && !comparableB) return a.name.localeCompare(b.name, "es"); if (!comparableA) return 1; if (!comparableB) return -1; return (valueA - valueB) * direction || a.name.localeCompare(b.name, "es"); });
   const visible = budgetTableExpanded ? functions : functions.slice(0, 10);
-  const sortHeader = (key, label, project = false) => { const active = budgetTableSort.key === key, arrow = active ? budgetTableSort.direction === "asc" ? "↑" : "↓" : "", ariaSort = active ? budgetTableSort.direction === "asc" ? "ascending" : "descending" : "none", nextDirection = active && budgetTableSort.direction === "desc" ? "menor a mayor" : "mayor a menor"; return `<th class="number ${project ? "budget-project-column" : ""}" aria-sort="${ariaSort}"><button class="budget-sort-header ${active ? "active" : ""}" type="button" data-budget-sort="${key}" title="Ordenar de ${nextDirection}"><span class="budget-sort-label">${label}${project ? "<small>Proyecto</small>" : ""}</span><span class="budget-sort-direction" aria-hidden="true">${arrow}</span></button></th>`; };
-  $("#budget-functions-head").innerHTML = `<th>Finalidad</th><th>Función</th>${years.map((year) => sortHeader(year, year, year === BUDGET_PROJECT_YEAR)).join("")}${sortHeader("change", "Cambio vs. 2024")}`;
-  $("#budget-functions-table").innerHTML = visible.map((item) => `<tr><td>${escapeHtml(item.finality)}</td><td><strong>${escapeHtml(item.name)}</strong></td>${item.values.map((value, index) => `<td class="number ${years[index] === BUDGET_PROJECT_YEAR ? "budget-project-column" : ""}"><strong>${value.row ? budgetShare(value.share) : "—"}</strong><small>${value.row ? formatAxisAmount(value.value) : "Sin partida"}</small></td>`).join("")}<td class="number ${budgetChangeClass(item.change)}">${budgetPointChange(item.change)}</td></tr>`).join("");
+  const sortHeader = (key, label, project = false) => { const active = budgetTableSort.key === key, arrow = active ? budgetTableSort.direction === "asc" ? "↑" : "↓" : "", ariaSort = active ? budgetTableSort.direction === "asc" ? "ascending" : "descending" : "none", nextDirection = active && budgetTableSort.direction === "desc" ? "menor a mayor" : "mayor a menor"; return `<th scope="col" role="columnheader" class="number ${project ? "budget-project-column" : ""}" aria-sort="${ariaSort}"><button class="budget-sort-header ${active ? "active" : ""}" type="button" data-budget-sort="${key}" title="Ordenar de ${nextDirection}"><span class="budget-sort-label">${label}${project ? "<small>Proyecto</small>" : ""}</span><span class="budget-sort-direction" aria-hidden="true">${arrow}</span></button></th>`; };
+  $("#budget-functions-head").innerHTML = `<th scope="col" role="columnheader" class="budget-name-column">Finalidad</th><th scope="col" role="columnheader" class="budget-name-column">Función</th>${years.map((year) => sortHeader(year, year, year === BUDGET_PROJECT_YEAR)).join("")}${sortHeader("change", "Cambio vs. 2024")}`;
+  $("#budget-functions-table").innerHTML = visible.map((item) => `<tr role="row"><td role="cell">${escapeHtml(item.finality)}</td><td role="cell"><strong>${escapeHtml(item.name)}</strong></td>${item.values.map((value, index) => budgetComparisonYearCell(years[index], value.share, value.value)).join("")}${budgetComparisonChangeCell(item.change)}</tr>`).join("");
   $("#toggle-budget-functions").hidden = functions.length <= 10; $("#toggle-budget-functions").setAttribute("aria-expanded", String(budgetTableExpanded)); $("#toggle-budget-functions").innerHTML = budgetTableExpanded ? 'Ver solo las 10 principales <span aria-hidden="true">↑</span>' : 'Ver todas las funciones <span aria-hidden="true">↓</span>';
 }
 function budgetSecretaryRecords() {
@@ -1286,9 +1305,9 @@ function renderBudgetSecretaryRanking() {
 function renderBudgetSecretariesTable() {
   const { years, items } = budgetSecretaryComparison(), selectedYearIndex = years.indexOf(budgetSecretarySort.key), sortValue = (item) => budgetSecretarySort.key === "change" ? item.change : item.values[selectedYearIndex]?.share, direction = budgetSecretarySort.direction === "asc" ? 1 : -1;
   const sorted = items.sort((a, b) => { const valueA = sortValue(a), valueB = sortValue(b), comparableA = Number.isFinite(valueA), comparableB = Number.isFinite(valueB); if (!comparableA && !comparableB) return a.name.localeCompare(b.name, "es"); if (!comparableA) return 1; if (!comparableB) return -1; return (valueA - valueB) * direction || a.name.localeCompare(b.name, "es"); }), visible = budgetSecretaryTableExpanded ? sorted : sorted.slice(0, 12);
-  const sortHeader = (key, label, project = false) => { const active = budgetSecretarySort.key === key, arrow = active ? budgetSecretarySort.direction === "asc" ? "↑" : "↓" : "", ariaSort = active ? budgetSecretarySort.direction === "asc" ? "ascending" : "descending" : "none", nextDirection = active && budgetSecretarySort.direction === "desc" ? "menor a mayor" : "mayor a menor"; return `<th class="number ${project ? "budget-project-column" : ""}" aria-sort="${ariaSort}"><button class="budget-sort-header ${active ? "active" : ""}" type="button" data-budget-secretary-sort="${key}" title="Ordenar de ${nextDirection}"><span class="budget-sort-label">${label}${project ? "<small>Proyecto</small>" : ""}</span><span class="budget-sort-direction" aria-hidden="true">${arrow}</span></button></th>`; };
-  $("#budget-secretaries-head").innerHTML = `<th>Secretaría o área</th>${years.map((year) => sortHeader(year, year, year === BUDGET_PROJECT_YEAR)).join("")}${sortHeader("change", `Cambio ${years.at(-1)} vs. 2024`)}`;
-  $("#budget-secretaries-table").innerHTML = visible.map((item) => `<tr><td><strong>${escapeHtml(item.name)}</strong></td>${item.values.map((value) => `<td class="number ${value.year === BUDGET_PROJECT_YEAR ? "budget-project-column" : ""}"><strong>${value.share === null ? "—" : budgetShare(value.share)}</strong><small>${value.share === null ? "Sin partida" : formatAxisAmount(value.value)}</small></td>`).join("")}<td class="number ${budgetChangeClass(item.change)}">${budgetPointChange(item.change)}</td></tr>`).join("");
+  const sortHeader = (key, label, project = false) => { const active = budgetSecretarySort.key === key, arrow = active ? budgetSecretarySort.direction === "asc" ? "↑" : "↓" : "", ariaSort = active ? budgetSecretarySort.direction === "asc" ? "ascending" : "descending" : "none", nextDirection = active && budgetSecretarySort.direction === "desc" ? "menor a mayor" : "mayor a menor"; return `<th scope="col" role="columnheader" class="number ${project ? "budget-project-column" : ""}" aria-sort="${ariaSort}"><button class="budget-sort-header ${active ? "active" : ""}" type="button" data-budget-secretary-sort="${key}" title="Ordenar de ${nextDirection}"><span class="budget-sort-label">${label}${project ? "<small>Proyecto</small>" : ""}</span><span class="budget-sort-direction" aria-hidden="true">${arrow}</span></button></th>`; };
+  $("#budget-secretaries-head").innerHTML = `<th scope="col" role="columnheader" class="budget-name-column">Secretaría o área</th>${years.map((year) => sortHeader(year, year, year === BUDGET_PROJECT_YEAR)).join("")}${sortHeader("change", `Cambio ${years.at(-1)} vs. 2024`)}`;
+  $("#budget-secretaries-table").innerHTML = visible.map((item) => `<tr role="row"><td role="cell"><strong>${escapeHtml(item.name)}</strong></td>${item.values.map((value) => budgetComparisonYearCell(value.year, value.share, value.value)).join("")}${budgetComparisonChangeCell(item.change)}</tr>`).join("");
   $("#toggle-budget-secretaries").hidden = sorted.length <= 12; $("#toggle-budget-secretaries").setAttribute("aria-expanded", String(budgetSecretaryTableExpanded)); $("#toggle-budget-secretaries").innerHTML = budgetSecretaryTableExpanded ? 'Ver solo las 12 principales <span aria-hidden="true">↑</span>' : 'Ver todas las áreas <span aria-hidden="true">↓</span>';
 }
 function renderBudgetSecretaries() {
@@ -1296,13 +1315,7 @@ function renderBudgetSecretaries() {
   $("#budget-secretary-bars-view").hidden = budgetSecretaryView !== "bars"; $("#budget-secretary-table-view").hidden = budgetSecretaryView !== "table";
   renderBudgetSecretaryRanking(); renderBudgetSecretariesTable();
 }
-function renderBudgetHistoryControl() {
-  const button = $("#toggle-budget-history");
-  button.setAttribute("aria-expanded", String(budgetEarlierYearsExpanded));
-  button.innerHTML = budgetEarlierYearsExpanded ? 'Ocultar gestión Jatón <span aria-hidden="true">↑</span>' : 'Mostrar gestión Jatón (2020–2023) <span aria-hidden="true">↓</span>';
-  $("#budget-history-status").textContent = budgetEarlierYearsExpanded ? "Se muestran 2020–2027." : "Vista inicial: 2024–2027.";
-}
-function renderBudgets(renderGraphs = true) { renderBudgetHistoryControl(); renderBudgetYearsChart(renderGraphs); renderBudgetFunction(renderGraphs); renderBudgetComposition(renderGraphs); renderBudgetFunctionsTable(); renderBudgetSecretaries(); }
+function renderBudgets(renderGraphs = true) { renderBudgetYearsChart(renderGraphs); renderBudgetFunction(renderGraphs); renderBudgetComposition(renderGraphs); renderBudgetFunctionsTable(); renderBudgetSecretaries(); }
 
 function openSiteTarget(id, focus = false) {
   const target = document.getElementById(id);
@@ -1517,7 +1530,6 @@ async function init() {
     document.querySelectorAll("[data-budget-composition-view]").forEach((button) => button.addEventListener("click", () => { budgetCompositionView = button.dataset.budgetCompositionView; renderBudgetComposition(); }));
     $("#budget-economic-filter").addEventListener("change", (event) => { selectedBudgetEconomicConcept = event.target.value; renderBudgetEconomic(); });
     $("#budget-economic-head").addEventListener("click", (event) => { const button = event.target.closest("[data-budget-economic-sort]"); if (!button) return; const key = button.dataset.budgetEconomicSort; if (budgetEconomicSort.key === key) budgetEconomicSort.direction = budgetEconomicSort.direction === "asc" ? "desc" : "asc"; else budgetEconomicSort = { key, direction: "desc" }; renderBudgetEconomicTable(); });
-    $("#toggle-budget-history").addEventListener("click", () => { budgetEarlierYearsExpanded = !budgetEarlierYearsExpanded; if (!visibleBudgetYears().includes(budgetTableSort.key) && budgetTableSort.key !== "change") budgetTableSort = { key: BUDGET_PROJECT_YEAR, direction: "desc" }; if (!visibleBudgetYears().includes(budgetSecretarySort.key) && budgetSecretarySort.key !== "change") budgetSecretarySort = { key: BUDGET_PROJECT_YEAR, direction: "desc" }; if (!visibleBudgetYears().includes(budgetEconomicSort.key) && budgetEconomicSort.key !== "change") budgetEconomicSort = { key: BUDGET_PROJECT_YEAR, direction: "desc" }; renderBudgets(); });
     $("#budget-finality-filter").addEventListener("change", (event) => { selectedBudgetTableFinality = event.target.value; budgetTableExpanded = false; renderBudgetFunctionsTable(); });
     $("#budget-functions-head").addEventListener("click", (event) => { const button = event.target.closest("[data-budget-sort]"); if (!button) return; const key = button.dataset.budgetSort; if (budgetTableSort.key === key) budgetTableSort.direction = budgetTableSort.direction === "asc" ? "desc" : "asc"; else budgetTableSort = { key, direction: "desc" }; renderBudgetFunctionsTable(); });
     $("#toggle-budget-functions").addEventListener("click", () => { budgetTableExpanded = !budgetTableExpanded; renderBudgetFunctionsTable(); });

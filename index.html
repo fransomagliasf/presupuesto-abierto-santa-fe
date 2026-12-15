@@ -8,7 +8,7 @@
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
     <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bvp7idj.css" />
-    <link rel="stylesheet" href="styles.css?v=20261215-2" />
+    <link rel="stylesheet" href="styles.css?v=20261215-3" />
     <script src="summary-revenue.js?v=20261211-4" defer></script>
   </head>
   <body>
@@ -53,7 +53,7 @@
         <nav class="summary-section-nav" aria-label="Índice del resumen">
           <a href="#summary-section-1"><span>1</span><strong>EL AJUSTE DE POLETTI</strong></a>
           <a href="#summary-section-2"><span>2</span><strong>MÁS PARA LA CASTA</strong></a>
-          <a href="#summary-section-3"><span>3</span><strong>PRIORIDADES INVERTIDAS EN OBRA PÚBLICA</strong></a>
+          <a href="#summary-section-3"><span>3</span><strong>PRIORIDADES INVERTIDAS</strong></a>
           <a href="#summary-section-4"><span>4</span><strong>CON LA TUYA CONTRIBUYENTE</strong></a>
         </nav>
 
@@ -94,7 +94,7 @@
         </section>
 
         <section id="summary-section-3" class="public-summary-section summary-chapter summary-works-chapter" aria-labelledby="summary-works-title">
-          <div class="summary-chapter-heading"><span>03</span><h2 id="summary-works-title">PRIORIDADES I<span class="summary-title-alternate">N</span>VERTIDAS E<span class="summary-title-alternate">N</span> OBRA PÚBLICA</h2></div>
+          <div class="summary-chapter-heading"><span>03</span><h2 id="summary-works-title">PRIORIDADES I<span class="summary-title-alternate">N</span>VERTIDAS</h2></div>
           <section class="panel summary-priority-chart summary-priority-feature" aria-labelledby="summary-spending-title">
             <h3 id="summary-spending-title">Las prioridades de Poletti</h3>
             <div class="summary-priority-flow">
@@ -166,43 +166,36 @@
             </div>
           </section>
         </section>
-
-        <section class="summary-methodology" aria-label="Metodología y alcance"><strong>Cómo leer este resumen</strong><p>Las cifras provienen de los cuadros oficiales del Proyecto de Presupuesto 2027, presupuestos anteriores y anexos citados en el informe de análisis. Los datos se presentan junto con una interpretación política elaborada desde una banca opositora. Las variaciones en pesos son nominales; 2027 es un proyecto y no registra ejecución.</p>
         </section>
       </section>
 
       <section id="page-budgets" class="page-view budgets-page" hidden>
         <header class="budgets-hero">
-          <div><p class="eyebrow">Comparación 2020–2027</p><h2 id="budget-overview-title">¿A qué destina dinero el presupuesto?</h2><p>Esta comparación organiza el gasto según su <strong>finalidad y función</strong>: salud, seguridad, cultura, vivienda y otros objetivos. Para comparar años con distintos niveles de precios, la lectura principal muestra qué porcentaje del presupuesto representa cada categoría.</p></div>
+          <div><p class="eyebrow">Comparación 2023–2027</p><h2 id="budget-overview-title">¿A qué destina dinero el presupuesto?</h2><p>Esta comparación organiza el gasto según su <strong>finalidad y función</strong>: salud, seguridad, cultura, vivienda y otros objetivos. Para comparar años con distintos niveles de precios, la lectura principal muestra qué porcentaje del presupuesto representa cada categoría.</p></div>
           <button class="public-guide-link" type="button" data-page-target="guide">¿Cómo leer estos datos? <span aria-hidden="true">→</span></button>
         </header>
 
-        <div class="budget-history-control" role="region" aria-label="Años visibles en los análisis">
-          <div><strong>Período visible</strong><span id="budget-history-status">Vista inicial: 2024–2027.</span></div>
-          <button id="toggle-budget-history" class="public-inline-link" type="button" aria-expanded="false">Mostrar gestión Jatón (2020–2023) <span aria-hidden="true">↓</span></button>
-        </div>
-
         <section class="budgets-section panel budget-years-panel" aria-labelledby="budget-years-title">
           <div class="public-section-heading"><div><p class="eyebrow">Tamaño del presupuesto</p><h2 id="budget-years-title">Presupuesto aprobado y crédito vigente</h2></div><p>El tramo azul muestra el presupuesto aprobado. El tramo superior completa la diferencia hasta el crédito vigente de cierre; para 2026 se utiliza el último corte disponible, noviembre.</p></div>
-          <div id="budget-years-chart-wrap" class="budget-years-chart" tabindex="0" aria-label="Gráfico con los presupuestos de 2024 a 2027">
+          <div id="budget-years-chart-wrap" class="budget-years-chart" tabindex="0" aria-label="Gráfico con los presupuestos de 2023 a 2027">
             <div class="budget-years-chart-inner"><canvas id="budget-years-chart"></canvas></div>
           </div>
           <div class="budget-years-legend" aria-label="Referencias del gráfico"><span><i class="budget-years-bar-key"></i>Presupuesto aprobado</span><span><i class="budget-years-closing-key"></i>Diferencia hasta cierre anual</span><span><i class="budget-years-monthly-key"></i>Diferencia hasta noviembre 2026</span><span><i class="budget-years-line-key"></i>Aumento del presupuesto aprobado</span><span><i class="budget-project-key"></i>2027 · Proyecto de Presupuesto</span></div>
           <p class="budget-chart-mobile-note">Deslizá el gráfico para ver todos los años.</p>
-          <p class="budget-source-note">Crédito vigente: Cuentas de Inversión 2020–2025. Para 2026 se usa el informe mensual al 30/11/2026; todavía no existe Cuenta de Inversión anual. El Proyecto 2027 no tiene crédito vigente ni ejecución.</p>
+          <p class="budget-source-note">Para 2023, el crédito aprobado y el vigente al cierre surgen de la Cuenta de Inversión. Los cierres de 2024 y 2025 también se toman de sus Cuentas de Inversión. Para 2026 se usa el informe mensual al 30/11/2026. El Proyecto 2027 no tiene crédito vigente ni ejecución.</p>
         </section>
 
         <div class="budget-analysis-divider" role="separator"><span>Análisis por función</span></div>
 
         <section class="budgets-section panel budget-function-panel" aria-labelledby="budget-function-title">
           <div class="budget-function-heading">
-            <div><p class="eyebrow">Elegí una función</p><h2 id="budget-function-title">Evolución de Salud</h2><p>Compará qué porcentaje representaba al aprobarse el presupuesto y qué porcentaje alcanzó en el crédito vigente de cierre.</p></div>
+            <div><h2 id="budget-function-title">Evolución de funciones</h2><p>Compará qué porcentaje representaba al aprobarse el presupuesto y qué porcentaje alcanzó en el crédito vigente de cierre.</p></div>
             <label class="budget-function-select">Comparar
               <select id="budget-function-filter" aria-label="Función presupuestaria a comparar"></select>
             </label>
           </div>
           <div class="budget-function-layout">
-            <div class="budget-function-visual"><div class="budget-function-chart"><div id="budget-function-chart-inner" class="budget-function-chart-inner"><canvas id="budget-function-chart"></canvas></div></div><p id="budget-function-mobile-note" class="budget-chart-mobile-note" hidden>Deslizá el gráfico para ver todos los años.</p><div class="budget-function-comparison-legend" aria-label="Referencias del gráfico"><span><i class="budget-function-approved-key"></i>Aprobado</span><span><i class="budget-function-positive-key"></i>Cierre con mayor participación</span><span><i class="budget-function-negative-key"></i>Cierre con menor participación</span><span><i class="budget-project-key"></i>Proyecto 2027</span></div><p class="budget-function-source-note">El cierre por función está disponible en las Cuentas de Inversión 2020–2025. En Servicios de la deuda, la comparación considera exclusivamente Pago de Intereses y excluye la cancelación de capital. Para 2026 y 2027 todavía no existe un cierre anual comparable.</p></div>
+            <div class="budget-function-visual"><div class="budget-function-chart"><div class="budget-function-chart-inner"><canvas id="budget-function-chart" role="img"></canvas></div></div><div class="budget-function-comparison-legend" aria-label="Referencias del gráfico"><span><i class="budget-function-approved-key"></i>Aprobado</span><span><i class="budget-function-positive-key"></i>Cierre con mayor participación</span><span><i class="budget-function-negative-key"></i>Cierre con menor participación</span><span><i class="budget-project-key"></i>Proyecto 2027</span></div><p class="budget-function-source-note">El crédito vigente al cierre por función surge de las Cuentas de Inversión 2023–2025. En Servicios de la deuda, la comparación considera exclusivamente Pago de Intereses y excluye la cancelación de capital. Para 2026 y 2027 todavía no existe un cierre anual comparable.</p></div>
             <aside class="budget-reading-card"><p class="eyebrow">Lectura rápida</p><h3 id="budget-function-reading-title">¿Qué cambió?</h3><div id="budget-function-reading"></div><p class="budget-inflation-note">La variación en pesos es nominal. Para analizar poder de compra habría que incorporar inflación.</p></aside>
           </div>
         </section>
@@ -212,9 +205,9 @@
           <div class="budget-functions-filter-row">
             <label class="budget-finality-filter"><span>Filtrar por finalidad</span><select id="budget-finality-filter" aria-label="Filtrar funciones por finalidad"><option value="">Todas las finalidades</option></select></label>
           </div>
-          <div class="table-wrap"><table class="budget-functions-table"><thead><tr id="budget-functions-head"></tr></thead><tbody id="budget-functions-table"></tbody></table></div>
+          <div class="budget-compare-wrap"><table class="budget-functions-table budget-compare-table" role="table" aria-labelledby="budget-functions-table-title"><thead role="rowgroup"><tr id="budget-functions-head" role="row"></tr></thead><tbody id="budget-functions-table" role="rowgroup"></tbody></table></div>
           <button id="toggle-budget-functions" class="public-inline-link" type="button" aria-expanded="false">Ver todas las funciones <span aria-hidden="true">↓</span></button>
-          <p class="budget-source-note">Fuente: presupuestos municipales 2020–2025 y proyectos de Presupuesto 2026 y 2027, cuadros “Presupuesto de gastos por finalidad y función”.</p>
+          <p class="budget-source-note">Fuente: cuadros de gastos por finalidad y función de 2023 a 2027. La columna 2027 corresponde al Proyecto de Presupuesto.</p>
         </section>
 
         <section class="budgets-section panel budget-secretaries-panel" aria-labelledby="budget-secretaries-title">
@@ -229,7 +222,7 @@
           </div>
           <div id="budget-secretary-table-view" role="tabpanel" hidden>
             <p class="budget-secretary-table-help">Hacé clic en cualquier año o en la columna de cambio para ordenar de mayor a menor o a la inversa.</p>
-            <div class="table-wrap"><table class="budget-functions-table budget-secretaries-table"><thead><tr id="budget-secretaries-head"></tr></thead><tbody id="budget-secretaries-table"></tbody></table></div>
+            <div class="budget-compare-wrap"><table class="budget-functions-table budget-secretaries-table budget-compare-table" role="table" aria-labelledby="budget-secretaries-title"><thead role="rowgroup"><tr id="budget-secretaries-head" role="row"></tr></thead><tbody id="budget-secretaries-table" role="rowgroup"></tbody></table></div>
             <button id="toggle-budget-secretaries" class="public-inline-link" type="button" aria-expanded="false">Ver todas las áreas <span aria-hidden="true">↓</span></button>
           </div>
           <p class="budget-source-note">Fuente: crédito vigente al cierre de las Cuentas de Inversión 2020–2025; crédito vigente a noviembre para 2026; Proyecto de Presupuesto para 2027. Los nombres reflejan el organigrama de cada año, por lo que un cambio de denominación puede interrumpir una serie.</p>
@@ -259,7 +252,7 @@
             <p class="budget-secretary-table-help">En la tabla, hacé clic en cualquier año o en la columna de cambio para ordenar de mayor a menor o a la inversa.</p>
             <div class="table-wrap"><table class="budget-functions-table budget-economic-table"><thead><tr id="budget-economic-head"></tr></thead><tbody id="budget-economic-table"></tbody></table></div>
           </div>
-          <p class="budget-source-note">Fuente: crédito aprobado de las Cuentas de Inversión 2020–2025, Presupuesto 2026 y Proyecto de Presupuesto 2027. En 2020, 2023 y 2025 el total publicado en la Cuenta difiere del cuadro histórico por finalidad y función; para no mezclar bases, cada composición se calcula con el total de su misma fuente. En 2020 la diferencia principal responde a la reconducción registrada.</p>
+          <p class="budget-source-note">Fuente: crédito aprobado de las Cuentas de Inversión 2023–2025, Presupuesto 2026 y Proyecto de Presupuesto 2027. Para cada composición se usa el total de la misma fuente.</p>
         </section>
       </section>
 
@@ -426,15 +419,6 @@
           <article class="panel financing-card"><div><p class="eyebrow">Ejecución</p><h3>Porcentaje ejecutado por fuente</h3><p id="financing-execution-note" class="insight-description"></p></div><div class="financing-bars"><canvas id="financing-execution-chart"></canvas></div></article>
         </div>
         <p id="financing-quality-note" class="note"></p>
-      </section>
-
-      <section class="panel project-annual-breakdown" aria-labelledby="project-annual-title">
-        <div class="section-heading"><div><p class="eyebrow">Proyecto de Presupuesto 2027</p><h2 id="project-annual-title">Composición anual del proyecto</h2><p>Clasificaciones globales publicadas en el Mensaje 22. Son montos previstos, no ejecución.</p></div><p class="budget-project-legend"><i class="budget-project-key"></i>Datos del proyecto 2027</p></div>
-        <div class="project-annual-grid">
-          <article><h3>Gasto por objeto</h3><ul id="project-object-list" class="project-annual-list"></ul></article>
-          <article><h3>Gasto por fuente de financiamiento</h3><ul id="project-source-list" class="project-annual-list"></ul></article>
-        </div>
-        <p class="note">Ambas clasificaciones concilian exactamente con el total del proyecto: $ 411.831.393.777. No se cruzan entre sí ni con secretarías o programas.</p>
       </section>
 
       <section class="panel expense-detail-panel">
@@ -646,6 +630,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261214-1"></script>
+    <script src="app.js?v=20261215-1"></script>
   </body>
 </html>
