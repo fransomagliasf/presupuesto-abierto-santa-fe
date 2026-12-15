@@ -858,7 +858,7 @@ main { width: 80%; max-width: none; }
 .summary-priority-chart h3 { margin: 0; color: var(--ink); font-size: clamp(1.2rem, 2.5vw, 1.75rem); }
 .summary-priority-chart > p, .summary-priority-chart figcaption { color: var(--ink); line-height: 1.6; }
 .summary-priority-chart > p { margin: .75rem 0; }
-.summary-priority-feature { grid-column: 1 / -1; border-top: 4px solid var(--green); }
+.summary-priority-feature { border-top: 4px solid var(--green); }
 .summary-priority-flow {
   display: grid;
   grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr);
@@ -1069,17 +1069,16 @@ main { width: 80%; max-width: none; }
 }
 .summary-revenue-period small { margin-top: .18rem; font-size: .72rem; font-weight: 650; }
 .summary-revenue-callout {
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  background: var(--gray);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray);
   color: var(--ink);
-  text-align: center; border-top: 4px solid var(--green); }
+  text-align: center;
+}
 .summary-revenue-callout p {
-  max-width: 35ch;
-  margin: 0;
-  font-size: clamp(1.12rem, 1.8vw, 1.5rem);
+  max-width: 46ch;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
   font-weight: 500;
   line-height: 1.45;
   text-wrap: balance;
@@ -1090,6 +1089,40 @@ main { width: 80%; max-width: none; }
   margin-top: .65rem;
   color: var(--red);
   font-size: max(1.2rem, 1em);
+}
+.summary-revenue-costs {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: clamp(.8rem, 2vw, 1.5rem);
+}
+.summary-revenue-cost {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .7rem;
+  margin: 0;
+  padding: clamp(1rem, 2.6vw, 2rem);
+  border-top: 4px solid var(--green);
+}
+.summary-revenue-cost h4 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+.summary-revenue-cost p {
+  margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.5;
+}
+.summary-revenue-cost p + p {
+  padding-top: .65rem;
+  border-top: 1px solid var(--gray);
+}
+.summary-revenue-cost strong {
+  color: var(--red);
+  font-size: 1.2em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
 
 .summary-revenue-series { min-width: 0; }
@@ -1186,6 +1219,7 @@ main { width: 80%; max-width: none; }
 @media (max-width: 800px) {
   .summary-revenue-layout, .summary-revenue-external-grid { grid-template-columns: minmax(0, 1fr); }
   .summary-revenue-external-grid { row-gap: 1rem; }
+  .summary-revenue-costs { grid-auto-rows: auto; }
 }
 @media (max-width: 600px) {
   .summary-revenue-segment b { font-size: .65rem; }
