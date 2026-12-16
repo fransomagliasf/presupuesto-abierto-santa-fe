@@ -8,7 +8,7 @@
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
     <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bvp7idj.css" />
-    <link rel="stylesheet" href="styles.css?v=20261216-5" />
+    <link rel="stylesheet" href="styles.css?v=20261216-6" />
     <script src="summary-revenue.js?v=20261211-4" defer></script>
   </head>
   <body>
@@ -101,26 +101,23 @@
           </h2>
           <section class="panel summary-priority-chart summary-priority-feature" aria-labelledby="summary-spending-title">
             <h3 id="summary-spending-title">Las prioridades de Poletti</h3>
-            <div class="summary-priority-flow">
-              <div>
-                <p>Mientras el intendente destina <strong>APENAS</strong></p>
-                <div id="summary-essential-spending" class="summary-spending-metrics"></div>
-              </div>
-              <span class="summary-priority-arrow" aria-hidden="true">→</span>
-              <div>
-                <p>destina</p>
-                <div id="summary-communication-spending"></div>
-              </div>
-            </div>
+            <p>Para el Ejecutivo el presupuesto es austero, eficiente y equilibrado…</p>
+            <div id="summary-essential-spending" class="summary-spending-metrics"></div>
           </section>
           <div class="summary-works-grid">
             <article class="summary-works-bridge">
-              <h3 id="summary-pedestrian-bridge">Puente Peatonal</h3>
-              <p>Con obras básicas pendientes en los barrios, priorizar el puente peatonal deja menos margen para atender esas urgencias. Para evaluar la decisión, hace falta conocer su costo, a quiénes beneficia y qué otras obras pueden financiarse con esos fondos.</p>
+              <div class="summary-works-heading">
+                <span class="summary-works-icon" role="img" aria-label="Marca de verificación">✓</span>
+                <h3 id="summary-pedestrian-bridge">Obra Puente Peatonal</h3>
+              </div>
+              <p>Construir un nuevo puente peatonal sobre la Laguna Setúbal, con aportes provinciales en coordinación con el municipio para conectar la Costanera Oeste con el Paseo de la Laguna. El nuevo puente se encontraría a un kilómetro de distancia de dos puentes más.</p>
             </article>
             <article class="summary-works-neighborhoods">
-              <h3 id="summary-neighborhood-works">Obras necesarias</h3>
-              <p>Los desagües, la iluminación y las mejoras de calles son obras básicas que afectan la vida cotidiana. El presupuesto debería identificar en qué barrios hacen falta y prever recursos y plazos para atenderlas.</p>
+              <div class="summary-works-heading">
+                <span class="summary-works-icon" role="img" aria-label="Cruz">×</span>
+                <h3 id="summary-neighborhood-works">Obras en Barrios Populares</h3>
+              </div>
+              <p>En los 69 barrios populares de la ciudad, el 90% de las viviendas no tiene agua potable, el 99% no tiene cloacas y el 77% no accede de forma segura a la electricidad. Alrededor de 20 mil familias viven sin servicios básicos en pleno siglo XXI.</p>
             </article>
           </div>
         </section>
@@ -637,6 +634,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261216-3"></script>
+    <script src="app.js?v=20261216-4"></script>
   </body>
 </html>

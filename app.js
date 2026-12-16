@@ -533,14 +533,6 @@ function setupSummaryPriorities() {
     </article>`;
   }).join("");
 
-  const communicationAmount = getAmount("420");
-  $("#summary-communication-spending").innerHTML = `
-    <article class="summary-spending-metric">
-      <h4>Comunicaciones</h4>
-      <strong title="${exactCurrency.format(communicationAmount / 100)}">${inMillions(communicationAmount)}</strong>
-      <p>${projectShare(communicationAmount)} del Proyecto 2027</p>
-    </article>`;
-
   const areas = [
     ["1110176000", "Cultura"],
     ["1110174000", "Desarrollo Urbano y Gestión Hídrica"],
