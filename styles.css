@@ -888,13 +888,21 @@ main:has(> #page-summary:not([hidden])) { width: 80%; }
 }
 .summary-priority-item { display: flex; min-width: 0; flex-direction: column; text-align: center; }
 .summary-priority-item h4 { margin: .6rem 0 .18rem; color: var(--ink); font-size: .94rem; line-height: 1.28; overflow-wrap: anywhere; }
+.summary-priority-change {
+  order: -2;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
 .summary-priority-plot {
   display: grid;
   height: clamp(10rem, 18vw, 13rem);
   order: -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .2rem;
-  padding: 2.7rem .15rem 0;
+  padding: .8rem .15rem 0;
   border-bottom: 1px solid var(--gray);
 }
 .summary-priority-track {
@@ -904,10 +912,21 @@ main:has(> #page-summary:not([hidden])) { width: 80%; }
 }
 .summary-priority-bar {
   position: relative;
+  container-type: size;
   width: min(80%, 2.65rem);
   height: var(--priority-height);
+  padding: 0;
+  border: 0;
   border-radius: 4px 4px 0 0;
+  cursor: pointer;
 }
+.summary-priority-bar::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: max(100%, 24px);
+  content: "";
+}
+.summary-priority-bar:is(:hover, :focus) { z-index: 2; }
 .summary-priority-values {
   position: absolute;
   bottom: calc(100% + .3rem);
@@ -915,13 +934,43 @@ main:has(> #page-summary:not([hidden])) { width: 80%; }
   transform: translateX(-50%);
   color: var(--ink);
   font-size: .82rem;
+  font-weight: 750;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   white-space: nowrap;
+  pointer-events: none;
 }
-.summary-priority-values small { margin: .12rem 0 0; color: var(--ink); font-size: .72rem; }
-.summary-priority-difference { margin: auto 0 0; padding-top: .4rem; font-weight: 850; }
-.summary-priority-difference small { margin-top: .15rem; color: var(--ink); }
+@container (min-width: 2.35rem) and (min-height: 1.5rem) {
+  .summary-priority-values { top: .3rem; bottom: auto; }
+}
+.summary-priority-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + .45rem);
+  display: none;
+  width: max-content;
+  max-width: min(10rem, 45vw);
+  gap: .2rem;
+  padding: .55rem .65rem;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  font-size: .72rem;
+  line-height: 1.35;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 18%, transparent);
+  pointer-events: none;
+}
+.summary-priority-tooltip strong { font-size: .82rem; }
+.summary-priority-bar:is(:hover, :focus) .summary-priority-tooltip { display: grid; }
+.summary-priority-difference {
+  margin: auto 0 0;
+  padding-top: .35rem;
+  color: color-mix(in srgb, var(--ink) 63%, var(--gray));
+  font-size: .77rem;
+  font-weight: 550;
+}
 .summary-priority-chart figcaption { margin-top: .65rem; font-size: .82rem; }
 .summary-priority-chart figcaption p { margin: 0; }
 .summary-urban-spending { display: grid; gap: .9rem; margin: 1rem 0 0; padding: 0; list-style: none; }

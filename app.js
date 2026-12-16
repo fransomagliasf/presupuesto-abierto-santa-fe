@@ -557,8 +557,8 @@ function setupSummaryPriorities() {
     </article>`;
 
   const areas = [
-    ["1110174000", "Desarrollo Urbano y Gestión Hídrica"],
     ["1110176000", "Cultura"],
+    ["1110174000", "Desarrollo Urbano y Gestión Hídrica"],
     ["1110179000", "Educación"],
     ["1110175000", "Producción y Empleo"],
     ["1110178000", "Políticas Sociales"],
@@ -592,20 +592,29 @@ function setupSummaryPriorities() {
     };
   });
   const scale = Math.max(...rows.flatMap((row) => row.bars.map((bar) => bar.share)), 1);
-  $("#summary-priority-pairs").innerHTML = rows.map((row) => `<li class="summary-priority-item" data-priority-code="${row.code}">
+  const chart = $("#summary-priority-pairs");
+  chart.innerHTML = rows.map((row) => `<li class="summary-priority-item" data-priority-code="${row.code}">
     <h4>${escapeHtml(row.name)}</h4>
+    <p class="summary-priority-change ${budgetChangeClass(row.relativeChange)}">${differenceLabel.format(row.relativeChange)}%</p>
     <div class="summary-priority-plot">
       ${row.bars.map(({ year, amount, share, tone, source }) => {
         const description = `${year}, ${source} · ${shareText(share)} del total · ${exactCurrency.format(amount / 100)}`;
         return `<div class="summary-priority-track">
-          <div class="summary-priority-bar summary-priority-${tone}" style="--priority-height: ${share / scale * 100}%">
-            <span class="summary-priority-values" role="img" aria-label="${escapeHtml(description)}" title="${escapeHtml(description)}"><strong>${shareText(share)}</strong><small>$${billionsLabel.format(amount / 1e11)}</small></span>
-          </div>
+          <button type="button" class="summary-priority-bar summary-priority-${tone}" style="--priority-height: ${share / scale * 100}%" aria-label="${escapeHtml(description)}">
+            <span class="summary-priority-values" aria-hidden="true">${shareText(share)}</span>
+            <span class="summary-priority-tooltip" aria-hidden="true">
+              <span>${year} · ${source}</span>
+              <strong>$${billionsLabel.format(amount / 1e11)} mil millones</strong>
+            </span>
+          </button>
         </div>`;
       }).join("")}
     </div>
-    <p class="summary-priority-difference ${budgetChangeClass(row.difference)}">${differenceLabel.format(row.difference)} p.p.<small>${differenceLabel.format(row.relativeChange)}% relativo</small></p>
+    <p class="summary-priority-difference">${differenceLabel.format(row.difference)} p.p.</p>
   </li>`).join("");
+  chart.addEventListener("click", (event) => {
+    event.target.closest(".summary-priority-bar")?.focus({ preventScroll: true });
+  });
   status.hidden = true;
 }
 function executionAssessment(values, period) {
