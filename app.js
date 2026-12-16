@@ -510,7 +510,7 @@ function renderAlerts(rows, latestPeriod) {
 }
 function renderInsights(rows, latestRows, latestPeriod) { renderHeatmap(rows, latestPeriod); renderContribution(latestRows, latestPeriod); renderAlerts(latestRows, latestPeriod); }
 function totals(rows) { return { approved: sum(rows, "credito_aprobado_centavos"), current: sum(rows, "credito_vigente_centavos"), accrued: sum(rows, "devengado_centavos"), available: sum(rows, "credito_disponible_centavos") }; }
-async function setupSummaryPriorities() {
+function setupSummaryPriorities() {
   const project = budgetFunctionData.filter((row) => row.anio === BUDGET_PROJECT_YEAR);
   const projectTotal = sum(project, "monto_centavos");
   const byCode = new Map(project.map((row) => [row.funcion_codigo, row]));
@@ -518,7 +518,7 @@ async function setupSummaryPriorities() {
   const shareLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   const billionsLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
   const millionsLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
-  const differenceLabel = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
+  const differenceLabel = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
   const shareText = (share) => `${shareLabel.format(share)}%`;
   const inMillions = (amount) => `$ ${millionsLabel.format(amount / 1e8)} millones`;
   const projectShare = (amount) => shareText(amount / projectTotal * 100);
@@ -556,45 +556,57 @@ async function setupSummaryPriorities() {
       <p>${projectShare(communicationAmount)} del Proyecto 2027</p>
     </article>`;
 
-  const comparisons = [
-    { code: "391", baseYear: "2023" },
-    { code: "341", baseYear: "2024" },
+  const areas = [
+    ["1110174000", "Desarrollo Urbano y Gestión Hídrica"],
+    ["1110176000", "Cultura"],
+    ["1110179000", "Educación"],
+    ["1110175000", "Producción y Empleo"],
+    ["1110178000", "Políticas Sociales"],
+    ["1110182000", "Comunicación Pública"],
   ];
-  const status = $("#summary-priority-status");
-  try {
-    const rows = await Promise.all(comparisons.map(async ({ code, baseYear }) => {
-      const response = await fetch(`data/processed/ejecucion_finalidad_funcion_${baseYear}.json`);
-      if (!response.ok) throw new Error(`Cuenta de Inversión ${baseYear}`);
-      const base = await response.json();
-      const baseAmount = base.funciones.find((item) => item.funcion_codigo === code).devengado_centavos;
-      const amount2027 = getAmount(code);
-      const bars = [
-        { year: baseYear, amount: baseAmount, share: baseAmount / base.devengado_total_centavos * 100, tone: "base", source: "Cuenta de Inversión" },
-        { year: BUDGET_PROJECT_YEAR, amount: amount2027, share: amount2027 / projectTotal * 100, tone: "project", source: "Proyecto de Presupuesto" },
-      ];
-      return { code, name: byCode.get(code).funcion_nombre, baseYear, bars, difference: bars[1].share - bars[0].share };
-    }));
-    const scale = Math.max(...rows.flatMap((row) => row.bars.map((bar) => bar.share)), 1);
-    $("#summary-priority-pairs").innerHTML = rows.map((row) => `<li class="summary-priority-item" data-priority-code="${row.code}">
-      <h4>${escapeHtml(row.name)}</h4>
-      <p class="summary-priority-finality">${row.baseYear} y ${BUDGET_PROJECT_YEAR}</p>
-      <div class="summary-priority-plot">
-        ${row.bars.map(({ year, amount, share, tone, source }) => {
-          const description = `${year}, ${source} · ${shareText(share)} del total · ${exactCurrency.format(amount / 100)}`;
-          return `<div class="summary-priority-track">
-            <div class="summary-priority-bar summary-priority-${tone}" style="--priority-height: ${share / scale * 100}%">
-              <span class="summary-priority-values" role="img" aria-label="${escapeHtml(description)}" title="${escapeHtml(description)}"><strong>${shareText(share)}</strong><small>$${billionsLabel.format(amount / 1e11)}</small></span>
-            </div>
-          </div>`;
-        }).join("")}
-      </div>
-      <p class="summary-priority-difference ${budgetChangeClass(row.difference)}">${differenceLabel.format(row.difference)} p.p.</p>
-    </li>`).join("");
-    status.hidden = true;
-  } catch (error) {
-    status.textContent = "No se pudo cargar la comparación con las Cuentas de Inversión.";
-    console.error(error);
+  const approvedTotal = budgetClosingByYear().get("2024")?.credito_inicial_documento_centavos;
+  const projectedTotal = projectBudgetData.meta.total_centavos;
+  const approvedAreas = new Map((closingBudgetData.jurisdicciones || [])
+    .filter((row) => String(row.anio) === "2024")
+    .map((row) => [row.jurisdiccion_codigo, row.credito_aprobado_documento_centavos]));
+  const projectedAreas = new Map();
+  for (const { code, value } of budgetProjectJurisdictions()) {
+    projectedAreas.set(code, (projectedAreas.get(code) || 0) + value);
   }
+  const status = $("#summary-priority-status");
+  if (!(approvedTotal > 0 && projectedTotal > 0) || areas.some(([code]) => !(approvedAreas.get(code) > 0) || !projectedAreas.has(code))) {
+    status.textContent = "No se pudo cargar la comparación de áreas.";
+    return;
+  }
+  const rows = areas.map(([code, name]) => {
+    const approved = approvedAreas.get(code), projected = projectedAreas.get(code);
+    const approvedShare = approved / approvedTotal * 100, projectedShare = projected / projectedTotal * 100;
+    return {
+      code, name,
+      bars: [
+        { year: "2024", amount: approved, share: approvedShare, tone: "base", source: "Presupuesto aprobado" },
+        { year: BUDGET_PROJECT_YEAR, amount: projected, share: projectedShare, tone: "project", source: "Proyecto de Presupuesto" },
+      ],
+      difference: projectedShare - approvedShare,
+      relativeChange: (projectedShare / approvedShare - 1) * 100,
+    };
+  });
+  const scale = Math.max(...rows.flatMap((row) => row.bars.map((bar) => bar.share)), 1);
+  $("#summary-priority-pairs").innerHTML = rows.map((row) => `<li class="summary-priority-item" data-priority-code="${row.code}">
+    <h4>${escapeHtml(row.name)}</h4>
+    <div class="summary-priority-plot">
+      ${row.bars.map(({ year, amount, share, tone, source }) => {
+        const description = `${year}, ${source} · ${shareText(share)} del total · ${exactCurrency.format(amount / 100)}`;
+        return `<div class="summary-priority-track">
+          <div class="summary-priority-bar summary-priority-${tone}" style="--priority-height: ${share / scale * 100}%">
+            <span class="summary-priority-values" role="img" aria-label="${escapeHtml(description)}" title="${escapeHtml(description)}"><strong>${shareText(share)}</strong><small>$${billionsLabel.format(amount / 1e11)}</small></span>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+    <p class="summary-priority-difference ${budgetChangeClass(row.difference)}">${differenceLabel.format(row.difference)} p.p.<small>${differenceLabel.format(row.relativeChange)}% relativo</small></p>
+  </li>`).join("");
+  status.hidden = true;
 }
 function executionAssessment(values, period) {
   const actual = executionPercent(values.accrued, values.current);
@@ -1267,6 +1279,14 @@ function renderBudgetFunctionsTable() {
   $("#budget-functions-table").innerHTML = visible.map((item) => `<tr role="row"><td role="cell">${escapeHtml(item.finality)}</td><td role="cell"><strong>${escapeHtml(item.name)}</strong></td>${item.values.map((value, index) => budgetComparisonYearCell(years[index], value.share, value.value)).join("")}${budgetComparisonChangeCell(item.change)}</tr>`).join("");
   $("#toggle-budget-functions").hidden = functions.length <= 10; $("#toggle-budget-functions").setAttribute("aria-expanded", String(budgetTableExpanded)); $("#toggle-budget-functions").innerHTML = budgetTableExpanded ? 'Ver solo las 10 principales <span aria-hidden="true">↑</span>' : 'Ver todas las funciones <span aria-hidden="true">↓</span>';
 }
+function budgetProjectJurisdictions() {
+  const projectGroups = new Map();
+  projectBudgetData.programas.forEach((row) => {
+    const key = `${row.jurisdiccion_codigo}|${row.jurisdiccion_nombre}`, item = projectGroups.get(key) || { year: BUDGET_PROJECT_YEAR, code: row.jurisdiccion_codigo, name: row.jurisdiccion_nombre, value: 0 };
+    item.value += Number(row.monto_centavos || 0); projectGroups.set(key, item);
+  });
+  return [...projectGroups.values()];
+}
 function budgetSecretaryRecords() {
   const records = (closingBudgetData.jurisdicciones || []).map((row) => ({ year: String(row.anio), code: row.jurisdiccion_codigo, name: row.jurisdiccion_nombre, value: row.credito_vigente_centavos }));
   const latestPeriod = periods().at(-1), monthlyGroups = new Map();
@@ -1274,12 +1294,7 @@ function budgetSecretaryRecords() {
     const key = `${row.jurisdiccion_codigo}|${row.jurisdiccion_nombre}`, item = monthlyGroups.get(key) || { year: "2026", code: row.jurisdiccion_codigo, name: row.jurisdiccion_nombre, value: 0 };
     item.value += cents(row, "credito_vigente_centavos"); monthlyGroups.set(key, item);
   });
-  const projectGroups = new Map();
-  projectBudgetData.programas.forEach((row) => {
-    const key = `${row.jurisdiccion_codigo}|${row.jurisdiccion_nombre}`, item = projectGroups.get(key) || { year: BUDGET_PROJECT_YEAR, code: row.jurisdiccion_codigo, name: row.jurisdiccion_nombre, value: 0 };
-    item.value += Number(row.monto_centavos || 0); projectGroups.set(key, item);
-  });
-  return [...records, ...monthlyGroups.values(), ...projectGroups.values()].filter((row) => row.value > 0);
+  return [...records, ...monthlyGroups.values(), ...budgetProjectJurisdictions()].filter((row) => row.value > 0);
 }
 function budgetSecretaryComparison() {
   const years = visibleBudgetYears(), yearSet = new Set(years), records = budgetSecretaryRecords().filter((row) => yearSet.has(row.year)), totals = new Map(years.map((year) => [year, records.filter((row) => row.year === year).reduce((total, row) => total + row.value, 0)])), groups = new Map();
@@ -1491,7 +1506,7 @@ async function init() {
     budgetClassificationData = await fetch(BUDGET_CLASSIFICATION_DATA_FILE).then((response) => { if (!response.ok) throw new Error(BUDGET_CLASSIFICATION_DATA_FILE); return response.json(); });
     descriptionData = await fetch(DESCRIPTION_DATA_FILE).then((response) => { if (!response.ok) throw new Error(DESCRIPTION_DATA_FILE); return response.json(); });
     fillFilters(); fillResourceFilters(); fillFundFilters(); fillBudgetFunctionFilter(); fillBudgetFinalityFilter(); render(); renderResources(false); renderFunds(false); renderBudgets(false); renderGuideDirectory();
-    void setupSummaryPriorities();
+    setupSummaryPriorities();
     document.querySelectorAll("[data-period-year-toggle]").forEach((button) => button.addEventListener("click", () => { const months = button.closest(".period-year").querySelector(".month-list"), expanded = months.hidden; months.hidden = !expanded; button.classList.toggle("expanded", expanded); button.setAttribute("aria-expanded", String(expanded)); }));
     const latestLoadedPeriod = [...periods(), ...resourcePeriods(), ...fundPeriods()].sort((a, b) => date({ fecha_corte: a }) - date({ fecha_corte: b })).at(-1);
     const updatedPeriod = $("#updated-period");
