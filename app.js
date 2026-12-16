@@ -523,21 +523,6 @@ function setupSummaryPriorities() {
   const inMillions = (amount) => `$ ${millionsLabel.format(amount / 1e8)} millones`;
   const projectShare = (amount) => shareText(amount / projectTotal * 100);
 
-  const urbanCodes = ["393", "392", "380"];
-  const urbanMax = Math.max(...urbanCodes.map(getAmount));
-  $("#summary-urban-spending").innerHTML = urbanCodes.map((code) => {
-    const amount = getAmount(code);
-    return `<li class="summary-urban-item" data-priority-code="${code}">
-      <div class="summary-urban-label">
-        <strong>${escapeHtml(byCode.get(code).funcion_nombre)}</strong>
-        <span title="${exactCurrency.format(amount / 100)}">${inMillions(amount)}</span>
-      </div>
-      <div class="summary-urban-track" aria-hidden="true">
-        <span class="summary-priority-project" style="width: ${amount / urbanMax * 100}%"></span>
-      </div>
-    </li>`;
-  }).join("");
-
   const essentialCodes = ["310", "360", "370"];
   $("#summary-essential-spending").innerHTML = essentialCodes.map((code) => {
     const amount = getAmount(code);

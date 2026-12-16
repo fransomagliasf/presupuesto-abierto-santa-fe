@@ -836,10 +836,6 @@ main:has(> #page-summary:not([hidden])) { width: 80%; }
 }
 
 /* Prioridades del gasto en el Resumen. */
-.summary-priority-grid {
-  display: grid;
-  gap: clamp(.85rem, 2vw, 1.5rem);
-}
 .summary-priority-chart { container-type: inline-size; min-width: 0; margin: 0; padding: clamp(.85rem, 2.4vw, 1.75rem); }
 .summary-priority-chart h3 { margin: 0; color: var(--ink); font-size: clamp(1.2rem, 2.5vw, 1.75rem); }
 .summary-priority-chart > p, .summary-priority-chart figcaption { color: var(--ink); line-height: 1.6; }
@@ -973,24 +969,6 @@ main:has(> #page-summary:not([hidden])) { width: 80%; }
 }
 .summary-priority-chart figcaption { margin-top: .65rem; font-size: .82rem; }
 .summary-priority-chart figcaption p { margin: 0; }
-.summary-urban-spending { display: grid; gap: .9rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-.summary-urban-label {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .18rem .65rem;
-  color: var(--ink);
-  font-size: .91rem;
-}
-.summary-urban-label span { font-weight: 800; }
-.summary-urban-track {
-  height: .9rem;
-  margin-top: .4rem;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--gray);
-}
-.summary-urban-track span { display: block; height: 100%; border-radius: inherit; }
 .summary-spending-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
