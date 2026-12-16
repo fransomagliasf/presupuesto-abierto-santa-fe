@@ -8,7 +8,7 @@
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
     <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bvp7idj.css" />
-    <link rel="stylesheet" href="styles.css?v=20261216-4" />
+    <link rel="stylesheet" href="styles.css?v=20261216-5" />
     <script src="summary-revenue.js?v=20261211-4" defer></script>
   </head>
   <body>
@@ -45,16 +45,20 @@
     <main>
       <section id="page-summary" class="page-view public-summary-page">
         <section class="summary-hero-banner" aria-labelledby="summary-hero-title">
-          <div>
-            <h2 id="summary-hero-title">LA CIUDAD DEL REVÉS</h2>
-            <p>Cuáles son las prioridades del presupuesto santafesino.</p>
+          <h2 id="summary-hero-title" class="visually-hidden">LA CIUDAD DEL REVÉS</h2>
+          <img class="summary-hero-art" src="assets/resumen/banner-1920.webp"
+            srcset="assets/resumen/banner-1152.webp 1152w, assets/resumen/banner-1920.webp 1920w, assets/resumen/banner-3840.webp 3840w"
+            sizes="(max-width: 800px) 156vw, 100vw" width="1920" height="758" alt="" fetchpriority="high" />
+          <div class="summary-hero-copy">
+            <p><strong>Pero un día llegó el Doctor, ¿y saben lo que pasó?</strong></p>
+            <p>Conocé dónde se gasta, en qué se recorta y cuáles son las prioridades del <strong>presupuesto de la ciudad</strong>.</p>
           </div>
         </section>
         <nav class="summary-section-nav" aria-label="Índice del resumen">
-          <a href="#summary-section-1"><span>1</span><strong>EL AJUSTE DE POLETTI</strong></a>
-          <a href="#summary-section-2"><span>2</span><strong>MÁS PARA LA CASTA</strong></a>
-          <a href="#summary-section-3"><span>3</span><strong>PRIORIDADES INVERTIDAS</strong></a>
-          <a href="#summary-section-4"><span>4</span><strong>CON LA TUYA CONTRIBUYENTE</strong></a>
+          <a href="#summary-section-1"><img src="assets/resumen/tarjeta-01.webp" width="800" height="562" alt="El ajuste de Poletti" /></a>
+          <a href="#summary-section-2"><img src="assets/resumen/tarjeta-02.webp" width="800" height="562" alt="Más para la casta" /></a>
+          <a href="#summary-section-3"><img src="assets/resumen/tarjeta-03.webp" width="800" height="562" alt="Prioridades invertidas" /></a>
+          <a href="#summary-section-4"><img src="assets/resumen/tarjeta-04.webp" width="800" height="562" alt="Con la tuya contribuyente" /></a>
         </nav>
 
         <section id="summary-section-1" class="public-summary-section summary-chapter" aria-labelledby="summary-keys-title">
