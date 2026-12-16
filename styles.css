@@ -1201,6 +1201,61 @@ main:has(> #page-summary:not([hidden])) { width: 80%; }
 .filter-sidebar .filter-columns,
 .filter-sidebar .sector-controls { grid-template-columns: minmax(0, 1fr); }
 
+.expense-detail-wrap { container-type: inline-size; min-width: 0; overflow: visible; }
+.expense-detail-table { table-layout: fixed; font-size: .8rem; }
+.expense-detail-table :is(th, td) {
+  padding: .5rem clamp(.25rem, .5vw, .5rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.expense-detail-table th { font-size: .7rem; line-height: 1.25; }
+.expense-detail-table th:first-child { width: 17%; }
+.expense-detail-table th:nth-child(2) { width: 15%; }
+.expense-detail-table th:nth-last-child(2) { width: 8%; }
+.expense-detail-table .sort-header { max-width: 100%; gap: .2rem; }
+.expense-detail-table .sort-header span:empty, .expense-detail-label { display: none; }
+.expense-detail-table td.number { padding-inline: .25rem; font-size: clamp(.71rem, 1.13cqw, .8rem); }
+.expense-detail-table .cell-share { font-size: .67rem; }
+.expense-detail-table .project-budget-column small:not(.expense-detail-label) { display: block; }
+.expense-detail-table .execution-pill { min-width: 0; white-space: nowrap; }
+.expense-detail-table .breakdown-row td:nth-child(2) { padding-left: .65rem; }
+
+@container (max-width: 61.5rem) {
+  .expense-detail-table, .expense-detail-table :is(thead, tbody) { display: block; }
+  .expense-detail-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .3rem;
+  }
+  .expense-detail-table thead { margin-bottom: .75rem; }
+  .expense-detail-table thead tr { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .expense-detail-table thead th:nth-child(n) {
+    width: auto;
+    border: 1px solid var(--gray);
+    border-radius: 5px;
+    align-content: center;
+  }
+  .expense-detail-table .info-help { position: static; }
+  .expense-detail-table .info-card { inset: 100% 0 auto auto; max-width: 100%; }
+  .expense-detail-table tbody tr {
+    position: relative;
+    margin-bottom: .5rem;
+    padding: .5rem;
+    border: 1px solid var(--gray);
+    border-radius: 8px;
+  }
+  .expense-detail-table tbody td { border: 0; max-width: none; }
+  .expense-detail-table td:not(.number) { grid-column: 1 / -1; padding-block: .15rem; }
+  .expense-detail-table .breakdown-row { margin-inline-start: .7rem; }
+  .expense-detail-table .breakdown-row td:first-child { position: absolute; padding: 0; }
+  .expense-detail-table .breakdown-row td:nth-child(2) { padding-left: .25rem; }
+  .expense-detail-table td.number { border-top: 1px solid var(--gray); font-size: .8rem; }
+  .expense-detail-label { display: block; margin-bottom: .2rem; font-size: .67rem; font-weight: 650; }
+}
+@container (max-width: 34rem) {
+  .expense-detail-table tr, .expense-detail-table thead tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .budget-compare-wrap { min-width: 0; container-type: inline-size; }
 .budget-compare-table { width: 100%; min-width: 0; table-layout: fixed; }
 .budget-compare-table :is(th, td) {

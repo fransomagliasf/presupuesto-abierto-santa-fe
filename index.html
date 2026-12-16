@@ -8,7 +8,7 @@
     <title>Presupuesto abierto de la ciudad de Santa Fe</title>
     <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bvp7idj.css" />
-    <link rel="stylesheet" href="styles.css?v=20261216-7" />
+    <link rel="stylesheet" href="styles.css?v=20261216-8" />
     <script src="summary-revenue.js?v=20261211-4" defer></script>
   </head>
   <body>
@@ -427,10 +427,7 @@
 
       <section class="panel expense-detail-panel">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">Detalle</p>
-            <h2 id="table-title">Detalle del presupuesto seleccionado</h2>
-          </div>
+          <h2 id="table-title">Detalle</h2>
           <label class="compact-label">Desagregar por
             <select id="detail-breakdown-filter">
               <option value="program">Programa</option>
@@ -439,22 +436,21 @@
             </select>
           </label>
         </div>
-        <div class="table-wrap">
-          <table class="expense-detail-table">
-            <thead>
-              <tr>
-                <th><button class="sort-header" type="button" data-sort="name">Secretaría / jurisdicción <span></span></button></th>
-                <th><button class="sort-header" type="button" data-sort="breakdown">Desagregación <span></span></button></th>
-                <th class="number"><button class="sort-header" type="button" data-sort="approved">Crédito aprobado <span></span></button></th>
-                <th class="number"><button class="sort-header" type="button" data-sort="current">Crédito vigente <span></span></button></th>
-                <th class="number"><button class="sort-header" type="button" data-sort="modification">Modificación <span></span></button></th>
-                <th class="number"><button class="sort-header active" type="button" data-sort="accrued">Devengado <span>↓</span></button></th>
-                <th class="number"><button class="sort-header" type="button" data-sort="available">Disponible <span></span></button></th>
-                <th class="number"><button class="sort-header" type="button" data-sort="execution">% ejecutado <span></span></button> <span class="info-help" tabindex="0" aria-label="Información sobre cálculo y colores">i<span class="info-card"><strong>Cómo se interpreta</strong><span><b class="key-execution">Ejecutado</b> = devengado ÷ crédito vigente × 100.</span><span><b class="key-expected">Esperado</b> = mes de corte ÷ 12 × 100.</span><span class="scale-line"><i class="scale-dot red"></i><b>Rojo:</b> más de 10 puntos por debajo.</span><span class="scale-line"><i class="scale-dot yellow"></i><b>Amarillo:</b> entre 5 y 10 puntos de desvío.</span><span class="scale-line"><i class="scale-dot green"></i><b>Verde:</b> dentro de ±5 puntos.</span><span class="scale-line"><i class="scale-dot blue"></i><b>Azul:</b> al menos 10 puntos por encima.</span><small>Es una referencia temporal, no una evaluación de la calidad del gasto.</small></span></span></th>
-                <th class="number project-budget-column">Proyecto 2027<small>Presupuesto anual</small></th>
+        <div class="table-wrap expense-detail-wrap">
+          <table class="expense-detail-table" role="table" aria-labelledby="table-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader"><button class="sort-header" type="button" data-sort="name">Secretaría / jurisdicción <span></span></button></th>
+                <th scope="col" role="columnheader"><button class="sort-header" type="button" data-sort="breakdown">Desagregación <span></span></button></th>
+                <th scope="col" role="columnheader" class="number"><button class="sort-header" type="button" data-sort="approved">Crédito aprobado <span></span></button></th>
+                <th scope="col" role="columnheader" class="number"><button class="sort-header" type="button" data-sort="current">Crédito vigente <span></span></button></th>
+                <th scope="col" role="columnheader" class="number"><button class="sort-header" type="button" data-sort="modification">Modificación <span></span></button></th>
+                <th scope="col" role="columnheader" class="number"><button class="sort-header active" type="button" data-sort="accrued">Devengado <span>↓</span></button></th>
+                <th scope="col" role="columnheader" class="number"><button class="sort-header" type="button" data-sort="execution">% ejecutado <span></span></button> <span class="info-help" tabindex="0" aria-label="Información sobre cálculo y colores">i<span class="info-card"><strong>Cómo se interpreta</strong><span><b class="key-execution">Ejecutado</b> = devengado ÷ crédito vigente × 100.</span><span><b class="key-expected">Esperado</b> = mes de corte ÷ 12 × 100.</span><span class="scale-line"><i class="scale-dot red"></i><b>Rojo:</b> más de 10 puntos por debajo.</span><span class="scale-line"><i class="scale-dot yellow"></i><b>Amarillo:</b> entre 5 y 10 puntos de desvío.</span><span class="scale-line"><i class="scale-dot green"></i><b>Verde:</b> dentro de ±5 puntos.</span><span class="scale-line"><i class="scale-dot blue"></i><b>Azul:</b> al menos 10 puntos por encima.</span><small>Es una referencia temporal, no una evaluación de la calidad del gasto.</small></span></span></th>
+                <th scope="col" role="columnheader" class="number project-budget-column">Proyecto 2027<small>Presupuesto anual</small></th>
               </tr>
             </thead>
-            <tbody id="detail-table"></tbody>
+            <tbody id="detail-table" role="rowgroup"></tbody>
           </table>
         </div>
         <nav id="expense-pagination" class="table-pagination" aria-label="Páginas de la tabla de gastos"></nav>
@@ -462,11 +458,11 @@
       </section>
 
       <section class="insights-lab" aria-labelledby="insights-title">
-        <div class="lab-heading"><p class="eyebrow">Diagnóstico avanzado</p><h2 id="insights-title">Ritmo, modificaciones y alertas</h2><p>Lecturas más detalladas para identificar desvíos y explicar los cambios del presupuesto.</p></div>
+        <div class="lab-heading"><h2 id="insights-title">Ritmo, modificaciones y alertas</h2></div>
         <div class="insights-grid">
-          <article class="panel insight-card insight-wide"><div class="insight-card-heading"><div><p class="eyebrow">Ritmo de ejecución</p><h3>Mapa de calor por programa y mes</h3></div><button id="toggle-heatmap" class="small-action" type="button" aria-expanded="false">Ver todos</button></div><p class="insight-description">Compara cada programa con el ritmo esperado para el mes.</p><div id="execution-heatmap" class="heatmap-wrap"></div></article>
-          <article class="panel insight-card"><p class="eyebrow">Origen del cambio</p><h3>Contribución a las modificaciones</h3><p id="contribution-note" class="insight-description"></p><div class="mini-chart"><canvas id="contribution-chart"></canvas></div></article>
-          <article class="panel insight-card"><p class="eyebrow">Priorización</p><h3>Alertas relevantes</h3><p class="insight-description">Se incluyen desvíos de más de 5 puntos. La gravedad se ordena multiplicando los puntos de atraso por el crédito vigente: cuanto mayor es el atraso y el presupuesto involucrado, más alta es la alerta.</p><ol id="budget-alerts" class="alert-list"></ol></article>
+          <article class="panel insight-card insight-wide"><div class="insight-card-heading"><h3>Mapa de calor por programa y mes</h3><button id="toggle-heatmap" class="small-action" type="button" aria-expanded="false">Ver todos</button></div><p class="insight-description">Compara cada programa con el ritmo esperado para el mes.</p><div id="execution-heatmap" class="heatmap-wrap"></div></article>
+          <article class="panel insight-card"><h3>Contribución a las modificaciones</h3><p id="contribution-note" class="insight-description"></p><div class="mini-chart"><canvas id="contribution-chart"></canvas></div></article>
+          <article class="panel insight-card"><h3>Alertas relevantes</h3><p class="insight-description">Se incluyen desvíos de más de 5 puntos. La gravedad se ordena multiplicando los puntos de atraso por el crédito vigente: cuanto mayor es el atraso y el presupuesto involucrado, más alta es la alerta.</p><ol id="budget-alerts" class="alert-list"></ol></article>
         </div>
       </section>
       </section>
@@ -634,6 +630,6 @@
       <div><strong>Datos y metodología</strong><p>Fuente: <a href="https://transparencia.santafeciudad.gov.ar/" target="_blank" rel="noopener noreferrer">Portal de Transparencia de la Municipalidad de Santa Fe</a>. Importes publicados en los informes mensuales de ejecución.</p></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="app.js?v=20261216-4"></script>
+    <script src="app.js?v=20261216-5"></script>
   </body>
 </html>

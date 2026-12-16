@@ -602,17 +602,36 @@ function executionAssessment(values, period) {
   return { actual, expected, status };
 }
 function columnShare(value, total) { return total ? `${(value / total * 100).toLocaleString("es-AR", { maximumFractionDigits: 1 })}%` : "—"; }
-function amountCell(value, columnTotal) { return `<td class="number"><span>${formatCents(value)}</span><small class="cell-share">(${columnShare(value, columnTotal)} del total)</small></td>`; }
-function modificationCell(value) { const sign = value > 0 ? "+" : value < 0 ? "−" : ""; return `<td class="number modification-cell ${value > 0 ? "positive" : value < 0 ? "negative" : ""}"><span>${sign}${formatCents(Math.abs(value))}</span></td>`; }
+function expenseDetailCell(label, content, classes = "") {
+  return `<td role="cell" class="number ${classes}"><small class="expense-detail-label" aria-hidden="true">${label}</small>${content}</td>`;
+}
+function amountCell(label, value, columnTotal) {
+  return expenseDetailCell(label, `<span>${formatCents(value)}</span><small class="cell-share">(${columnShare(value, columnTotal)} del total)</small>`);
+}
+function modificationCell(value) {
+  const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+  const changeClass = value > 0 ? "positive" : value < 0 ? "negative" : "";
+  return expenseDetailCell("Modificación", `<span>${sign}${formatCents(Math.abs(value))}</span>`, `modification-cell ${changeClass}`);
+}
 function totalCells(values, period, columnTotals) {
   const assessment = executionAssessment(values, period);
   const difference = assessment.actual === null ? null : assessment.actual - assessment.expected;
   const title = assessment.expected === null ? "Porcentaje no disponible" : `${formatPercent(assessment.actual)} ejecutado; ritmo lineal esperado a ${period}: ${formatPercent(assessment.expected)}; diferencia ${difference.toLocaleString("es-AR", { maximumFractionDigits: 1 })} puntos porcentuales.`;
-  return `${amountCell(values.approved, columnTotals.approved)}${amountCell(values.current, columnTotals.current)}${modificationCell(values.current - values.approved)}${amountCell(values.accrued, columnTotals.accrued)}${amountCell(values.available, columnTotals.available)}<td class="number"><span class="execution-pill execution-${assessment.status}" title="${escapeHtml(title)}">${formatPercent(assessment.actual)}</span></td>`;
+  return [
+    amountCell("Crédito aprobado", values.approved, columnTotals.approved),
+    amountCell("Crédito vigente", values.current, columnTotals.current),
+    modificationCell(values.current - values.approved),
+    amountCell("Devengado", values.accrued, columnTotals.accrued),
+    expenseDetailCell("% ejecutado", `<span class="execution-pill execution-${assessment.status}" title="${escapeHtml(title)}">${formatPercent(assessment.actual)}</span>`),
+  ].join("");
 }
-function projectAmountCell(value, total, unavailableText = "No desagregado") {
-  if (value === null) return `<td class="number project-budget-column"><span>—</span><small>${escapeHtml(unavailableText)}</small></td>`;
-  return `<td class="number project-budget-column"><span>${formatCents(value)}</span><small class="cell-share">(${columnShare(value, total)} del proyecto)</small></td>`;
+function projectAmountCell(value, total, unavailableText = "No desagregado", forExpenseDetail = false) {
+  const content = value === null
+    ? `<span>—</span><small>${escapeHtml(unavailableText)}</small>`
+    : `<span>${formatCents(value)}</span><small class="cell-share">(${columnShare(value, total)} del proyecto)</small>`;
+  return forExpenseDetail
+    ? expenseDetailCell("Proyecto 2027", content, "project-budget-column")
+    : `<td class="number project-budget-column">${content}</td>`;
 }
 function sortedGroups(entries) {
   const direction = tableSort.direction === "asc" ? 1 : -1;
@@ -638,9 +657,13 @@ function renderTable(rows) {
     const open = expandedSecretaries.has(name), subdivisions = new Map();
     secretaryRows.forEach((row) => { const label = breakdown === "program" ? row.programa_nombre : breakdown === "source" ? row.fuente_financiamiento_nombre : row.objeto_gasto_nombre; const group = subdivisions.get(label) || []; group.push(row); subdivisions.set(label, group); });
     const subdivisionEntries = breakdown === "program" && tableSort.key === "name" ? [...subdivisions.entries()].sort((a, b) => totals(b[1]).accrued - totals(a[1]).accrued) : sortedGroups([...subdivisions.entries()]);
-    const children = open ? subdivisionEntries.map(([label, group]) => { const projectValue = breakdown === "program" ? projectExpenseAmount(name, new Set([label])) : null; return `<tr class="breakdown-row"><td></td><td>${escapeHtml(label)}</td>${totalCells(totals(group), latestPeriod, columnTotals)}${projectAmountCell(projectValue, projectTotal, breakdown === "program" ? "No figura en el proyecto" : "Sin cruce para esta selección")}</tr>`; }).join("") : "";
+    const children = open ? subdivisionEntries.map(([label, group]) => {
+      const projectValue = breakdown === "program" ? projectExpenseAmount(name, new Set([label])) : null;
+      const unavailable = breakdown === "program" ? "No figura en el proyecto" : "Sin cruce para esta selección";
+      return `<tr class="breakdown-row" role="row"><td role="cell"></td><td role="cell">${escapeHtml(label)}</td>${totalCells(totals(group), latestPeriod, columnTotals)}${projectAmountCell(projectValue, projectTotal, unavailable, true)}</tr>`;
+    }).join("") : "";
     const programs = new Set(secretaryRows.map((row) => row.programa_nombre)), allPrograms = new Set(data.filter((row) => row.jurisdiccion_nombre === name).map((row) => row.programa_nombre)), secretaryProject = projectExpenseAmount(name, programs.size === allPrograms.size ? null : programs);
-    return `<tr class="secretary-total"><td><button class="expand-row" type="button" data-secretary="${escapeHtml(name)}" aria-expanded="${open}"><span aria-hidden="true">${open ? "▾" : "▸"}</span>${escapeHtml(name)}</button></td><td>Total de secretaría</td>${totalCells(totals(secretaryRows), latestPeriod, columnTotals)}${projectAmountCell(secretaryProject, projectTotal, "Sin cruce en el proyecto")}</tr>${children}`;
+    return `<tr class="secretary-total" role="row"><td role="cell"><button class="expand-row" type="button" data-secretary="${escapeHtml(name)}" aria-expanded="${open}"><span aria-hidden="true">${open ? "▾" : "▸"}</span>${escapeHtml(name)}</button></td><td role="cell">Total de secretaría</td>${totalCells(totals(secretaryRows), latestPeriod, columnTotals)}${projectAmountCell(secretaryProject, projectTotal, "Sin cruce en el proyecto", true)}</tr>${children}`;
   }).join("");
   renderPagination("#expense-pagination", pageState, "expenses", entries.length);
   const breakdownName = { program: "programa", source: "fuente de financiamiento", object: "objeto del gasto" }[breakdown];
